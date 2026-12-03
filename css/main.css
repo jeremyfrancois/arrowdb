@@ -630,3 +630,4 @@ td.model { white-space: normal; min-width: 130px; }
 .brand-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
 .brand-head h2 { margin: 0; }
 .brand-head small { font-size: 13px; }
+.field.wide { grid-column: 1 / -1; }

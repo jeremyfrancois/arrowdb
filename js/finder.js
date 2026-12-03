@@ -46,10 +46,10 @@ addStrings({
     'f.auto': 'auto',
     'f.prefs': 'Preferences',
     'f.allCats': 'All',
-    'f.maxOd': 'Maximum outer diameter',
-    'f.maxOd.any': 'No limit',
-    'f.maxOd.option': '{mm} mm · {inch}" ({n} {n|shaft|shafts})',
-    'f.maxOd.wa': 'World Archery limit',
+    'f.innerDia': 'Inner diameter',
+    'f.innerDia.any': 'All diameters',
+    'f.innerDia.option': '{inch}" · {mm} mm ({n} {n|shaft|shafts})',
+    'f.innerDia.hint': 'Close sizes (±0.002") are grouped: they take the same points and inserts',
     'f.brands': 'Brands',
     'f.brands.hint': 'Narrow the matching arrows to one or more brands',
     'f.sort': 'Sort results by',
@@ -145,10 +145,10 @@ addStrings({
     'f.auto': 'auto',
     'f.prefs': 'Préférences',
     'f.allCats': 'Toutes',
-    'f.maxOd': 'Diamètre extérieur maximal',
-    'f.maxOd.any': 'Sans limite',
-    'f.maxOd.option': '{mm} mm · {inch}" ({n} {n|tube|tubes})',
-    'f.maxOd.wa': 'limite World Archery',
+    'f.innerDia': 'Diamètre intérieur',
+    'f.innerDia.any': 'Tous les diamètres',
+    'f.innerDia.option': '{inch}" · {mm} mm ({n} {n|tube|tubes})',
+    'f.innerDia.hint': 'Les tailles proches (±0,002") sont regroupées : elles acceptent les mêmes pointes et inserts',
     'f.brands': 'Marques',
     'f.brands.hint': 'Restreindre les flèches adaptées à une ou plusieurs marques',
     'f.sort': 'Trier les résultats par',
@@ -216,7 +216,7 @@ const DEFAULTS = {
   compound:     { drawWeight: 60, drawLength: 29, braceHeight: 6.5,  point: 100, fletching: 18, lengthOffset: -1, cats: ['target', 'hunting'], cam: 'medium' },
 };
 const TRAD = ['trad_recurve', 'longbow'];
-const FIELDS = ['drawWeight', 'drawLength', 'braceHeight', 'cam', 'string', 'centershot', 'arrowLength', 'point', 'insert', 'nock', 'fletching', 'maxOd', 'sort'];
+const FIELDS = ['drawWeight', 'drawLength', 'braceHeight', 'cam', 'string', 'centershot', 'arrowLength', 'point', 'insert', 'nock', 'fletching', 'innerDia', 'sort'];
 const DEFAULT_INSERT = 12;
 const DEFAULT_NOCK = 8;
 const PAGE = 15;
@@ -245,7 +245,7 @@ function defaultsFor(type) {
     insert: '',
     nock: '',
     fletching: d.fletching,
-    maxOd: '',
+    innerDia: '',
     sort: 'fit',
     cats: [...d.cats],
     brands: [],
@@ -266,8 +266,6 @@ function loadState() {
   state = { ...defaultsFor(type), ...pick(saved, [...FIELDS, 'cats', 'brands']), type };
   state.cats = (state.cats || []).filter(c => CATEGORY_ICONS[c]);
   state.brands = Array.isArray(state.brands) ? state.brands : [];
-  // Older links stored the diameter limit in inches.
-  if (state.maxOd !== '' && Number(state.maxOd) < 1) state.maxOd = String(Math.round(Number(state.maxOd) * 254) / 10);
 }
 
 const pick = (obj, keys) => Object.fromEntries(keys.filter(k => obj[k] !== undefined && obj[k] !== null).map(k => [k, obj[k]]));
@@ -299,7 +297,7 @@ function buildForm() {
     b.addEventListener('click', () => {
       if (state.type === type) return;
       // Keep what the archer typed for their body (draw length); reset bow-specific values.
-      const keep = { drawLength: state.drawLength, maxOd: state.maxOd, sort: state.sort, brands: state.brands };
+      const keep = { drawLength: state.drawLength, innerDia: state.innerDia, sort: state.sort, brands: state.brands };
       const lengthOffset = DEFAULTS[type].lengthOffset;
       state = { ...defaultsFor(type), ...keep, arrowLength: Number(keep.drawLength) + lengthOffset };
       fillForm();
@@ -447,15 +445,14 @@ function buildFor(spec) {
 function compute() {
   const bow = bowFromState();
   if (!valid(bow)) return null;
-  const maxOd = state.maxOd ? Number(state.maxOd) : Infinity;
-  const odMm = v => Math.round(v * 254) / 10;
+  const family = state.innerDia ? idFamilies.byValue : null;
   const len = Number(state.arrowLength);
   const out = [];
   models.forEach(specs => {
     const first = specs[0];
     if (state.cats.length && !first._cats.some(c => state.cats.includes(c))) return;
     const candidates = specs
-      .filter(s => !isNum(s.outer_diameter) || odMm(s.outer_diameter) <= maxOd + 1e-6)
+      .filter(s => !family || (isNum(s.inner_diameter) && family.get(idKey(s.inner_diameter)) === state.innerDia))
       .filter(s => !isNum(s.length) || s.length + 1e-6 >= len)
       .map(s => {
         const build = buildFor(s);
@@ -496,27 +493,42 @@ function renderBrands(data) {
     <div class="chips">${chip('', t('f.allCats'), null, state.brands.length === 0)}${names.map(n => chip(n, n, counts[n], state.brands.includes(n))).join('')}</div>`;
 }
 
+const idFamilies = { byValue: new Map() };
+const idKey = v => Math.round(v * 1000) / 1000;
+const fmtInch = v => v.toFixed(3).replace(/^0/, '');
+
 function buildDiameterOptions() {
-  // One option per outer diameter found in the catalogue (rounded to 0.1 mm), with the number of shafts.
+  // Inner diameters of the catalogue grouped into families: sizes within
+  // 0.002" of each other (.165/.166, .244/.245/.246…) take the same components.
   const counts = new Map();
   rows.forEach(r => {
-    if (!isNum(r.outer_diameter)) return;
-    const mm = Math.round(r.outer_diameter * 254) / 10;
-    counts.set(mm, (counts.get(mm) || 0) + 1);
+    if (!isNum(r.inner_diameter)) return;
+    const k = idKey(r.inner_diameter);
+    counts.set(k, (counts.get(k) || 0) + 1);
   });
-  const sel = form.maxOd;
+  const values = [...counts.keys()].sort((a, b) => a - b);
+  const families = [];
+  values.forEach(v => {
+    const last = families[families.length - 1];
+    if (last && v - last.min <= 0.002 + 1e-9) last.values.push(v);
+    else families.push({ min: v, values: [v] });
+  });
+  idFamilies.byValue = new Map();
+  const sel = form.innerDia;
   [...sel.options].slice(1).forEach(o => o.remove());
-  [...counts.keys()].sort((a, b) => b - a).forEach(mm => {
-    let label = t('f.maxOd.option', { mm: num(mm, 1), inch: (mm / 25.4).toFixed(3), n: counts.get(mm) });
-    if (Math.abs(mm - 9.3) < 0.01) label += ` · ${t('f.maxOd.wa')}`;
-    sel.append(new Option(label, String(mm)));
+  families.forEach(f => {
+    // The family is named after its most common size.
+    const main = f.values.reduce((a, b) => (counts.get(b) > counts.get(a) ? b : a));
+    const key = main.toFixed(3);
+    f.values.forEach(v => idFamilies.byValue.set(v, key));
+    const n = f.values.reduce((sum, v) => sum + counts.get(v), 0);
+    const inch = f.values.length > 1
+      ? `${fmtInch(f.values[0])}–${fmtInch(f.values[f.values.length - 1])}`
+      : fmtInch(main);
+    sel.append(new Option(t('f.innerDia.option', { inch, mm: num(main * 25.4, 2), n }), key));
   });
-  // Keep a saved limit even if no shaft has exactly that diameter.
-  if (state.maxOd !== '' && ![...sel.options].some(o => o.value === String(state.maxOd))) {
-    const mm = Number(state.maxOd);
-    sel.append(new Option(t('f.maxOd.option', { mm: num(mm, 1), inch: (mm / 25.4).toFixed(3), n: 0 }), String(state.maxOd)));
-  }
-  sel.value = state.maxOd;
+  if (![...sel.options].some(o => o.value === state.innerDia)) state.innerDia = '';
+  sel.value = state.innerDia;
 }
 
 function renderSummary(data) {
