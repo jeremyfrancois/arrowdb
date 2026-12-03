@@ -15,75 +15,80 @@
       <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 28 26 6M26 6h-8M26 6v8"/></svg>
       <span>ArrowDB</span>
     </a>
+    <nav class="tabs" aria-label="Sections">
+      <a href="./" aria-current="page" data-i18n="nav.browse">Browse</a>
+      <a href="finder.html" data-i18n="nav.finder">Arrow finder</a>
+    </nav>
     <label class="search">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="q" type="search" placeholder="Search a model or brand…" autocomplete="off" aria-label="Search a model or brand">
+      <input id="q" type="search" placeholder="Search a model or brand…" autocomplete="off" data-i18n-placeholder="search.placeholder" data-i18n-aria="search.placeholder" aria-label="Search a model or brand">
     </label>
     <button id="openFilters" class="btn btn-icon only-mobile" type="button" aria-controls="filters" aria-expanded="false">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
-      <span>Filters</span><span id="filterBadge" class="badge" hidden></span>
+      <span data-i18n="filters.button">Filters</span><span id="filterBadge" class="badge" hidden></span>
     </button>
+    <button id="langSwitch" class="btn lang" type="button">Français</button>
   </header>
 
   <div class="layout">
     <aside id="filters" class="filters" aria-label="Filters">
       <div class="filters-head">
-        <h2>Filters</h2>
-        <button id="reset" class="link-btn" type="button">Reset</button>
-        <button id="closeFilters" class="btn btn-icon only-mobile" type="button" aria-label="Close filters">
+        <h2 data-i18n="filters.title">Filters</h2>
+        <button id="reset" class="link-btn" type="button" data-i18n="filters.reset">Reset</button>
+        <button id="closeFilters" class="btn btn-icon only-mobile" type="button" aria-label="Close filters" data-i18n-aria="filters.close">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
         </button>
       </div>
       <div class="filters-body">
         <fieldset>
-          <legend>Category</legend>
+          <legend data-i18n="filters.category">Category</legend>
           <div id="categories" class="chips"></div>
         </fieldset>
         <fieldset>
-          <legend>Brand</legend>
+          <legend data-i18n="filters.brand">Brand</legend>
           <div id="brands" class="chips"></div>
         </fieldset>
         <div id="ranges"></div>
         <fieldset>
-          <legend>Diameter units</legend>
+          <legend data-i18n="filters.units">Diameter units</legend>
           <div class="segmented" role="radiogroup" aria-label="Diameter units">
-            <button type="button" data-unit="in" role="radio">inches</button>
-            <button type="button" data-unit="mm" role="radio">mm</button>
+            <button type="button" data-unit="in" role="radio" data-i18n="units.in">inches</button>
+            <button type="button" data-unit="mm" role="radio" data-i18n="units.mm">mm</button>
           </div>
         </fieldset>
       </div>
       <div class="filters-foot only-mobile">
-        <button id="applyFilters" class="btn btn-primary" type="button">Show results</button>
+        <button id="applyFilters" class="btn btn-primary" type="button" data-i18n="filters.apply">Show results</button>
       </div>
     </aside>
     <div id="backdrop" class="backdrop" hidden></div>
 
     <main class="results">
       <div class="toolbar">
-        <p id="count" class="count" aria-live="polite">Loading arrows…</p>
+        <p id="count" class="count" aria-live="polite" data-i18n="loading">Loading arrows…</p>
         <label class="sort">
-          <span>Sort by</span>
+          <span data-i18n="sort.by">Sort by</span>
           <select id="sort"></select>
-          <button id="sortDir" class="btn btn-icon" type="button" aria-label="Toggle sort direction">
+          <button id="sortDir" class="btn btn-icon" type="button" aria-label="Toggle sort direction" data-i18n-aria="sort.toggle">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v16M4 16l4 4 4-4M16 20V4M12 8l4-4 4 4"/></svg>
           </button>
         </label>
       </div>
       <div id="loading" class="state">
         <div class="spinner" aria-hidden="true"></div>
-        <p>Loading arrows…</p>
+        <p data-i18n="loading">Loading arrows…</p>
       </div>
       <div id="output"></div>
       <div id="sentinel" aria-hidden="true"></div>
-      <p id="empty" class="state" hidden>No arrow matches these filters. <button class="link-btn" type="button" data-reset>Reset filters</button></p>
+      <p id="empty" class="state" hidden><span data-i18n="empty">No arrow matches these filters.</span> <button class="link-btn" type="button" data-reset data-i18n="empty.reset">Reset filters</button></p>
     </main>
   </div>
 
   <footer class="footer">
-    Specifications come from manufacturers' websites and may change. Spotted a mistake or a missing arrow?
-    <a href="https://github.com/jeremyfrancois/arrowdb" target="_blank" rel="noopener">Contribute on GitHub</a>.
+    <span data-i18n="footer">Specifications come from manufacturers' websites and may change. Spotted a mistake or a missing arrow?</span>
+    <a href="https://github.com/jeremyfrancois/arrowdb" target="_blank" rel="noopener" data-i18n="footer.contribute">Contribute on GitHub</a>.
   </footer>
 
-  <script src="js/main.js"></script>
+  <script type="module" src="js/main.js"></script>
 </body>
 </html>

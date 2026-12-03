@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="ArrowDB arrow finder: enter your bow set-up and get the carbon arrows whose dynamic spine matches it best.">
+  <meta name="theme-color" content="#0f766e">
+  <title>ArrowDB · Arrow finder</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M4 28 26 6M26 6h-8M26 6v8' stroke='%230f766e' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body class="finder-page">
+  <header class="topbar">
+    <a class="brand" href="./">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 28 26 6M26 6h-8M26 6v8"/></svg>
+      <span>ArrowDB</span>
+    </a>
+    <nav class="tabs" aria-label="Sections">
+      <a href="./" data-i18n="nav.browse">Browse</a>
+      <a href="finder.html" aria-current="page" data-i18n="nav.finder">Arrow finder</a>
+    </nav>
+    <button id="langSwitch" class="btn lang" type="button">Français</button>
+  </header>
+
+  <div class="finder">
+    <form id="setup" class="setup" novalidate>
+      <section class="panel">
+        <h2 data-i18n="f.bow">Your bow</h2>
+        <fieldset>
+          <legend data-i18n="f.bowType">Bow type</legend>
+          <div id="bowTypes" class="chips"></div>
+        </fieldset>
+        <div class="grid2">
+          <label class="field">
+            <span id="drawWeightLabel" data-i18n="f.drawWeight">Draw weight on the fingers</span>
+            <span class="input"><input name="drawWeight" type="number" inputmode="decimal" min="10" max="90" step="0.5" required><em>lb</em></span>
+            <small id="drawWeightHint" class="hint" data-i18n="f.drawWeight.hint">At your own draw length</small>
+          </label>
+          <label class="field">
+            <span data-i18n="f.drawLength">Draw length</span>
+            <span class="input"><input name="drawLength" type="number" inputmode="decimal" min="20" max="34" step="0.25" required><em>in</em></span>
+            <small class="hint" data-metric="drawLength"></small>
+          </label>
+          <label class="field">
+            <span data-i18n="f.braceHeight">Brace height</span>
+            <span class="input"><input name="braceHeight" type="number" inputmode="decimal" min="4" max="11" step="0.125" required><em>in</em></span>
+            <small class="hint" data-metric="braceHeight"></small>
+          </label>
+          <label class="field" data-only="compound">
+            <span data-i18n="f.cam">Cam profile</span>
+            <select name="cam">
+              <option value="soft" data-i18n="f.cam.soft">Soft / smooth</option>
+              <option value="medium" data-i18n="f.cam.medium">Medium</option>
+              <option value="hard" data-i18n="f.cam.hard">Hard / speed cam</option>
+            </select>
+          </label>
+          <label class="field" data-only="trad">
+            <span data-i18n="f.string">String</span>
+            <select name="string">
+              <option value="dacron" data-i18n="f.string.dacron">Dacron (B-50)</option>
+              <option value="modern" data-i18n="f.string.modern">Modern (Fast Flight, 8125…)</option>
+            </select>
+          </label>
+          <label class="field" data-only="trad">
+            <span data-i18n="f.centershot">Arrow shelf</span>
+            <select name="centershot">
+              <option value="past" data-i18n="f.centershot.past">Cut past centre</option>
+              <option value="center" data-i18n="f.centershot.center">Cut to centre</option>
+              <option value="before" data-i18n="f.centershot.before">Not cut to centre</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2 data-i18n="f.arrow">Your arrow</h2>
+        <div class="grid2">
+          <label class="field">
+            <span data-i18n="f.arrowLength">Arrow length</span>
+            <span class="input"><input name="arrowLength" type="number" inputmode="decimal" min="20" max="34" step="0.25" required><em>in</em></span>
+            <small class="hint" data-i18n="f.arrowLength.hint">Nock throat to end of shaft</small>
+          </label>
+          <label class="field">
+            <span data-i18n="f.point">Point weight</span>
+            <span class="input"><input name="point" type="number" inputmode="numeric" min="0" max="400" step="5" required><em>gr</em></span>
+            <small class="hint" data-metric="point"></small>
+          </label>
+          <label class="field">
+            <span data-i18n="f.insert">Insert</span>
+            <span class="input"><input name="insert" type="number" inputmode="numeric" min="0" max="150" step="1" data-i18n-placeholder="f.auto"><em>gr</em></span>
+            <small class="hint" data-i18n="f.insert.hint">Empty: the shaft's own insert</small>
+          </label>
+          <label class="field">
+            <span data-i18n="f.nock">Nock</span>
+            <span class="input"><input name="nock" type="number" inputmode="numeric" min="0" max="60" step="1" data-i18n-placeholder="f.auto"><em>gr</em></span>
+            <small class="hint" data-i18n="f.nock.hint">Empty: the shaft's own nock</small>
+          </label>
+          <label class="field">
+            <span data-i18n="f.fletching">Fletching (total)</span>
+            <span class="input"><input name="fletching" type="number" inputmode="numeric" min="0" max="80" step="1" required><em>gr</em></span>
+            <small class="hint" data-i18n="f.fletching.hint">e.g. 3 vanes × 6 gr = 18</small>
+          </label>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2 data-i18n="f.prefs">Preferences</h2>
+        <fieldset>
+          <legend data-i18n="filters.category">Category</legend>
+          <div id="prefCats" class="chips"></div>
+        </fieldset>
+        <div class="grid2">
+          <label class="field">
+            <span data-i18n="f.maxOd">Maximum outer diameter</span>
+            <select name="maxOd">
+              <option value="" data-i18n="f.maxOd.any">No limit</option>
+              <option value="0.366" data-i18n="f.maxOd.wa">9.3 mm (World Archery)</option>
+              <option value="0.3" data-i18n="f.maxOd.thin">7.6 mm (thin shafts)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span data-i18n="f.sort">Sort results by</span>
+            <select name="sort">
+              <option value="fit" data-i18n="f.sort.fit">Best spine match</option>
+              <option value="light" data-i18n="f.sort.light">Lightest arrow</option>
+              <option value="heavy" data-i18n="f.sort.heavy">Heaviest arrow</option>
+              <option value="foc" data-i18n="f.sort.foc">Highest FOC</option>
+            </select>
+          </label>
+        </div>
+        <div class="form-actions">
+          <button id="resetSetup" class="link-btn" type="button" data-i18n="f.reset">Reset to defaults</button>
+          <button id="share" class="btn" type="button" data-i18n="f.share">Copy link to this set-up</button>
+        </div>
+      </section>
+    </form>
+
+    <main class="finder-results" aria-live="polite">
+      <section id="summary" class="panel summary"></section>
+      <div id="loading" class="state">
+        <div class="spinner" aria-hidden="true"></div>
+        <p data-i18n="loading">Loading arrows…</p>
+      </div>
+      <div id="results" class="results-list"></div>
+      <button id="more" class="btn more" type="button" hidden data-i18n="f.more">Show more</button>
+
+      <details class="panel about">
+        <summary data-i18n="f.about">How does it work?</summary>
+        <div data-i18n-html="f.about.body"></div>
+      </details>
+    </main>
+  </div>
+
+  <button id="jump" class="btn btn-primary jump" type="button" hidden></button>
+
+  <footer class="footer">
+    <span data-i18n="footer">Specifications come from manufacturers' websites and may change. Spotted a mistake or a missing arrow?</span>
+    <a href="https://github.com/jeremyfrancois/arrowdb" target="_blank" rel="noopener" data-i18n="footer.contribute">Contribute on GitHub</a>.
+  </footer>
+
+  <script type="module" src="js/finder.js"></script>
+</body>
+</html>
