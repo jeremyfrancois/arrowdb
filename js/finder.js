@@ -48,8 +48,10 @@ addStrings({
     'f.allCats': 'All',
     'f.maxOd': 'Maximum outer diameter',
     'f.maxOd.any': 'No limit',
-    'f.maxOd.wa': '9.3 mm (World Archery)',
-    'f.maxOd.thin': '7.6 mm (thin shafts)',
+    'f.maxOd.option': '{mm} mm · {inch}" ({n} {n|shaft|shafts})',
+    'f.maxOd.wa': 'World Archery limit',
+    'f.brands': 'Brands',
+    'f.brands.hint': 'Narrow the matching arrows to one or more brands',
     'f.sort': 'Sort results by',
     'f.sort.fit': 'Best spine match',
     'f.sort.light': 'Lightest arrow',
@@ -145,8 +147,10 @@ addStrings({
     'f.allCats': 'Toutes',
     'f.maxOd': 'Diamètre extérieur maximal',
     'f.maxOd.any': 'Sans limite',
-    'f.maxOd.wa': '9,3 mm (World Archery)',
-    'f.maxOd.thin': '7,6 mm (tubes fins)',
+    'f.maxOd.option': '{mm} mm · {inch}" ({n} {n|tube|tubes})',
+    'f.maxOd.wa': 'limite World Archery',
+    'f.brands': 'Marques',
+    'f.brands.hint': 'Restreindre les flèches adaptées à une ou plusieurs marques',
     'f.sort': 'Trier les résultats par',
     'f.sort.fit': 'Meilleur spine',
     'f.sort.light': 'Flèche la plus légère',
@@ -244,6 +248,7 @@ function defaultsFor(type) {
     maxOd: '',
     sort: 'fit',
     cats: [...d.cats],
+    brands: [],
   };
 }
 
@@ -253,12 +258,16 @@ function loadState() {
   if (fromHash.get('type')) {
     fromHash.forEach((v, k) => { saved[k] = v; });
     saved.cats = saved.cats ? saved.cats.split(',') : [];
+    saved.brands = saved.brands ? saved.brands.split(',') : [];
   } else {
     try { saved = JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch { saved = {}; }
   }
   const type = BOW_TYPES[saved.type] ? saved.type : 'olympic';
-  state = { ...defaultsFor(type), ...pick(saved, [...FIELDS, 'cats']), type };
+  state = { ...defaultsFor(type), ...pick(saved, [...FIELDS, 'cats', 'brands']), type };
   state.cats = (state.cats || []).filter(c => CATEGORY_ICONS[c]);
+  state.brands = Array.isArray(state.brands) ? state.brands : [];
+  // Older links stored the diameter limit in inches.
+  if (state.maxOd !== '' && Number(state.maxOd) < 1) state.maxOd = String(Math.round(Number(state.maxOd) * 254) / 10);
 }
 
 const pick = (obj, keys) => Object.fromEntries(keys.filter(k => obj[k] !== undefined && obj[k] !== null).map(k => [k, obj[k]]));
@@ -273,6 +282,7 @@ function shareUrl() {
   p.set('type', state.type);
   FIELDS.forEach(k => { if (state[k] !== '' && state[k] !== undefined) p.set(k, state[k]); });
   if (state.cats.length) p.set('cats', state.cats.join(','));
+  if (state.brands.length) p.set('brands', state.brands.join(','));
   return `${location.origin}${location.pathname}#${p}`;
 }
 
@@ -289,7 +299,7 @@ function buildForm() {
     b.addEventListener('click', () => {
       if (state.type === type) return;
       // Keep what the archer typed for their body (draw length); reset bow-specific values.
-      const keep = { drawLength: state.drawLength, maxOd: state.maxOd, sort: state.sort };
+      const keep = { drawLength: state.drawLength, maxOd: state.maxOd, sort: state.sort, brands: state.brands };
       const lengthOffset = DEFAULTS[type].lengthOffset;
       state = { ...defaultsFor(type), ...keep, arrowLength: Number(keep.drawLength) + lengthOffset };
       fillForm();
@@ -438,13 +448,14 @@ function compute() {
   const bow = bowFromState();
   if (!valid(bow)) return null;
   const maxOd = state.maxOd ? Number(state.maxOd) : Infinity;
+  const odMm = v => Math.round(v * 254) / 10;
   const len = Number(state.arrowLength);
   const out = [];
   models.forEach(specs => {
     const first = specs[0];
     if (state.cats.length && !first._cats.some(c => state.cats.includes(c))) return;
     const candidates = specs
-      .filter(s => !isNum(s.outer_diameter) || s.outer_diameter <= maxOd + 1e-6)
+      .filter(s => !isNum(s.outer_diameter) || odMm(s.outer_diameter) <= maxOd + 1e-6)
       .filter(s => !isNum(s.length) || s.length + 1e-6 >= len)
       .map(s => {
         const build = buildFor(s);
@@ -462,12 +473,51 @@ function compute() {
     foc: (a, b) => b.best.metrics.foc - a.best.metrics.foc,
   };
   out.sort((a, b) => sorters[state.sort](a, b) || a.best.fit.score - b.best.fit.score);
-  return { bow, results: out };
+  // Brand counts are taken before the brand filter so every brand stays selectable.
+  const brandCounts = {};
+  out.forEach(r => { brandCounts[r.best.spec.maker] = (brandCounts[r.best.spec.maker] || 0) + 1; });
+  const shown = state.brands.length ? out.filter(r => state.brands.includes(r.best.spec.maker)) : out;
+  return { bow, results: shown, brandCounts };
 }
 
 // ---------- Rendering ----------
 const num = (v, d = 0) => v.toLocaleString(lang, { minimumFractionDigits: d, maximumFractionDigits: d });
 const signedPct = f => `${f >= 1 ? '+' : '−'}${num(Math.abs(f - 1) * 100, 0)} %`;
+
+function renderBrands(data) {
+  const box = $('#brandFilter');
+  if (!data) { box.hidden = true; return; }
+  const counts = { ...data.brandCounts };
+  state.brands.forEach(b => { if (!(b in counts)) counts[b] = 0; });
+  const names = Object.keys(counts).sort((a, b) => a.localeCompare(b));
+  box.hidden = names.length === 0;
+  const chip = (value, label, n, on) => `<button type="button" class="chip" data-brand="${esc(value)}" aria-pressed="${on}">${esc(label)}${n === null ? '' : ` <small>${n}</small>`}</button>`;
+  box.innerHTML = `<div class="brand-head"><h2>${esc(t('f.brands'))}</h2><small class="muted">${esc(t('f.brands.hint'))}</small></div>
+    <div class="chips">${chip('', t('f.allCats'), null, state.brands.length === 0)}${names.map(n => chip(n, n, counts[n], state.brands.includes(n))).join('')}</div>`;
+}
+
+function buildDiameterOptions() {
+  // One option per outer diameter found in the catalogue (rounded to 0.1 mm), with the number of shafts.
+  const counts = new Map();
+  rows.forEach(r => {
+    if (!isNum(r.outer_diameter)) return;
+    const mm = Math.round(r.outer_diameter * 254) / 10;
+    counts.set(mm, (counts.get(mm) || 0) + 1);
+  });
+  const sel = form.maxOd;
+  [...sel.options].slice(1).forEach(o => o.remove());
+  [...counts.keys()].sort((a, b) => b - a).forEach(mm => {
+    let label = t('f.maxOd.option', { mm: num(mm, 1), inch: (mm / 25.4).toFixed(3), n: counts.get(mm) });
+    if (Math.abs(mm - 9.3) < 0.01) label += ` · ${t('f.maxOd.wa')}`;
+    sel.append(new Option(label, String(mm)));
+  });
+  // Keep a saved limit even if no shaft has exactly that diameter.
+  if (state.maxOd !== '' && ![...sel.options].some(o => o.value === String(state.maxOd))) {
+    const mm = Number(state.maxOd);
+    sel.append(new Option(t('f.maxOd.option', { mm: num(mm, 1), inch: (mm / 25.4).toFixed(3), n: 0 }), String(state.maxOd)));
+  }
+  sel.value = state.maxOd;
+}
 
 function renderSummary(data) {
   const box = $('#summary');
@@ -565,6 +615,7 @@ function renderResults(reset) {
 function update() {
   current = compute();
   renderSummary(current);
+  renderBrands(current);
   renderResults(true);
   saveState();
 }
@@ -589,6 +640,14 @@ async function init() {
     return;
   }
   models = groupModels(rows);
+  buildDiameterOptions();
+  $('#brandFilter').addEventListener('click', e => {
+    const b = e.target.closest('[data-brand]');
+    if (!b) return;
+    const name = b.dataset.brand;
+    state.brands = name === '' ? [] : state.brands.includes(name) ? state.brands.filter(x => x !== name) : [...state.brands, name];
+    update();
+  });
   $('#loading').hidden = true;
   update();
 }

@@ -114,8 +114,6 @@
             <span data-i18n="f.maxOd">Maximum outer diameter</span>
             <select name="maxOd">
               <option value="" data-i18n="f.maxOd.any">No limit</option>
-              <option value="0.366" data-i18n="f.maxOd.wa">9.3 mm (World Archery)</option>
-              <option value="0.3" data-i18n="f.maxOd.thin">7.6 mm (thin shafts)</option>
             </select>
           </label>
           <label class="field">
@@ -137,6 +135,7 @@
 
     <main class="finder-results" aria-live="polite">
       <section id="summary" class="panel summary"></section>
+      <section id="brandFilter" class="panel brand-filter" hidden></section>
       <div id="loading" class="state">
         <div class="spinner" aria-hidden="true"></div>
         <p data-i18n="loading">Loading arrows…</p>
