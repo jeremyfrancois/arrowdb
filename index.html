@@ -1,165 +1,89 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <!-- Required meta tags -->
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="ArrowDB: search and compare carbon arrows from every brand by spine, GPI, inner and outer diameter and straightness.">
+  <meta name="theme-color" content="#0f766e">
+  <title>ArrowDB · Carbon arrow finder</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M4 28 26 6M26 6h-8M26 6v8' stroke='%230f766e' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 28 26 6M26 6h-8M26 6v8"/></svg>
+      <span>ArrowDB</span>
+    </a>
+    <label class="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Search a model or brand…" autocomplete="off" aria-label="Search a model or brand">
+    </label>
+    <button id="openFilters" class="btn btn-icon only-mobile" type="button" aria-controls="filters" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+      <span>Filters</span><span id="filterBadge" class="badge" hidden></span>
+    </button>
+  </header>
 
-    <!-- CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-BmbxuPwQa2lc/FVzBcNJ7UAyJxM6wuqIj61tLrc4wSX0szH/Ev+nYRRuWlolflfl" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://unpkg.com/bootstrap-table@1.18.2/dist/bootstrap-table.min.css">
-    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/select2-bootstrap-theme/0.1.0-beta.10/select2-bootstrap.min.css" integrity="sha512-kq3FES+RuuGoBW3a9R2ELYKRywUEQv0wvPTItv3DSGqjpbNtGWVdvT8qwdKkqvPzT93jp8tSF4+oN4IeTEIlQA==" crossorigin="anonymous" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-slider/11.0.2/css/bootstrap-slider.min.css" integrity="sha512-3q8fi8M0VS+X/3n64Ndpp6Bit7oXSiyCnzmlx6IDBLGlY5euFySyJ46RUlqIVs0DPCGOypqP8IRk/EyPvU28mQ==" crossorigin="anonymous" />
-    <link rel="stylesheet" href="css/main.css">
-    <title>[BETA]Arrow DB</title>
-  </head>
-  <body>
-    
-
-  <div class="container-fluid">
-    <h1 style="text-align : center;">Welcome on Arrow DB [BETA]</h1>
-
-    <div id="loading">
-      <h2 style="text-align : center;"><em class="fas fa-circle-notch fa-spin"></em>&nbsp;Loading arrows...</h2>
-    </div>
-    <div id="main" style="display: none;">
-        <a class="btn btn-default" data-bs-toggle="collapse" href="#filters" role="button" aria-expanded="false" aria-controls="filters">
-          <em class="fas fa-filter"></em>&nbsp;Filter...
-        </a>
-        <form id="filters" class="collapse">
-          <div class="row">
-            <div class="mb-3 col">
-              <label for="spine" class="form-label"><strong>Spine :</strong></label>
-              <div class="row align-items-center">
-                <div class="col" style="text-align : right;">
-                  <small>100</small>
-                </div>
-                <div class="col-7 gx-1">
-                  <input id="spine" name="spine" type="text" class="span2" value="" data-slider-min="100" data-provide="slider" data-slider-max="2000" data-slider-step="20" data-slider-value="[100,2000]"/>
-                </div>
-                <div class="col">
-                  <small>2000</small>
-                </div>
-              </div>
-            </div>
-
-            <div class="mb-3 col">
-              <label for="gpi" class="form-label"><strong>G.P.I. :</strong></label>
-              <div class="row align-items-center">
-                <div class="col" style="text-align : right;">
-                  <small>3</small>
-                </div>
-                <div class="col-7 gx-1">
-                  <input id="gpi" name="gpi" type="text" class="span2" value="" data-slider-min="3" data-provide="slider" data-slider-max="17" data-slider-step="0.1" data-slider-value="[3.4,16.0]"/>
-                </div>
-                <div class="col">
-                  <small>17</small>
-                </div>
-              </div>
-            </div>
-            <div class="mb-3 col">
-              <label for="inner_diameter" class="form-label"><strong>I.D. :</strong></label>
-              <div class="row align-items-center">
-                <div class="col" style="text-align : right;">
-                  <small>0.100</small>
-                </div>
-                <div class="col-7 gx-1">
-                  <input id="inner_diameter" name="inner_diameter" type="text" class="span2" value="" data-provide="slider" data-slider-min="0.100" data-slider-max="0.400" data-slider-step="0.001" data-slider-value="[0.118,0.386]"/>
-                </div>
-                <div class="col">
-                  <small>0.400</small>
-                </div>
-              </div>
-            </div>
-            <div class="mb-3 col">
-              <label for="outer_diameter" class="form-label"><strong>O.D. :</strong></label>
-              <div class="row align-items-center">
-                <div class="col" style="text-align : right;">
-                  <small>0.150</small>
-                </div>
-                <div class="col-7 gx-1">
-                  <input id="outer_diameter" name="outer_diameter" type="text" class="span2" value="" data-provide="slider" data-slider-min="0.150" data-slider-max="0.450" data-slider-step="0.001" data-slider-value="[0.176,0.421]"/>
-                </div>
-                <div class="col">
-                  <small>0.450</small>
-                </div>
-              </div>
-            </div>
-            <div class="mb-3 col">
-              <label for="straightness" class="form-label"><strong>Straightness :</strong></label>
-              <div class="row align-items-center">
-                <div class="col" style="text-align : right;">
-                  <small>0.001</small>
-                </div>
-                <div class="col-7 gx-1">
-                  <input id="straightness" name="straightness" type="text" class="span2" value="" data-provide="slider" data-slider-min="0.001" data-slider-max="0.006" data-slider-step="0.0005" data-slider-value="[0.001,0.006]"/>
-                </div>
-                <div class="col">
-                  <small>0.006</small>
-                </div>
-              </div>
-            </div>
+  <div class="layout">
+    <aside id="filters" class="filters" aria-label="Filters">
+      <div class="filters-head">
+        <h2>Filters</h2>
+        <button id="reset" class="link-btn" type="button">Reset</button>
+        <button id="closeFilters" class="btn btn-icon only-mobile" type="button" aria-label="Close filters">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="filters-body">
+        <fieldset>
+          <legend>Category</legend>
+          <div id="categories" class="chips"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Brand</legend>
+          <div id="brands" class="chips"></div>
+        </fieldset>
+        <div id="ranges"></div>
+        <fieldset>
+          <legend>Diameter units</legend>
+          <div class="segmented" role="radiogroup" aria-label="Diameter units">
+            <button type="button" data-unit="in" role="radio">inches</button>
+            <button type="button" data-unit="mm" role="radio">mm</button>
           </div>
-          <div class="row">
-            <div class="mb-3 col">
-              <label for="model" class="form-label"><strong>Model :</strong></label>
-              <input id="model" type="text" name="model" class="form-control">
-            </div>
+        </fieldset>
+      </div>
+      <div class="filters-foot only-mobile">
+        <button id="applyFilters" class="btn btn-primary" type="button">Show results</button>
+      </div>
+    </aside>
+    <div id="backdrop" class="backdrop" hidden></div>
 
-            <div class="mb-3 col-6">
-              <label for="brand" class="form-label"><strong>Brand :</strong></label>
-              <select id="brand" name="brand" class="form-control" multiple="true">
-              </select>
-            </div>
-            
-            <div class="mb-3 col">
-              <label for="category" class="form-label"><strong>Category :</strong></label>
-              <select id="category" name="category" multiple="true" class="form-control">
-                <option value="target" selected data-icon="fa-bullseye">Target</option>
-                <option value="hunting" selected data-icon="fa-tree">Hunting</option>
-                <option value="traditional" selected data-icon="fa-feather-alt">Traditional</option>
-              </select>
-            </div>
-          </div>
-        </form>
-
-      <table class="table" data-sortable="true" data-pagination="true" data-page-size="15" data-page-list="[15, 30, 45, 60, 90, All]">
-        <thead>
-          <tr>
-            <th data-field="model" data-sortable="true">Model</th>
-            <th data-field="maker" data-sortable="true">Brand</th>
-                      
-            <th data-field="spine" data-sortable="true">Spine</th>
-                    
-            <th data-field="weight" data-sortable="true">G.P.I.</th>
-
-            <th data-field="inner_diameter" data-sortable="true">I.D.</th>
-            <th data-field="outer_diameter" data-sortable="true">O.D.</th>
-
-            <th data-field="straightness" data-formatter="straightnessFormatter">Straightness</th>
-
-            <th data-field="weight_tolerance" data-formatter="weightToleranceFormatter" data-sortable="true">Weight Tol.</th>
-
-            <th data-field="length" data-sortable="true" data-formatter="lengthFormatter">Length</th>
-            <th data-field="category" data-sortable="true" data-formatter="categoryFormatter">Category</th>
-
-            <th data-field="color" data-formatter="colorFormatter">Color</th>
-
-            <th data-field="link" data-formatter="linkFormatter"><i class="fa fa-globe"></i></th>
-          </tr>
-        </thead>
-      </table>
-    </div>
+    <main class="results">
+      <div class="toolbar">
+        <p id="count" class="count" aria-live="polite">Loading arrows…</p>
+        <label class="sort">
+          <span>Sort by</span>
+          <select id="sort"></select>
+          <button id="sortDir" class="btn btn-icon" type="button" aria-label="Toggle sort direction">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v16M4 16l4 4 4-4M16 20V4M12 8l4-4 4 4"/></svg>
+          </button>
+        </label>
+      </div>
+      <div id="loading" class="state">
+        <div class="spinner" aria-hidden="true"></div>
+        <p>Loading arrows…</p>
+      </div>
+      <div id="output"></div>
+      <div id="sentinel" aria-hidden="true"></div>
+      <p id="empty" class="state" hidden>No arrow matches these filters. <button class="link-btn" type="button" data-reset>Reset filters</button></p>
+    </main>
   </div>
 
-    <!-- Javascript -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js" integrity="sha512-bLT0Qm9VnAYZDflyKcBaQ2gg0hSYNQrJ8RilYldYQ1FxQYoCLtUjuuRuZo+fjqhx/qtq/1itJ0C2ejDxltZVFg==" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta2/dist/js/bootstrap.bundle.min.js" integrity="sha384-b5kHyXgcpbZJO/tY9Ul7kGkf1S0CWuKcCD38l8YkeH8z8QjE0GmW1gYU5S9FOnJ0" crossorigin="anonymous"></script>
-    <script src="https://unpkg.com/bootstrap-table@1.18.2/dist/bootstrap-table.min.js"></script>
-    <script src="https://kit.fontawesome.com/eae292b011.js" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-slider/11.0.2/bootstrap-slider.min.js" integrity="sha512-f0VlzJbcEB6KiW8ZVtL+5HWPDyW1+nJEjguZ5IVnSQkvZbwBt2RfCBY0CBO1PsMAqxxrG4Di6TfsCPP3ZRwKpA==" crossorigin="anonymous"></script>
-    <script src="js/main.js"></script>
+  <footer class="footer">
+    Specifications come from manufacturers' websites and may change. Spotted a mistake or a missing arrow?
+    <a href="https://github.com/jeremyfrancois/arrowdb" target="_blank" rel="noopener">Contribute on GitHub</a>.
+  </footer>
+
+  <script src="js/main.js"></script>
 </body>
 </html>
