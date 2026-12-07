@@ -29,11 +29,11 @@ export const BOW_TYPES = {
   // Recurves and longbows have one profile per limb type.
   // k: dynamic factor relative to a competition recurve shot with fingers.
   // ref: typical brace height (in) and point weight (gr) for that bow type.
-  recurve_competition:  { k: 1.06, brace: 8.75, point: 100, tolerance: [0.08, 0.08], fingers: true },
-  recurve_super:        { k: 1.10, brace: 8.75, point: 100, tolerance: [0.08, 0.08], fingers: true },
-  recurve_standard:     { k: 1.00, brace: 7.75, point: 100, tolerance: [0.10, 0.10], fingers: true },
-  longbow_standard:     { k: 0.85, brace: 7.5,  point: 100, tolerance: [0.10, 0.10], fingers: true },
-  longbow_carbon:       { k: 1.00, brace: 7.5,  point: 100, tolerance: [0.08, 0.08], fingers: true },
+  recurve_competition:  { k: 1.06, brace: 8.75, point: 100, tolerance: [0.12, 0.08], fingers: true },
+  recurve_super:        { k: 1.10, brace: 8.75, point: 100, tolerance: [0.12, 0.08], fingers: true },
+  recurve_standard:     { k: 1.00, brace: 7.75, point: 100, tolerance: [0.12, 0.08], fingers: true },
+  longbow_standard:     { k: 0.85, brace: 7.5,  point: 100, tolerance: [0.15, 0.08], fingers: true },
+  longbow_carbon:       { k: 1.00, brace: 7.5,  point: 100, tolerance: [0.15, 0.08], fingers: true },
   compound:             { k: 1.22, brace: 6.5,  point: 100, tolerance: [0.20, 0.08], fingers: false },
 };
 
