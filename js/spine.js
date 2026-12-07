@@ -33,7 +33,7 @@ export const BOW_TYPES = {
   recurve_super:        { k: 1.10, brace: 8.75, point: 100, tolerance: [0.08, 0.08], fingers: true },
   recurve_standard:     { k: 1.00, brace: 7.75, point: 100, tolerance: [0.10, 0.10], fingers: true },
   longbow_standard:     { k: 0.85, brace: 7.5,  point: 100, tolerance: [0.10, 0.10], fingers: true },
-  longbow_carbon:       { k: 1.00, brace: 7.5,  point: 100, tolerance: [0.10, 0.10], fingers: true },
+  longbow_carbon:       { k: 1.00, brace: 7.5,  point: 100, tolerance: [0.08, 0.08], fingers: true },
   compound:             { k: 1.22, brace: 6.5,  point: 100, tolerance: [0.20, 0.08], fingers: false },
 };
 
@@ -49,9 +49,9 @@ export const CENTERSHOT_FACTORS = { past: 1.0, center: 0.97, before: 0.92 };
 // (Klopsteg 1943): arrow energy = bow energy x m / (m + vm).
 // These are indicative values: adjust them here as real measurements come in.
 const SPEED_REF = {
-  recurve_competition:  { weight: 45, draw: 28, mass: 450, fps: 200, vm: 80 },
-  recurve_super:        { weight: 45, draw: 28, mass: 450, fps: 210, vm: 80 },
-  recurve_standard:     { weight: 45, draw: 28, mass: 450, fps: 180, vm: 100, string: 'modern' },
+  recurve_competition:  { weight: 45, draw: 28, mass: 450, fps: 190, vm: 80 },
+  recurve_super:        { weight: 45, draw: 28, mass: 450, fps: 200, vm: 80 },
+  recurve_standard:     { weight: 45, draw: 28, mass: 450, fps: 175, vm: 100, string: 'modern' },
   longbow_standard:     { weight: 45, draw: 28, mass: 450, fps: 165, vm: 150, string: 'dacron' },
   longbow_carbon:       { weight: 45, draw: 28, mass: 450, fps: 180, vm: 150, string: 'modern' },
   compound:             { weight: 70, draw: 30, mass: 350, fps: 320, vm: 70, cam: 'medium' },
@@ -97,7 +97,7 @@ const LENGTH_EXPONENT = 2.5;
 const FRONT_EXPONENT = 1.5;
 const REF_DRAW = 28;
 // Typical target recurve build used by the calibration anchor.
-const REF_BUILD = { gpi: 7.5, point: 100, insert: 10, nock: 8, fletching: 6 };
+const REF_BUILD = { gpi: 7.5, point: 100, insert: 0, nock: 8, fletching: 6 };
 
 // Share of the arrow mass that sits in front of the shaft's middle, as seen by the shaft.
 function frontShare({ gpi, length, point, insert, nock, fletching }) {
