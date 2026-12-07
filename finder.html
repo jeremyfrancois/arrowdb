@@ -31,6 +31,11 @@
           <div id="bowTypes" class="chips"></div>
         </fieldset>
         <div class="grid2">
+          <label class="field wide" data-only="limbs">
+            <span data-i18n="f.limbs">Limb type</span>
+            <select name="limbs"></select>
+            <small id="limbsHint" class="hint"></small>
+          </label>
           <label class="field">
             <span id="drawWeightLabel" data-i18n="f.drawWeight">Draw weight on the fingers</span>
             <span class="input"><input name="drawWeight" type="number" inputmode="decimal" min="10" max="90" step="0.5" required><em>lb</em></span>
@@ -41,11 +46,6 @@
             <span class="input"><input name="drawLength" type="number" inputmode="decimal" min="20" max="34" step="0.25" required><em>in</em></span>
             <small class="hint" data-metric="drawLength"></small>
           </label>
-          <label class="field">
-            <span data-i18n="f.braceHeight">Brace height</span>
-            <span class="input"><input name="braceHeight" type="number" inputmode="decimal" min="4" max="11" step="0.125" required><em>in</em></span>
-            <small class="hint" data-metric="braceHeight"></small>
-          </label>
           <label class="field" data-only="compound">
             <span data-i18n="f.cam">Cam profile</span>
             <select name="cam">
@@ -54,27 +54,67 @@
               <option value="hard" data-i18n="f.cam.hard">Hard / speed cam</option>
             </select>
           </label>
-          <label class="field" data-only="trad">
-            <span data-i18n="f.string">String</span>
-            <select name="string">
-              <option value="dacron" data-i18n="f.string.dacron">Dacron (B-50)</option>
-              <option value="modern" data-i18n="f.string.modern">Modern (Fast Flight, 8125…)</option>
-            </select>
-          </label>
-          <label class="field" data-only="trad">
-            <span data-i18n="f.centershot">Arrow shelf</span>
-            <select name="centershot">
-              <option value="past" data-i18n="f.centershot.past">Cut past centre</option>
-              <option value="center" data-i18n="f.centershot.center">Cut to centre</option>
-              <option value="before" data-i18n="f.centershot.before">Not cut to centre</option>
-            </select>
-          </label>
         </div>
+        <details id="bowDetails" class="more-details">
+          <summary data-i18n="f.details">Details &amp; adjustments</summary>
+          <div class="grid2">
+            <label class="field">
+              <span data-i18n="f.braceHeight">Brace height</span>
+              <span class="input"><input name="braceHeight" type="number" inputmode="decimal" min="4" max="11" step="0.125" required><em>in</em></span>
+              <small class="hint" data-metric="braceHeight"></small>
+            </label>
+            <label class="field" data-only="trad">
+              <span data-i18n="f.string">String</span>
+              <select name="string">
+                <option value="dacron" data-i18n="f.string.dacron">Dacron (B-50)</option>
+                <option value="modern" data-i18n="f.string.modern">Modern (Fast Flight, 8125…)</option>
+              </select>
+            </label>
+            <label class="field" data-only="trad">
+              <span data-i18n="f.centershot">Arrow shelf</span>
+              <select name="centershot">
+                <option value="past" data-i18n="f.centershot.past">Cut past centre</option>
+                <option value="center" data-i18n="f.centershot.center">Cut to centre</option>
+                <option value="before" data-i18n="f.centershot.before">Not cut to centre</option>
+              </select>
+            </label>
+          </div>
+          <p class="muted" data-i18n="f.details.hint">Optional: a measured speed refines the spine calculation.</p>
+          <div class="grid2">
+            <label class="field">
+              <span data-i18n="f.speed">Measured arrow speed</span>
+              <span class="input"><input name="speed" type="number" inputmode="decimal" min="80" max="400" step="any"><em>fps</em></span>
+              <small id="speedMetric" class="hint"></small>
+            </label>
+            <label class="field">
+              <span data-i18n="f.speedMass">Weight of the arrow measured</span>
+              <span class="input"><input name="speedMass" type="number" inputmode="decimal" min="150" max="1200" step="any"><em>gr</em></span>
+              <small id="speedMassMetric" class="hint"></small>
+            </label>
+          </div>
+          <p id="speedInfo" class="speed-info" aria-live="polite" hidden></p>
+        </details>
       </section>
 
       <section class="panel">
         <h2 data-i18n="f.arrow">Your arrow</h2>
+        <fieldset>
+          <legend data-i18n="f.material">Shaft</legend>
+          <div id="material" class="chips">
+            <button type="button" class="chip" data-material="carbon" data-i18n="f.material.carbon">Carbon (catalogue)</button>
+            <button type="button" class="chip" data-material="wood" data-i18n="f.material.wood">Wooden shaft</button>
+          </div>
+        </fieldset>
         <div class="grid2">
+          <label class="field" data-only="wood">
+            <span data-i18n="f.woodDia">Outer diameter</span>
+            <select name="woodDia"></select>
+          </label>
+          <label class="field" data-only="wood">
+            <span data-i18n="f.woodGpi">Shaft weight</span>
+            <span class="input"><input name="woodGpi" type="number" inputmode="decimal" min="4" max="25" step="0.1" data-i18n-placeholder="f.auto"><em>gpi</em></span>
+            <small id="woodGpiHint" class="hint"></small>
+          </label>
           <label class="field">
             <span data-i18n="f.arrowLength">Arrow length</span>
             <span class="input"><input name="arrowLength" type="number" inputmode="decimal" min="20" max="34" step="0.25" required><em>in</em></span>
@@ -85,31 +125,36 @@
             <span class="input"><input name="point" type="number" inputmode="numeric" min="0" max="400" step="5" required><em>gr</em></span>
             <small class="hint" data-metric="point"></small>
           </label>
-          <label class="field">
-            <span data-i18n="f.insert">Insert</span>
-            <span class="input"><input name="insert" type="number" inputmode="numeric" min="0" max="150" step="1" data-i18n-placeholder="f.auto"><em>gr</em></span>
-            <small class="hint" data-i18n="f.insert.hint">Empty: the shaft's own insert</small>
-          </label>
-          <label class="field">
-            <span data-i18n="f.nock">Nock</span>
-            <span class="input"><input name="nock" type="number" inputmode="numeric" min="0" max="60" step="1" data-i18n-placeholder="f.auto"><em>gr</em></span>
-            <small class="hint" data-i18n="f.nock.hint">Empty: the shaft's own nock</small>
-          </label>
-          <label class="field">
-            <span data-i18n="f.fletching">Fletching (total)</span>
-            <span class="input"><input name="fletching" type="number" inputmode="numeric" min="0" max="80" step="1" required><em>gr</em></span>
-            <small class="hint" data-i18n="f.fletching.hint">e.g. 3 vanes × 6 gr = 18</small>
-          </label>
         </div>
+        <details class="more-details">
+          <summary data-i18n="f.details">Details &amp; adjustments</summary>
+          <div class="grid2">
+            <label class="field">
+              <span data-i18n="f.insert">Insert</span>
+              <span class="input"><input name="insert" type="number" inputmode="numeric" min="0" max="150" step="1" data-i18n-placeholder="f.auto"><em>gr</em></span>
+              <small class="hint" data-i18n="f.insert.hint">Empty: the shaft's own insert</small>
+            </label>
+            <label class="field">
+              <span data-i18n="f.nock">Nock</span>
+              <span class="input"><input name="nock" type="number" inputmode="numeric" min="0" max="60" step="1" data-i18n-placeholder="f.auto"><em>gr</em></span>
+              <small class="hint" data-i18n="f.nock.hint">Empty: the shaft's own nock</small>
+            </label>
+            <label class="field">
+              <span data-i18n="f.fletching">Fletching (total)</span>
+              <span class="input"><input name="fletching" type="number" inputmode="numeric" min="0" max="80" step="1" required><em>gr</em></span>
+              <small class="hint" data-i18n="f.fletching.hint">e.g. 3 vanes × 6 gr = 18</small>
+            </label>
+          </div>
+        </details>
       </section>
 
       <section class="panel">
         <h2 data-i18n="f.prefs">Preferences</h2>
-        <fieldset>
+        <fieldset data-only="carbon">
           <legend data-i18n="filters.category">Category</legend>
           <div id="prefCats" class="chips"></div>
         </fieldset>
-        <div class="grid2">
+        <div class="grid2" data-only="carbon">
           <label class="field wide">
             <span data-i18n="f.innerDia">Inner diameter</span>
             <select name="innerDia">

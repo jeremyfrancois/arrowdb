@@ -3,19 +3,26 @@ import {
   t, addStrings, translatePage, $, $$, esc, icon, isNum, loadArrows, CATEGORY_ICONS,
   categoriesHtml, colorsHtml, linkHtml, straightnessHtml, lang,
 } from './common.js';
-import { BOW_TYPES, rate, arrowMetrics, idealSpine } from './spine.js';
+import { BOW_TYPES, rate, arrowMetrics, idealSpine, woodSpine, WOOD_DIAMETERS, speedCorrection, SPEED_LIMITS } from './spine.js';
 
 addStrings({
   en: {
     'f.bow': 'Your bow',
     'f.bowType': 'Bow type',
-    'bow.olympic': 'Olympic recurve',
-    'bow.barebow': 'Barebow',
-    'bow.hyper': 'Hyper-recurve',
-    'bow.trad_recurve': 'Traditional recurve',
+    'bow.recurve': 'Recurve',
     'bow.longbow': 'Longbow',
     'bow.compound': 'Compound',
-    'bow.hyper.hint': 'Limbs with a pronounced recurve (Border CV2 and above, Uukha VX…)',
+    'f.limbs': 'Limb type',
+    'f.limbs.longbow_standard': 'Standard (wood / fibreglass)',
+    'f.limbs.longbow_carbon': 'Carbon',
+    'f.limbs.longbow_standard.hint': '',
+    'f.limbs.longbow_carbon.hint': 'Faster than standard limbs: needs a slightly stiffer shaft',
+    'f.limbs.recurve_standard': 'Standard',
+    'f.limbs.recurve_competition': 'Competition (carbon)',
+    'f.limbs.recurve_super': 'Super-recurve',
+    'f.limbs.recurve_standard.hint': 'Traditional recurve, wood / fibreglass limbs',
+    'f.limbs.recurve_competition.hint': 'Olympic recurve and barebow',
+    'f.limbs.recurve_super.hint': 'Limbs with a pronounced recurve (Border CV2 and above, Uukha VX…)',
     'f.drawWeight': 'Draw weight on the fingers',
     'f.drawWeight.peak': 'Peak draw weight',
     'f.drawWeight.hint': 'Measured at your own draw length',
@@ -33,6 +40,15 @@ addStrings({
     'f.centershot.past': 'Cut past centre',
     'f.centershot.center': 'Cut to centre',
     'f.centershot.before': 'Not cut to centre',
+    'f.details': 'Details & adjustments',
+    'f.details.hint': 'Optional: a speed measured with a chronograph, at the draw weight and draw length above, refines the spine calculation.',
+    'f.speed': 'Measured arrow speed',
+    'f.speedMass': 'Weight of the arrow measured',
+    'f.speed.both': 'Fill in both the speed and the total weight of that arrow to apply the correction.',
+    'f.speed.invalid': 'Not applied: the speed must be {s0}–{s1} fps and the arrow weight {m0}–{m1} gr.',
+    'f.speed.result': 'Expected for this set-up: about {exp} fps. Measured: {fps} fps. Equivalent weight corrected by {pct}.',
+    'f.speed.clamped': 'The gap is unusually large, so the correction was capped. Check the speed, arrow weight and draw weight.',
+    'factor.speed': 'Measured speed',
     'f.arrow': 'Your arrow',
     'f.arrowLength': 'Arrow length',
     'f.arrowLength.hint': 'Nock throat to end of shaft',
@@ -44,6 +60,21 @@ addStrings({
     'f.fletching': 'Fletching (total)',
     'f.fletching.hint': 'e.g. 3 vanes × 6 gr = 18',
     'f.auto': 'auto',
+    'f.material': 'Shaft',
+    'f.material.carbon': 'Carbon (catalogue)',
+    'f.material.wood': 'Wooden shaft',
+    'f.woodDia': 'Outer diameter',
+    'f.woodGpi': 'Shaft weight',
+    'f.woodGpi.hint': 'Empty: {gpi} gpi, typical for {dia}',
+    'f.woodGpi.total': '{gr} gr for the shaft alone',
+    'f.woodSpine': 'Wooden shaft spine',
+    'f.woodGroup': 'Order a {lo}–{hi} lb spine group',
+    'f.woodFor': '{dia} shaft, {gpi} gpi, cut at {len}"',
+    'f.woodRange': 'Usual range for {dia}: {lo}–{hi} lb.',
+    'f.woodOut': 'This spine is outside the usual range of {dia} shafts ({lo}–{hi} lb).',
+    'f.woodSuggest': 'Consider {dias}.',
+    'f.woodNote': 'Wooden shafts vary from one to the next: have them spined and weighed, then confirm with bare-shaft tuning. Spine in lb follows the AMO standard (2 lb on a 26" span).',
+    'f.or': ' or ',
     'f.prefs': 'Preferences',
     'f.allCats': 'All',
     'f.innerDia': 'Inner diameter',
@@ -99,22 +130,31 @@ addStrings({
         <li><strong>Static spine.</strong> The spine number (ASTM F2031: deflection in thousandths of an inch under 1.94 lb on a 28" span) is inversely proportional to the shaft's bending stiffness.</li>
         <li><strong>Arrow length.</strong> Required stiffness grows with length to the power 2.5, between Euler buckling (2) and static bending (3). Williams (Bristol, 2025), using Park's model, found that manufacturer charts recommend shafts that are too stiff for long arrows.</li>
         <li><strong>Front mass.</strong> A heavier point and insert increase the load carried by the shaft: the arrow acts weaker. The effect is computed from the share of the arrow's mass in front of the shaft's middle.</li>
-        <li><strong>Bow.</strong> The draw weight is scaled by the bow type (efficiency and how the string is released), the cam profile, the string material, the centre shot and the power stroke.</li>
-        <li><strong>Calibration.</strong> The model is set so that its results agree with manufacturers' selection charts for reference set-ups (for example, an Olympic recurve at 40 lb with a 28" arrow needs a spine of about 600).</li>
+        <li><strong>Bow.</strong> The draw weight is scaled by the bow and limb type (efficiency and how the string is released), the cam profile, the string material, the centre shot and the power stroke.</li>
+        <li><strong>Measured speed (optional).</strong> The arrow's kinetic energy is compared with that of a typical bow of the same type and settings. At equal arrow weight, the force on the shaft follows the square of the speed: a bow 3% faster than expected needs a shaft about 6% stiffer. The correction is limited to −25% / +30%.</li>
+        <li><strong>Calibration.</strong> The model is set so that its results agree with manufacturers' selection charts for reference set-ups (for example, a recurve with competition limbs at 40 lb with a 28" arrow needs a spine of about 600).</li>
       </ol>
+      <p><strong>Wooden shafts.</strong> Wooden shafts are sold by spine in pounds and by outer diameter (5/16", 11/32", 23/64"). ArrowDB runs the same model with the wooden shaft's weight (gpi) and no insert, then converts the ideal static spine to AMO pounds: 26 divided by the deflection in inches under 2 lb on a 26" span. This spine is often higher than the draw weight of the bow.</p>
       <p><strong>Limits.</strong> Tapered or barrelled shafts (X10, A/C/E…) are treated as parallel shafts of the same spine. Release quality, plunger setting and bow tuning are not modelled. Treat the result as a starting point and confirm it with bare-shaft or paper tuning. On a compound, recent tests show that a slightly stiffer shaft is easier to tune than a weaker one, so the stiff side tolerance is wider.</p>
       <p class="refs"><strong>References.</strong> Klopsteg P.E., <em>Physics of bows and arrows</em>, Am. J. Phys. 11 (1943). Pekalski R., <em>Experimental and theoretical research in archery</em>, J. Sports Sci. 8 (1990). Kooi B.W. &amp; Sparenberg J.A., <em>On the mechanics of the arrow: Archer's Paradox</em>, J. Eng. Math. (1997). Park J.L., <em>Arrow behaviour in the lateral plane during and immediately following the power stroke of a recurve archery bow</em>, Proc. IMechE P 227 (2013). Williams A., <em>Modelling arrow dynamics for optimised recurve archery arrow selection</em>, University of Bristol (2025). ASTM F2031, <em>Standard test method for measurement of arrow shaft static spine</em>.</p>`,
   },
   fr: {
     'f.bow': 'Votre arc',
     'f.bowType': 'Type d\'arc',
-    'bow.olympic': 'Classique olympique',
-    'bow.barebow': 'Barebow',
-    'bow.hyper': 'Hyper-recurve',
-    'bow.trad_recurve': 'Recurve traditionnel',
+    'bow.recurve': 'Recurve',
     'bow.longbow': 'Longbow',
     'bow.compound': 'Poulies',
-    'bow.hyper.hint': 'Branches à forte courbure (Border CV2 et plus, Uukha VX…)',
+    'f.limbs': 'Type de branches',
+    'f.limbs.longbow_standard': 'Standard (bois / fibre de verre)',
+    'f.limbs.longbow_carbon': 'Carbone',
+    'f.limbs.longbow_standard.hint': '',
+    'f.limbs.longbow_carbon.hint': 'Plus rapide qu\'un longbow standard : demande un tube un peu plus raide',
+    'f.limbs.recurve_standard': 'Standard',
+    'f.limbs.recurve_competition': 'Compétition (carbone)',
+    'f.limbs.recurve_super': 'Super-recurve',
+    'f.limbs.recurve_standard.hint': 'Recurve traditionnel, branches bois / fibre de verre',
+    'f.limbs.recurve_competition.hint': 'Classique olympique et barebow',
+    'f.limbs.recurve_super.hint': 'Branches à forte courbure (Border CV2 et plus, Uukha VX…)',
     'f.drawWeight': 'Puissance aux doigts',
     'f.drawWeight.peak': 'Puissance maximale',
     'f.drawWeight.hint': 'Mesurée à votre allonge',
@@ -132,6 +172,15 @@ addStrings({
     'f.centershot.past': 'Au-delà du centre',
     'f.centershot.center': 'Au centre',
     'f.centershot.before': 'En deçà du centre',
+    'f.details': 'Détails et ajustements',
+    'f.details.hint': 'Facultatif : une vitesse mesurée au chronographe, à la puissance et à l\'allonge indiquées ci-dessus, affine le calcul du spine.',
+    'f.speed': 'Vitesse de flèche mesurée',
+    'f.speedMass': 'Poids de la flèche mesurée',
+    'f.speed.both': 'Renseignez la vitesse et le poids total de cette flèche pour appliquer la correction.',
+    'f.speed.invalid': 'Non appliqué : la vitesse doit être de {s0} à {s1} fps et le poids de flèche de {m0} à {m1} gr.',
+    'f.speed.result': 'Attendue pour ce réglage : environ {exp} fps. Mesurée : {fps} fps. Puissance équivalente corrigée de {pct}.',
+    'f.speed.clamped': 'L\'écart est inhabituel : la correction a été plafonnée. Vérifiez la vitesse, le poids de flèche et la puissance.',
+    'factor.speed': 'Vitesse mesurée',
     'f.arrow': 'Votre flèche',
     'f.arrowLength': 'Longueur de flèche',
     'f.arrowLength.hint': 'Du fond d\'encoche au bout du tube',
@@ -143,6 +192,21 @@ addStrings({
     'f.fletching': 'Empennage (total)',
     'f.fletching.hint': 'ex. 3 plumes × 6 gr = 18',
     'f.auto': 'auto',
+    'f.material': 'Matériau du tube',
+    'f.material.carbon': 'Carbone (catalogue)',
+    'f.material.wood': 'Fût bois',
+    'f.woodDia': 'Diamètre extérieur',
+    'f.woodGpi': 'Poids du fût',
+    'f.woodGpi.hint': 'Vide : {gpi} gpi, typique en {dia}',
+    'f.woodGpi.total': '{gr} gr pour le fût seul',
+    'f.woodSpine': 'Spine du fût bois',
+    'f.woodGroup': 'Commander des fûts de {lo}–{hi} lb',
+    'f.woodFor': 'fût {dia}, {gpi} gpi, coupé à {len}"',
+    'f.woodRange': 'Plage habituelle en {dia} : {lo}–{hi} lb.',
+    'f.woodOut': 'Ce spine sort de la plage habituelle des fûts {dia} ({lo}–{hi} lb).',
+    'f.woodSuggest': 'Envisagez plutôt {dias}.',
+    'f.woodNote': 'Les fûts bois varient d\'un fût à l\'autre : faites-les trier par spine et par poids, puis confirmez par un réglage tube nu. Le spine en livres suit la norme AMO (2 lb, entraxe de 26").',
+    'f.or': ' ou ',
     'f.prefs': 'Préférences',
     'f.allCats': 'Toutes',
     'f.innerDia': 'Diamètre intérieur',
@@ -198,25 +262,33 @@ addStrings({
         <li><strong>Spine statique.</strong> Le spine (ASTM F2031 : flèche en millièmes de pouce sous 1,94 lb sur un entraxe de 28") est inversement proportionnel à la rigidité en flexion du tube.</li>
         <li><strong>Longueur.</strong> La rigidité nécessaire croît avec la longueur à la puissance 2,5, entre le flambage d'Euler (2) et la flexion statique (3). Williams (Bristol, 2025), avec le modèle de Park, montre que les tables des fabricants recommandent des tubes trop raides pour les flèches longues.</li>
         <li><strong>Masse à l'avant.</strong> Une pointe et un insert plus lourds augmentent la charge supportée par le tube : la flèche se comporte plus souple. L'effet est calculé à partir de la part de la masse située en avant du milieu du tube.</li>
-        <li><strong>Arc.</strong> La puissance est corrigée selon le type d'arc (rendement et mode de lâcher), le profil des cames, la corde, la fenêtre et la course de propulsion.</li>
-        <li><strong>Calibrage.</strong> Le modèle est réglé pour concorder avec les tables des fabricants sur des réglages de référence (par exemple un classique olympique de 40 lb avec une flèche de 28" demande un spine d'environ 600).</li>
+        <li><strong>Arc.</strong> La puissance est corrigée selon le type d'arc et de branches (rendement et mode de lâcher), le profil des cames, la corde, la fenêtre et la course de propulsion.</li>
+        <li><strong>Vitesse mesurée (facultatif).</strong> L'énergie cinétique de la flèche est comparée à celle d'un arc courant de même type et de mêmes réglages. À poids de flèche égal, la force exercée sur le tube suit le carré de la vitesse : un arc 3 % plus rapide que prévu demande un tube environ 6 % plus raide. La correction est limitée à −25 % / +30 %.</li>
+        <li><strong>Calibrage.</strong> Le modèle est réglé pour concorder avec les tables des fabricants sur des réglages de référence (par exemple un recurve à branches de compétition de 40 lb avec une flèche de 28" demande un spine d'environ 600).</li>
       </ol>
+      <p><strong>Fûts bois.</strong> Les fûts bois sont vendus par spine en livres et par diamètre extérieur (5/16", 11/32", 23/64"). ArrowDB applique le même modèle avec le poids du fût (gpi), sans insert, puis convertit le spine statique idéal en livres AMO : 26 divisé par la déflexion en pouces sous 2 lb avec un entraxe de 26". Ce spine est souvent supérieur à la puissance de l'arc.</p>
       <p><strong>Limites.</strong> Les tubes coniques ou en tonneau (X10, A/C/E…) sont traités comme des tubes droits de même spine. La qualité du lâcher, le réglage du berger button et le réglage de l'arc ne sont pas modélisés. Prenez le résultat comme point de départ et confirmez-le par un réglage tube nu ou au papier. Sur un arc à poulies, des essais récents montrent qu'un tube un peu plus raide se règle plus facilement qu'un tube trop souple : la tolérance côté raide est donc plus large.</p>
       <p class="refs"><strong>Références.</strong> Klopsteg P.E., <em>Physics of bows and arrows</em>, Am. J. Phys. 11 (1943). Pekalski R., <em>Experimental and theoretical research in archery</em>, J. Sports Sci. 8 (1990). Kooi B.W. &amp; Sparenberg J.A., <em>On the mechanics of the arrow: Archer's Paradox</em>, J. Eng. Math. (1997). Park J.L., <em>Arrow behaviour in the lateral plane during and immediately following the power stroke of a recurve archery bow</em>, Proc. IMechE P 227 (2013). Williams A., <em>Modelling arrow dynamics for optimised recurve archery arrow selection</em>, University of Bristol (2025). ASTM F2031, <em>Standard test method for measurement of arrow shaft static spine</em>.</p>`,
   },
 });
 
-// Defaults by bow type: draw weight, brace height, point, fletching, arrow length offset from draw length.
+// Defaults by bow profile: draw weight, brace height, point, fletching, arrow length offset from draw length.
 const DEFAULTS = {
-  olympic:      { drawWeight: 38, drawLength: 28, braceHeight: 8.75, point: 110, fletching: 6,  lengthOffset: 0.5, cats: ['target'] },
-  barebow:      { drawWeight: 36, drawLength: 28, braceHeight: 8.5,  point: 150, fletching: 6,  lengthOffset: 0.5, cats: ['target'] },
-  hyper:        { drawWeight: 40, drawLength: 28, braceHeight: 8.75, point: 110, fletching: 6,  lengthOffset: 0.5, cats: ['target'] },
-  trad_recurve: { drawWeight: 45, drawLength: 28, braceHeight: 7.75, point: 125, fletching: 15, lengthOffset: 1, cats: [], string: 'modern', centershot: 'past' },
-  longbow:      { drawWeight: 45, drawLength: 28, braceHeight: 7,    point: 125, fletching: 15, lengthOffset: 1, cats: [], string: 'dacron', centershot: 'before' },
-  compound:     { drawWeight: 60, drawLength: 29, braceHeight: 6.5,  point: 100, fletching: 18, lengthOffset: -1, cats: ['target', 'hunting'], cam: 'medium' },
+  recurve_competition: { drawWeight: 38, drawLength: 28, braceHeight: 8.75, point: 110, fletching: 6,  lengthOffset: 0.5, cats: ['target'] },
+  recurve_super:       { drawWeight: 40, drawLength: 28, braceHeight: 8.75, point: 110, fletching: 6,  lengthOffset: 0.5, cats: ['target'] },
+  recurve_standard:    { drawWeight: 45, drawLength: 28, braceHeight: 7.75, point: 125, fletching: 15, lengthOffset: 1, cats: [], string: 'modern', centershot: 'past' },
+  longbow_standard:    { drawWeight: 45, drawLength: 28, braceHeight: 7,    point: 125, fletching: 15, lengthOffset: 1, cats: [], string: 'modern', centershot: 'before' },
+  longbow_carbon:      { drawWeight: 45, drawLength: 28, braceHeight: 7,    point: 125, fletching: 15, lengthOffset: 1, cats: [], string: 'modern', centershot: 'before' },
+  compound:            { drawWeight: 60, drawLength: 29, braceHeight: 6.5,  point: 100, fletching: 18, lengthOffset: -1, cats: ['target', 'hunting'], cam: 'medium' },
 };
-const TRAD = ['trad_recurve', 'longbow'];
-const FIELDS = ['drawWeight', 'drawLength', 'braceHeight', 'cam', 'string', 'centershot', 'arrowLength', 'point', 'insert', 'nock', 'fletching', 'innerDia', 'sort'];
+const BOW_KINDS = ['recurve', 'longbow', 'compound'];
+const LIMBS = { recurve: ['standard', 'competition', 'super'], longbow: ['standard', 'carbon'] };
+const DEFAULT_LIMBS = { recurve: 'competition', longbow: 'standard', compound: '' };
+// Bow types of earlier versions, still found in saved set-ups and shared links.
+const LEGACY_TYPES = { olympic: 'competition', barebow: 'competition', hyper: 'super', trad_recurve: 'standard' };
+// Profile of the spine model for a bow type and, for recurves and longbows, its limbs.
+const profileOf = (type, limbs) => (LIMBS[type] ? `${type}_${limbs}` : type);
+const FIELDS = ['limbs', 'speed', 'speedMass', 'material', 'woodDia', 'woodGpi', 'drawWeight', 'drawLength', 'braceHeight', 'cam', 'string', 'centershot', 'arrowLength', 'point', 'insert', 'nock', 'fletching', 'innerDia', 'sort'];
 const DEFAULT_INSERT = 12;
 const DEFAULT_NOCK = 8;
 const PAGE = 15;
@@ -230,10 +302,11 @@ let shown = 0;
 let state = {};
 
 // ---------- State ----------
-function defaultsFor(type) {
-  const d = DEFAULTS[type];
+function defaultsFor(type, limbs) {
+  const d = DEFAULTS[profileOf(type, limbs)];
   return {
     type,
+    limbs,
     drawWeight: d.drawWeight,
     drawLength: d.drawLength,
     braceHeight: d.braceHeight,
@@ -247,6 +320,11 @@ function defaultsFor(type) {
     fletching: d.fletching,
     innerDia: '',
     sort: 'fit',
+    material: 'carbon',
+    woodDia: '22',
+    woodGpi: '',
+    speed: '',
+    speedMass: '',
     cats: [...d.cats],
     brands: [],
   };
@@ -262,10 +340,17 @@ function loadState() {
   } else {
     try { saved = JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch { saved = {}; }
   }
-  const type = BOW_TYPES[saved.type] ? saved.type : 'olympic';
-  state = { ...defaultsFor(type), ...pick(saved, [...FIELDS, 'cats', 'brands']), type };
+  if (Object.hasOwn(LEGACY_TYPES, saved.type)) {
+    saved.limbs = LEGACY_TYPES[saved.type];
+    saved.type = 'recurve';
+  }
+  const type = BOW_KINDS.includes(saved.type) ? saved.type : 'recurve';
+  const limbs = LIMBS[type]?.includes(saved.limbs) ? saved.limbs : DEFAULT_LIMBS[type];
+  state = { ...defaultsFor(type, limbs), ...pick(saved, [...FIELDS, 'cats', 'brands']), type, limbs };
   state.cats = (state.cats || []).filter(c => CATEGORY_ICONS[c]);
   state.brands = Array.isArray(state.brands) ? state.brands : [];
+  if (state.material !== 'wood') state.material = 'carbon';
+  if (!WOOD_DIAMETERS[state.woodDia]) state.woodDia = '22';
 }
 
 const pick = (obj, keys) => Object.fromEntries(keys.filter(k => obj[k] !== undefined && obj[k] !== null).map(k => [k, obj[k]]));
@@ -284,22 +369,35 @@ function shareUrl() {
   return `${location.origin}${location.pathname}#${p}`;
 }
 
+// Other limbs on the same bow: adopt their defaults, but keep every value the archer has changed.
+function changeLimbs(limbs) {
+  const before = defaultsFor(state.type, state.limbs);
+  const after = defaultsFor(state.type, limbs);
+  const length = Number(state.drawLength);
+  before.arrowLength = length + DEFAULTS[profileOf(state.type, state.limbs)].lengthOffset;
+  after.arrowLength = length + DEFAULTS[profileOf(state.type, limbs)].lengthOffset;
+  ['drawWeight', 'braceHeight', 'point', 'fletching', 'arrowLength', 'cats'].forEach(k => {
+    if (String(state[k]) === String(before[k])) state[k] = after[k];
+  });
+  state.limbs = limbs;
+}
+
 // ---------- Form ----------
 function buildForm() {
   const types = $('#bowTypes');
-  Object.keys(BOW_TYPES).forEach(type => {
+  BOW_KINDS.forEach(type => {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'chip';
     b.dataset.type = type;
     b.textContent = t('bow.' + type);
-    if (type === 'hyper') b.title = t('bow.hyper.hint');
     b.addEventListener('click', () => {
       if (state.type === type) return;
       // Keep what the archer typed for their body (draw length); reset bow-specific values.
-      const keep = { drawLength: state.drawLength, innerDia: state.innerDia, sort: state.sort, brands: state.brands };
-      const lengthOffset = DEFAULTS[type].lengthOffset;
-      state = { ...defaultsFor(type), ...keep, arrowLength: Number(keep.drawLength) + lengthOffset };
+      const keep = { drawLength: state.drawLength, innerDia: state.innerDia, sort: state.sort, brands: state.brands, material: state.material, woodDia: state.woodDia, woodGpi: state.woodGpi };
+      const limbs = DEFAULT_LIMBS[type];
+      const { lengthOffset } = DEFAULTS[profileOf(type, limbs)];
+      state = { ...defaultsFor(type, limbs), ...keep, arrowLength: Number(keep.drawLength) + lengthOffset };
       fillForm();
       update();
     });
@@ -328,13 +426,30 @@ function buildForm() {
     cats.append(b);
   });
 
+  $$('#material [data-material]').forEach(b => b.addEventListener('click', () => {
+    if (state.material === b.dataset.material) return;
+    state.material = b.dataset.material;
+    fillForm();
+    update();
+  }));
+
+  Object.entries(WOOD_DIAMETERS).forEach(([key, d]) => {
+    form.woodDia.append(new Option(`${d.label} · ${num(d.inch * 25.4, 1)} mm`, key));
+  });
+
   form.addEventListener('input', e => {
     const name = e.target.name;
     if (!name) return;
+    if (name === 'limbs') {
+      changeLimbs(e.target.value);
+      fillForm();
+      update();
+      return;
+    }
     state[name] = e.target.value;
     // Arrow length follows draw length until the archer edits it.
     if (name === 'drawLength' && !form.arrowLength.dataset.touched) {
-      const v = Number(e.target.value) + DEFAULTS[state.type].lengthOffset;
+      const v = Number(e.target.value) + DEFAULTS[profileOf(state.type, state.limbs)].lengthOffset;
       if (Number.isFinite(v)) { state.arrowLength = v; form.arrowLength.value = v; }
     }
     if (name === 'arrowLength') form.arrowLength.dataset.touched = '1';
@@ -344,7 +459,7 @@ function buildForm() {
   form.addEventListener('submit', e => e.preventDefault());
 
   $('#resetSetup').addEventListener('click', () => {
-    state = defaultsFor(state.type);
+    state = { ...defaultsFor(state.type, state.limbs), material: state.material };
     delete form.arrowLength.dataset.touched;
     fillForm();
     update();
@@ -374,6 +489,8 @@ function buildForm() {
 }
 
 function fillForm() {
+  const limbTypes = LIMBS[state.type] || [];
+  form.limbs.replaceChildren(...limbTypes.map(l => new Option(t(`f.limbs.${state.type}_${l}`), l)));
   FIELDS.forEach(k => { if (form[k]) form[k].value = state[k] ?? ''; });
   $$('#bowTypes [data-type]').forEach(b => b.setAttribute('aria-pressed', b.dataset.type === state.type));
   $$('#prefCats [data-cat]').forEach(b => {
@@ -382,9 +499,16 @@ function fillForm() {
   });
   const compound = state.type === 'compound';
   $$('[data-only="compound"]').forEach(n => { n.hidden = !compound; });
-  $$('[data-only="trad"]').forEach(n => { n.hidden = !TRAD.includes(state.type); });
+  $$('[data-only="trad"]').forEach(n => { n.hidden = compound; });
+  $$('[data-only="limbs"]').forEach(n => { n.hidden = !limbTypes.length; });
+  $('#limbsHint').textContent = limbTypes.length ? t(`f.limbs.${profileOf(state.type, state.limbs)}.hint`) : '';
   $('#drawWeightLabel').textContent = t(compound ? 'f.drawWeight.peak' : 'f.drawWeight');
   $('#drawWeightHint').textContent = t(compound ? 'f.drawWeight.peakHint' : 'f.drawWeight.hint');
+  if (state.speed !== '' || state.speedMass !== '') $('#bowDetails').open = true;
+  const wood = state.material === 'wood';
+  $$('#material [data-material]').forEach(b => b.setAttribute('aria-pressed', b.dataset.material === state.material));
+  $$('[data-only="wood"]').forEach(n => { n.hidden = !wood; });
+  $$('[data-only="carbon"]').forEach(n => { n.hidden = wood; });
   updateMetricHints();
 }
 
@@ -395,18 +519,49 @@ function updateMetricHints() {
     if (!Number.isFinite(v) || state[n.dataset.metric] === '') { n.textContent = ''; return; }
     n.textContent = n.dataset.metric === 'point' ? `${fmt(v * 0.0648, 1)} g` : `${fmt(v * 2.54, 1)} cm`;
   });
+  $('#speedMetric').textContent = state.speed !== '' ? `${fmt(Number(state.speed) * 0.3048, 1)} m/s` : '';
+  $('#speedMassMetric').textContent = state.speedMass !== '' ? `${fmt(Number(state.speedMass) * 0.0648, 1)} g` : '';
+  updateSpeedInfo();
+  const d = WOOD_DIAMETERS[state.woodDia];
+  const gpi = Number(state.woodGpi);
+  const len = Number(state.arrowLength);
+  $('#woodGpiHint').textContent = state.woodGpi !== '' && gpi > 0
+    ? (len > 0 ? t('f.woodGpi.total', { gr: fmt(gpi * len, 0) }) : '')
+    : t('f.woodGpi.hint', { gpi: fmt(d.gpi, 1), dia: d.label });
+}
+
+// Says what the measured speed changes, or why it is not used.
+function updateSpeedInfo() {
+  const box = $('#speedInfo');
+  const bow = bowFromState();
+  const empty = state.speed === '' && state.speedMass === '';
+  box.hidden = empty || !valid(bow);
+  if (box.hidden) return;
+  const fix = speedCorrection(bow);
+  box.classList.toggle('warning', !!fix?.clamped);
+  if (fix) {
+    const text = t('f.speed.result', { exp: num(fix.expected), fps: num(bow.speed), pct: signedPct(fix.factor) });
+    box.textContent = fix.clamped ? `${text} ${t('f.speed.clamped')}` : text;
+  } else if (state.speed === '' || state.speedMass === '') {
+    box.textContent = t('f.speed.both');
+  } else {
+    const { speed: [s0, s1], speedMass: [m0, m1] } = SPEED_LIMITS;
+    box.textContent = t('f.speed.invalid', { s0, s1, m0, m1 });
+  }
 }
 
 // ---------- Computation ----------
 function bowFromState() {
   return {
-    type: state.type,
+    type: profileOf(state.type, state.limbs),
     drawWeight: Number(state.drawWeight),
     drawLength: Number(state.drawLength),
     braceHeight: Number(state.braceHeight),
     cam: state.cam,
     string: state.string,
     centershot: state.centershot,
+    speed: Number(state.speed),
+    speedMass: Number(state.speedMass),
   };
 }
 
@@ -442,9 +597,22 @@ function buildFor(spec) {
   };
 }
 
+// Wooden shafts: no insert unless the archer enters one; gpi typical of the diameter unless entered.
+function woodBuild() {
+  const d = WOOD_DIAMETERS[state.woodDia];
+  const gpi = Number(state.woodGpi);
+  return buildFor({ weight: state.woodGpi !== '' && gpi > 0 ? gpi : d.gpi, insert: 0 });
+}
+
+function computeWood(bow) {
+  const build = woodBuild();
+  return { bow, wood: true, build, fit: woodSpine(bow, build, state.woodDia), metrics: arrowMetrics(bow, build), results: [] };
+}
+
 function compute() {
   const bow = bowFromState();
   if (!valid(bow)) return null;
+  if (state.material === 'wood') return computeWood(bow);
   const family = state.innerDia ? idFamilies.byValue : null;
   const len = Number(state.arrowLength);
   const out = [];
@@ -483,7 +651,7 @@ const signedPct = f => `${f >= 1 ? '+' : '−'}${num(Math.abs(f - 1) * 100, 0)} 
 
 function renderBrands(data) {
   const box = $('#brandFilter');
-  if (!data) { box.hidden = true; return; }
+  if (!data || data.wood) { box.hidden = true; return; }
   const counts = { ...data.brandCounts };
   state.brands.forEach(b => { if (!(b in counts)) counts[b] = 0; });
   const names = Object.keys(counts).sort((a, b) => a.localeCompare(b));
@@ -537,6 +705,7 @@ function renderSummary(data) {
     box.innerHTML = `<p class="muted">${esc(t('f.invalid'))}</p>`;
     return;
   }
+  if (data.wood) { renderWood(data); return; }
   const { bow, results: res } = data;
   // Ideal spine shown for the best result's shaft, or a typical 8 gpi shaft.
   const ref = res[0]?.best.build || buildFor({ weight: 8 });
@@ -553,6 +722,37 @@ function renderSummary(data) {
     ${factors ? `<details class="factors"><summary>${esc(t('f.factors'))}</summary><ul>${factors}</ul></details>` : ''}
     <p class="count">${t('f.count', { n: res.length })}</p>`;
   $('#jump').textContent = t('f.jump', { n: res.length });
+}
+
+function renderWood({ bow, build, fit, metrics: m }) {
+  const d = WOOD_DIAMETERS[state.woodDia];
+  const factors = fit.factors
+    .filter(([, f]) => Math.abs(f - 1) >= 0.005)
+    .map(([k, f]) => `<li><span>${esc(t('factor.' + k))}</span><b>${signedPct(f)}</b></li>`)
+    .join('');
+  const range = { dia: d.label, lo: d.range[0], hi: d.range[1] };
+  const others = fit.suits.filter(k => k !== state.woodDia).map(k => WOOD_DIAMETERS[k].label);
+  const rangeNote = fit.inRange
+    ? `<p class="muted">${esc(t('f.woodRange', range))}</p>`
+    : `<p class="warning">${esc(t('f.woodOut', range))}${others.length ? ' ' + esc(t('f.woodSuggest', { dias: others.join(t('f.or')) })) : ''}</p>`;
+  const lowGpp = bow.type === 'compound' && m.gpp < 5;
+  $('#summary').innerHTML = `
+    <div class="kpis">
+      <div class="kpi"><span>${esc(t('f.woodSpine'))}</span><strong>${num(fit.lb)} lb</strong><small>${esc(t('f.woodGroup', { lo: fit.group[0], hi: fit.group[1] }))}<br>${esc(t('f.woodFor', { dia: d.label, gpi: num(build.gpi, 1), len: num(build.length, 2).replace(/[.,]?0+$/, '') }))}</small></div>
+      <div class="kpi"><span>${esc(t('f.equivWeight'))}</span><strong>${num(fit.weight, 1)} lb</strong><small>${num(bow.drawWeight, 1)} lb × ${num(fit.weight / bow.drawWeight, 2)}</small></div>
+    </div>
+    ${factors ? `<details class="factors"><summary>${esc(t('f.factors'))}</summary><ul>${factors}</ul></details>` : ''}
+    <dl class="stats wood-stats">
+      <div><dt>${esc(t('r.total'))}</dt><dd>${num(m.total)} gr</dd></div>
+      <div><dt>${esc(t('r.foc'))}</dt><dd>${num(m.foc, 1)} %</dd></div>
+      <div><dt>${esc(t('r.gpp'))}</dt><dd class="${lowGpp ? 'warn' : ''}">${num(m.gpp, 1)}</dd></div>
+      <div><dt>GPI</dt><dd>${num(build.gpi, 1)}</dd></div>
+      <div><dt>${esc(t('r.od'))}</dt><dd>${num(d.inch * 25.4, 1)} mm</dd></div>
+    </dl>
+    ${rangeNote}
+    ${lowGpp ? `<p class="warning">${esc(t('r.gppWarn'))}</p>` : ''}
+    <p class="muted wood-note">${esc(t('f.woodNote'))}</p>`;
+  $('#jump').textContent = t('f.woodSpine') + ' ↓';
 }
 
 function gauge(bow, fit) {
@@ -611,7 +811,7 @@ let current = null;
 function renderResults(reset) {
   const list = $('#results');
   if (reset) { list.innerHTML = ''; shown = 0; }
-  if (!current) { $('#more').hidden = true; return; }
+  if (!current || current.wood) { $('#more').hidden = true; return; }
   const res = current.results;
   if (!res.length) {
     list.innerHTML = `<p class="state">${esc(t('f.none'))}</p>`;

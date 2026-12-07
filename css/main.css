@@ -631,3 +631,14 @@ td.model { white-space: normal; min-width: 130px; }
 .brand-head h2 { margin: 0; }
 .brand-head small { font-size: 13px; }
 .field.wide { grid-column: 1 / -1; }
+
+/* Collapsible details of the bow and arrow panels */
+.more-details { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 12px; }
+.more-details > summary { cursor: pointer; color: var(--accent); font-weight: 600; font-size: 14px; }
+.more-details > .grid2 { margin-top: 12px; }
+.more-details > p { margin: 8px 0 12px; font-size: 13px; }
+.more-details > .speed-info { margin: 10px 0 0; }
+
+/* Wooden shaft result */
+.summary .wood-stats { margin-top: 14px; }
+.summary .wood-stats ~ p { margin: 12px 0 0; font-size: 14px; }
