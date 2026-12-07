@@ -1,50 +1,39 @@
-'use strict';
+// Browse page: filterable catalogue of every arrow.
+import {
+  t, translatePage, $, esc, icon, isNum, trimZeros, loadArrows, CATEGORY_ICONS,
+  categoriesHtml, colorsHtml, linkHtml, straightnessHtml,
+} from './common.js';
 
-(() => {
-  // ---------- Configuration ----------
+{
   const MM_PER_INCH = 25.4;
-
-  const CATEGORIES = {
-    target: { label: 'Target', icon: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>' },
-    hunting: { label: 'Hunting', icon: '<path d="M12 3 5 13h4l-3 5h12l-3-5h4z"/><path d="M12 18v3"/>' },
-    traditional: { label: 'Traditional', icon: '<path d="M20 4C10 4 5 10 5 19"/><path d="M5 19c5-1 9-4 11-9"/><path d="M4 20l3-3"/>' },
-  };
 
   // Ranges shown as dual sliders. `get` returns the value(s) of a row for this filter.
   const RANGES = [
-    { key: 'spine', label: 'Spine', step: 5, get: r => r._spine, fmt: v => String(Math.round(v)) },
-    { key: 'gpi', label: 'Weight (GPI)', step: 0.1, get: r => r.weight, fmt: v => v.toFixed(1) },
-    { key: 'id', label: 'Inner diameter', step: 0.001, get: r => r.inner_diameter, diameter: true },
-    { key: 'od', label: 'Outer diameter', step: 0.001, get: r => r.outer_diameter, diameter: true },
-    { key: 'str', label: 'Straightness', step: 0.0005, get: r => r._straightness, fmt: v => '±' + trimZeros(v.toFixed(4)) },
+    { key: 'spine', label: 'col.spine', step: 5, get: r => r._spine, fmt: v => String(Math.round(v)) },
+    { key: 'gpi', label: 'range.gpi', step: 0.1, get: r => r.weight, fmt: v => v.toFixed(1) },
+    { key: 'id', label: 'range.id', step: 0.001, get: r => r.inner_diameter, diameter: true },
+    { key: 'od', label: 'range.od', step: 0.001, get: r => r.outer_diameter, diameter: true },
+    { key: 'str', label: 'range.str', step: 0.0005, get: r => r._straightness, fmt: v => '±' + trimZeros(v.toFixed(4)) },
   ];
 
   const SORTS = [
-    { key: 'model', label: 'Model', get: r => r.model.toLowerCase(), then: r => r._spine },
-    { key: 'maker', label: 'Brand', get: r => r.maker.toLowerCase(), then: r => r.model.toLowerCase() },
-    { key: 'spine', label: 'Spine', get: r => r._spine },
-    { key: 'weight', label: 'GPI', get: r => r.weight },
-    { key: 'inner_diameter', label: 'Inner diameter', get: r => r.inner_diameter },
-    { key: 'outer_diameter', label: 'Outer diameter', get: r => r.outer_diameter },
-    { key: 'straightness', label: 'Straightness', get: r => (r._straightness.length ? Math.min(...r._straightness) : undefined) },
-    { key: 'weight_tolerance', label: 'Weight tolerance', get: r => r.weight_tolerance },
-    { key: 'length', label: 'Length', get: r => r.length },
+    { key: 'model', label: 'col.model', get: r => r.model.toLowerCase(), then: r => r._spine },
+    { key: 'maker', label: 'col.brand', get: r => r.maker.toLowerCase(), then: r => r.model.toLowerCase() },
+    { key: 'spine', label: 'col.spine', get: r => r._spine },
+    { key: 'weight', label: 'col.gpi', get: r => r.weight },
+    { key: 'inner_diameter', label: 'sort.inner_diameter', get: r => r.inner_diameter },
+    { key: 'outer_diameter', label: 'sort.outer_diameter', get: r => r.outer_diameter },
+    { key: 'straightness', label: 'col.straightness', get: r => (r._straightness.length ? Math.min(...r._straightness) : undefined) },
+    { key: 'weight_tolerance', label: 'sort.weight_tolerance', get: r => r.weight_tolerance },
+    { key: 'length', label: 'col.length', get: r => r.length },
   ];
-
-  // Real photos for the finishes we have; plain CSS colours for the rest.
-  const SWATCH_IMAGES = {
-    'black carbon': 'black carbon', black: 'black carbon', 'carbon weave': 'black carbon weave',
-    'black carbon weave': 'black carbon weave', wood: 'wood', bamboo: 'wood', camo: 'camo',
-    green: 'green', white: 'white', gray: 'gray', grey: 'gray',
-  };
-  const SWATCH_COLORS = { silver: '#c0c4c8', yellow: '#facc15', 'fluo yellow': '#d9f99d', orange: '#fb923c', pink: '#f472b6' };
 
   const DESKTOP_PAGE = 80;
   const MOBILE_PAGE = 20;
   const mobileQuery = window.matchMedia('(max-width: 759px)');
 
   // ---------- State ----------
-  const rows = [];
+  let rows = [];
   const bounds = {};
   const state = {
     q: '',
@@ -59,18 +48,12 @@
   let renderedCount = 0;
 
   // ---------- Helpers ----------
-  const $ = sel => document.querySelector(sel);
   const el = (tag, attrs = {}, html) => {
     const node = document.createElement(tag);
     for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
     if (html !== undefined) node.innerHTML = html;
     return node;
   };
-  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const icon = paths => `<svg viewBox="0 0 24 24" aria-hidden="true">${paths}</svg>`;
-  const splitList = v => (v ? String(v).split(/[/,]/).map(s => s.trim().toLowerCase()).filter(Boolean) : []);
-  const trimZeros = s => s.replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '');
-  const isNum = v => typeof v === 'number' && !Number.isNaN(v);
   const fmtDiameter = v => {
     if (!isNum(v)) return '';
     return state.unit === 'mm' ? (v * MM_PER_INCH).toFixed(2) : v.toFixed(3);
@@ -78,43 +61,6 @@
   const unitLabel = () => (state.unit === 'mm' ? 'mm' : 'in');
   const rangeFmt = (cfg, v) => (cfg.diameter ? `${fmtDiameter(v)}` : cfg.fmt(v));
   const roundTo = (v, step) => Math.round(v / step) * step;
-
-  // ---------- Data loading ----------
-  async function load() {
-    const brands = await fetch('resources/brands.json').then(r => r.json());
-    const results = await Promise.allSettled(
-      brands.map(brand => fetch(`resources/brands/${encodeURIComponent(brand)}.json`).then(r => {
-        if (!r.ok) throw new Error(`HTTP ${r.status}`);
-        return r.json();
-      }))
-    );
-    let modelIndex = 0;
-    results.forEach((res, i) => {
-      if (res.status === 'rejected') {
-        console.warn(`ArrowDB: could not load brand "${brands[i]}"`, res.reason);
-        return;
-      }
-      res.value.forEach(model => {
-        const { specs = [], ...common } = model;
-        const group = `${brands[i]}#${modelIndex++}`;
-        specs.forEach(spec => rows.push(normalize({ ...common, ...spec }, group)));
-      });
-    });
-  }
-
-  function normalize(r, group) {
-    r.model = String(r.model || '').trim();
-    r.maker = String(r.maker || '').trim();
-    const spineNum = Number(r.spine);
-    r._spine = Number.isFinite(spineNum) ? spineNum : undefined;
-    r._cats = splitList(r.category).filter(c => CATEGORIES[c]);
-    r._colors = splitList(r.color);
-    const s = r.straightness;
-    r._straightness = (Array.isArray(s) ? s : s != null ? [s] : []).map(Number).filter(Number.isFinite).sort((a, b) => a - b);
-    r._group = group;
-    r._search = `${r.model} ${r.maker}`.toLowerCase();
-    return r;
-  }
 
   function computeBounds() {
     RANGES.forEach(cfg => {
@@ -218,10 +164,10 @@
   function buildFilters() {
     // Categories
     const catBox = $('#categories');
-    Object.entries(CATEGORIES).forEach(([key, c]) => {
+    Object.entries(CATEGORY_ICONS).forEach(([key, paths]) => {
       const n = rows.filter(r => r._cats.includes(key)).length;
       const btn = el('button', { type: 'button', class: 'chip', 'data-cat': key, 'aria-pressed': 'false' },
-        `${icon(c.icon)}${c.label} <small>${n}</small>`);
+        `${icon(paths)}${t('cat.' + key)} <small>${n}</small>`);
       btn.addEventListener('click', () => toggle(state.cats, key));
       catBox.append(btn);
     });
@@ -243,10 +189,10 @@
       const [min, max] = bounds[cfg.key];
       const fs = el('fieldset', { 'data-range': cfg.key });
       fs.innerHTML = `
-        <div class="range-head"><legend>${cfg.label}</legend><span class="range-val"></span></div>
+        <div class="range-head"><legend>${t(cfg.label)}</legend><span class="range-val"></span></div>
         <div class="dual">
-          <input type="range" min="${min}" max="${max}" step="${cfg.step}" aria-label="${cfg.label} minimum">
-          <input type="range" min="${min}" max="${max}" step="${cfg.step}" aria-label="${cfg.label} maximum">
+          <input type="range" min="${min}" max="${max}" step="${cfg.step}" aria-label="${esc(t('range.min', { label: t(cfg.label) }))}">
+          <input type="range" min="${min}" max="${max}" step="${cfg.step}" aria-label="${esc(t('range.max', { label: t(cfg.label) }))}">
         </div>`;
       const [lo, hi] = fs.querySelectorAll('input');
       const onInput = e => {
@@ -272,7 +218,7 @@
 
     // Sort select
     const sortSel = $('#sort');
-    SORTS.forEach(s => sortSel.append(new Option(s.label, s.key)));
+    SORTS.forEach(s => sortSel.append(new Option(t(s.label), s.key)));
     sortSel.addEventListener('change', () => { state.sort = sortSel.value; applyFilters(); });
     $('#sortDir').addEventListener('click', () => { state.dir = state.dir === 'asc' ? 'desc' : 'asc'; applyFilters(); });
 
@@ -329,7 +275,7 @@
     RANGES.forEach(updateRangeUi);
     $('#sort').value = state.sort;
     $('#sortDir').dataset.dir = state.dir;
-    $('#sortDir').setAttribute('aria-label', state.dir === 'asc' ? 'Ascending order, switch to descending' : 'Descending order, switch to ascending');
+    $('#sortDir').setAttribute('aria-label', t(state.dir === 'asc' ? 'sort.asc' : 'sort.desc'));
 
     const active = state.brands.size + state.cats.size + RANGES.filter(c => activeRange(c.key)).length;
     const badge = $('#filterBadge');
@@ -338,31 +284,6 @@
   }
 
   // ---------- Rendering ----------
-  function straightnessHtml(values) {
-    if (!values.length) return '<span class="muted">–</span>';
-    return values.map(v => {
-      const cls = v <= 0.0015 ? 'good' : v <= 0.003 ? 'mid' : 'low';
-      return `<span class="pill ${cls}">±${trimZeros(v.toFixed(4))}</span>`;
-    }).join('');
-  }
-
-  function categoriesHtml(cats) {
-    return `<span class="cats">${cats.map(c => `<span title="${CATEGORIES[c].label}" role="img" aria-label="${CATEGORIES[c].label}">${icon(CATEGORIES[c].icon)}</span>`).join('')}</span>`;
-  }
-
-  function colorsHtml(colors) {
-    return `<span class="swatches">${colors.map(c => {
-      const img = SWATCH_IMAGES[c];
-      const style = img ? `background-image:url('img/${encodeURIComponent(img)}.jfif')` : `background:${SWATCH_COLORS[c] || c}`;
-      return `<span class="swatch" style="${esc(style)}" title="${esc(c)}"></span>`;
-    }).join('')}</span>`;
-  }
-
-  function linkHtml(r) {
-    if (!r.link) return '';
-    return `<a class="ext" href="${esc(r.link)}" target="_blank" rel="noopener" title="Manufacturer page" aria-label="${esc(r.model)} on the manufacturer's website">${icon('<path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/>')}</a>`;
-  }
-
   const spineText = r => esc(r._spine !== undefined ? r._spine : r.spine ?? '–');
   const gpiText = r => (isNum(r.weight) ? r.weight.toFixed(1) : '–');
   const dia = v => fmtDiameter(v) || '–';
@@ -370,22 +291,22 @@
   const lenText = r => (isNum(r.length) ? `${r.length}"` : '–');
 
   const TABLE_COLS = [
-    { label: 'Model', sort: 'model' },
-    { label: 'Brand', sort: 'maker' },
-    { label: 'Spine', sort: 'spine', num: true },
-    { label: 'GPI', sort: 'weight', num: true },
-    { label: 'I.D.', sort: 'inner_diameter', num: true, unit: true },
-    { label: 'O.D.', sort: 'outer_diameter', num: true, unit: true },
-    { label: 'Straightness', sort: 'straightness' },
-    { label: 'Weight tol.', sort: 'weight_tolerance', num: true },
-    { label: 'Length', sort: 'length', num: true },
+    { label: 'col.model', sort: 'model' },
+    { label: 'col.brand', sort: 'maker' },
+    { label: 'col.spine', sort: 'spine', num: true },
+    { label: 'col.gpi', sort: 'weight', num: true },
+    { label: 'col.id', sort: 'inner_diameter', num: true, unit: true },
+    { label: 'col.od', sort: 'outer_diameter', num: true, unit: true },
+    { label: 'col.straightness', sort: 'straightness' },
+    { label: 'col.tolerance', sort: 'weight_tolerance', num: true },
+    { label: 'col.length', sort: 'length', num: true },
     { label: 'Use · Finish' },
   ];
 
   function tableShell() {
     const ths = TABLE_COLS.map(c => {
       const cls = c.num ? ' class="num"' : '';
-      const label = c.unit ? `${c.label} <span class="sub">(${unitLabel()})</span>` : c.label;
+      const label = c.unit ? `${t(c.label)} <span class="sub">(${unitLabel()})</span>` : t(c.label);
       if (!c.sort) return `<th${cls}>${label}</th>`;
       const sorted = state.sort === c.sort ? ` aria-sort="${state.dir === 'asc' ? 'ascending' : 'descending'}"` : '';
       return `<th${cls}${sorted}><button type="button" data-sort="${c.sort}">${label}</button></th>`;
@@ -434,8 +355,8 @@
     const meta = [
       r._cats.length ? categoriesHtml(r._cats) : '',
       r._colors.length ? colorsHtml(r._colors) : '',
-      straight.length ? `<span>Straightness ${straightnessHtml(straight)}</span>` : '',
-      tol.length ? `<span>Weight <b>±${tol.join('/')} gr</b></span>` : '',
+      straight.length ? `<span>${t('card.straightness')} ${straightnessHtml(straight)}</span>` : '',
+      tol.length ? `<span>${t('card.weight')} <b>±${tol.join('/')} gr</b></span>` : '',
     ].filter(Boolean).join('');
     const unit = unitLabel();
     return `<article class="card">
@@ -446,7 +367,7 @@
       ${meta ? `<div class="card-meta">${meta}</div>` : ''}
       <table>
         <thead><tr>
-          <th>Spine</th><th class="num">GPI</th>${hasId ? `<th class="num">I.D. ${unit}</th>` : ''}<th class="num">O.D. ${unit}</th>${hasLen ? '<th class="num">Length</th>' : ''}
+          <th>${t('col.spine')}</th><th class="num">${t('col.gpi')}</th>${hasId ? `<th class="num">${t('col.id')} ${unit}</th>` : ''}<th class="num">${t('col.od')} ${unit}</th>${hasLen ? `<th class="num">${t('col.length')}</th>` : ''}
         </tr></thead>
         <tbody>${specs.map(s => `<tr>
           <td class="spine">${spineText(s)}</td>
@@ -481,7 +402,7 @@
     }
 
     const models = new Set(filtered.map(r => r._group)).size;
-    $('#count').innerHTML = `<strong>${filtered.length}</strong> arrow${filtered.length === 1 ? '' : 's'} · ${models} model${models === 1 ? '' : 's'}`;
+    $('#count').innerHTML = t('count', { n: filtered.length, m: models });
     $('#empty').hidden = filtered.length > 0;
     out.hidden = filtered.length === 0;
   }
@@ -525,12 +446,13 @@
 
   // ---------- Boot ----------
   async function init() {
+    translatePage();
     setupDrawer();
     try {
-      await load();
+      rows = await loadArrows();
     } catch (err) {
       console.error(err);
-      $('#loading').innerHTML = '<p>Could not load the arrow database. Please try again later.</p>';
+      $('#loading').innerHTML = `<p>${esc(t('error.load'))}</p>`;
       $('#count').textContent = '';
       return;
     }
@@ -545,4 +467,4 @@
   }
 
   init();
-})();
+}
