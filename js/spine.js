@@ -29,13 +29,11 @@ export const BOW_TYPES = {
   // Recurves and longbows have one profile per limb type.
   // k: dynamic factor relative to a competition recurve shot with fingers.
   // ref: typical brace height (in) and point weight (gr) for that bow type.
-  recurve_competition:  { k: 1.00, brace: 8.75, point: 110, tolerance: [0.08, 0.08], fingers: true },
-  recurve_super:        { k: 1.08, brace: 8.75, point: 110, tolerance: [0.08, 0.08], fingers: true },
-  recurve_standard:     { k: 1.06, brace: 7.75, point: 125, tolerance: [0.10, 0.10], fingers: true },
-  longbow_standard:     { k: 1.00, brace: 7.0,  point: 125, tolerance: [0.10, 0.10], fingers: true },
-  // Carbon longbow limbs: speed from two measured competition bows (42# 425 gr 175 fps, 41# 480 gr 170 fps);
-  // k follows the energy ratio to the standard longbow at equal string.
-  longbow_carbon:       { k: 1.13, brace: 7.0,  point: 125, tolerance: [0.10, 0.10], fingers: true },
+  recurve_competition:  { k: 1.06, brace: 8.75, point: 100, tolerance: [0.08, 0.08], fingers: true },
+  recurve_super:        { k: 1.10, brace: 8.75, point: 100, tolerance: [0.08, 0.08], fingers: true },
+  recurve_standard:     { k: 1.00, brace: 7.75, point: 100, tolerance: [0.10, 0.10], fingers: true },
+  longbow_standard:     { k: 0.85, brace: 7.5,  point: 100, tolerance: [0.10, 0.10], fingers: true },
+  longbow_carbon:       { k: 1.00, brace: 7.5,  point: 100, tolerance: [0.10, 0.10], fingers: true },
   compound:             { k: 1.22, brace: 6.5,  point: 100, tolerance: [0.20, 0.08], fingers: false },
 };
 
@@ -51,8 +49,8 @@ export const CENTERSHOT_FACTORS = { past: 1.0, center: 0.97, before: 0.92 };
 // (Klopsteg 1943): arrow energy = bow energy x m / (m + vm).
 // These are indicative values: adjust them here as real measurements come in.
 const SPEED_REF = {
-  recurve_competition:  { weight: 40, draw: 28, mass: 300, fps: 205, vm: 80 },
-  recurve_super:        { weight: 40, draw: 28, mass: 300, fps: 213, vm: 80 },
+  recurve_competition:  { weight: 45, draw: 28, mass: 450, fps: 200, vm: 80 },
+  recurve_super:        { weight: 45, draw: 28, mass: 450, fps: 210, vm: 80 },
   recurve_standard:     { weight: 45, draw: 28, mass: 450, fps: 180, vm: 100, string: 'modern' },
   longbow_standard:     { weight: 45, draw: 28, mass: 450, fps: 165, vm: 150, string: 'dacron' },
   longbow_carbon:       { weight: 45, draw: 28, mass: 450, fps: 180, vm: 150, string: 'modern' },
