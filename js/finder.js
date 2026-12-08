@@ -61,7 +61,7 @@ addStrings({
     'f.fletching.hint': 'e.g. 3 vanes × 6 gr = 18',
     'f.auto': 'auto',
     'f.material': 'Shaft',
-    'f.material.carbon': 'Carbon (catalogue)',
+    'f.material.carbon': 'Carbon / aluminium (catalogue)',
     'f.material.wood': 'Wooden shaft',
     'f.woodDia': 'Outer diameter',
     'f.woodGpi': 'Shaft weight',
@@ -193,7 +193,7 @@ addStrings({
     'f.fletching.hint': 'ex. 3 plumes × 6 gr = 18',
     'f.auto': 'auto',
     'f.material': 'Matériau du tube',
-    'f.material.carbon': 'Carbone (catalogue)',
+    'f.material.carbon': 'Carbone / alu (catalogue)',
     'f.material.wood': 'Fût bois',
     'f.woodDia': 'Diamètre extérieur',
     'f.woodGpi': 'Poids du fût',
@@ -776,12 +776,12 @@ function resultCard(bow, item, rank) {
   const m = best.metrics;
   const od = isNum(s.outer_diameter) ? `${num(s.outer_diameter * 25.4, 2)} mm` : '–';
   const lowGpp = bow.type === 'compound' && m.gpp < 5;
-  const alt = others.map(o => `<span class="alt grade-${o.fit.grade}" title="${esc(t('grade.' + o.fit.grade))}">${esc(o.spec._spine)} <small>${esc(signedPct(o.fit.ratio))}</small></span>`).join('');
+  const alt = others.map(o => `<span class="alt grade-${o.fit.grade}" title="${esc(t('grade.' + o.fit.grade))}">${esc(o.spec._spine)}${o.spec.size ? ` (${esc(o.spec.size)})` : ''} <small>${esc(signedPct(o.fit.ratio))}</small></span>`).join('');
   return `<article class="card result">
     <div class="card-head">
       <span class="rank">${rank}</span>
       <div class="card-title">
-        <h3>${esc(s.model)} <span class="spine-tag">${esc(s._spine)}</span></h3>
+        <h3>${esc(s.model)} <span class="spine-tag">${esc(s._spine)}</span>${s.size ? ` <small>(${esc(s.size)})</small>` : ''}</h3>
         <p>${esc(s.maker)} · <span class="grade grade-${best.fit.grade}">${esc(t('grade.' + best.fit.grade))}</span></p>
       </div>
       ${linkHtml(s)}

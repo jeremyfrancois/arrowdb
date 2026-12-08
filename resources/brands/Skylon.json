@@ -990,5 +990,157 @@
         "inner_diameter" : 0.315,
         "straightness" : [0.003],
         "color" : "black carbon"
+    },
+    {
+        "model" : "Backbone",
+        "maker" : "Skylon",
+        "link" : "https://www.skylonarchery.com/arrows/id-5-2/backbone",
+        "category" : "hunting",
+        "specs" : [
+            {
+                "spine" : 700,
+                "weight" : 6.7,
+                "outer_diameter" : 0.252,
+                "length" : 33
+            },
+            {
+                "spine" : 600,
+                "weight" : 7.4,
+                "outer_diameter" : 0.259,
+                "length" : 33
+            },
+            {
+                "spine" : 500,
+                "weight" : 7.9,
+                "outer_diameter" : 0.261,
+                "length" : 33
+            },
+            {
+                "spine" : 400,
+                "weight" : 9,
+                "outer_diameter" : 0.267,
+                "length" : 33
+            },
+            {
+                "spine" : 350,
+                "weight" : 9.9,
+                "outer_diameter" : 0.272,
+                "length" : 33
+            }
+        ],
+        "inner_diameter" : 0.204,
+        "straightness" : [0.003],
+        "color" : "black carbon"
+    },
+    {
+        "model" : "Quantic",
+        "maker" : "Skylon",
+        "link" : "https://www.skylonarchery.com/arrows/id-5-2/quantic",
+        "category" : "hunting",
+        "specs" : [
+            {
+                "spine" : 700,
+                "weight" : 6.69,
+                "outer_diameter" : 0.252,
+                "length" : 33
+            },
+            {
+                "spine" : 600,
+                "weight" : 7.65,
+                "outer_diameter" : 0.259,
+                "length" : 33
+            },
+            {
+                "spine" : 500,
+                "weight" : 8.03,
+                "outer_diameter" : 0.261,
+                "length" : 33
+            },
+            {
+                "spine" : 400,
+                "weight" : 9,
+                "outer_diameter" : 0.267,
+                "length" : 33
+            },
+            {
+                "spine" : 350,
+                "weight" : 9.89,
+                "outer_diameter" : 0.272,
+                "length" : 33
+            },
+            {
+                "spine" : 300,
+                "weight" : 10.92,
+                "outer_diameter" : 0.279,
+                "length" : 33
+            }
+        ],
+        "inner_diameter" : 0.204,
+        "straightness" : [0.003],
+        "color" : "black carbon"
+    },
+    {
+        "model" : "Rove",
+        "maker" : "Skylon",
+        "link" : "https://www.skylonarchery.com/arrows/id-6-2/rove",
+        "category" : "hunting",
+        "specs" : [
+            {
+                "spine" : 500,
+                "weight" : 7.25,
+                "outer_diameter" : 0.29,
+                "length" : 33
+            },
+            {
+                "spine" : 400,
+                "weight" : 7.73,
+                "outer_diameter" : 0.291,
+                "length" : 33
+            },
+            {
+                "spine" : 350,
+                "weight" : 7.89,
+                "outer_diameter" : 0.293,
+                "length" : 33
+            },
+            {
+                "spine" : 300,
+                "weight" : 9.68,
+                "outer_diameter" : 0.303,
+                "length" : 33
+            }
+        ],
+        "inner_diameter" : 0.244,
+        "straightness" : [0.003],
+        "color" : "black carbon"
+    },
+    {
+        "model" : "Savage",
+        "maker" : "Skylon",
+        "link" : "https://www.skylonarchery.com/arrows/id-6-2/savage",
+        "category" : "hunting",
+        "specs" : [
+            {
+                "spine" : 500,
+                "weight" : 6.5,
+                "outer_diameter" : 0.285,
+                "length" : 30
+            },
+            {
+                "spine" : 400,
+                "weight" : 7.4,
+                "outer_diameter" : 0.29,
+                "length" : 30
+            },
+            {
+                "spine" : 350,
+                "weight" : 7.9,
+                "outer_diameter" : 0.291,
+                "length" : 30
+            }
+        ],
+        "inner_diameter" : 0.244,
+        "straightness" : [0.006],
+        "color" : "black carbon"
     }
 ]

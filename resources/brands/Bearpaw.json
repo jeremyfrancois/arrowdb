@@ -453,5 +453,42 @@
         "inner_diameter" : 0.175,
         "weight_tolerance" : 3,
         "color" : "wood"
+    },
+    {
+        "model" : "Force",
+        "maker" : "Bearpaw",
+        "link" : "https://www.bearpaw-products.com/collections/carbonshafts",
+        "category" : "traditional",
+        "specs" : [
+            {
+                "spine" : 400,
+                "weight" : 9.2,
+                "outer_diameter" : 0.283
+            },
+            {
+                "spine" : 500,
+                "weight" : 7.3,
+                "outer_diameter" : 0.274
+            },
+            {
+                "spine" : 600,
+                "weight" : 6.5,
+                "outer_diameter" : 0.27
+            },
+            {
+                "spine" : 700,
+                "weight" : 6,
+                "outer_diameter" : 0.266
+            },
+            {
+                "spine" : 800,
+                "weight" : 5.7,
+                "outer_diameter" : 0.264
+            }
+        ],
+        "length" : 32,
+        "inner_diameter" : 0.229,
+        "straightness" : [0.006],
+        "color" : "black carbon"
     }
 ]

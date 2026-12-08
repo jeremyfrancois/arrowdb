@@ -1,0 +1,59 @@
+[
+    {
+        "model" : "Tyro",
+        "maker" : "Avalon",
+        "link" : "https://www.avalon-archery.com/fletched_arrows_shafts",
+        "category" : "target",
+        "specs" : [
+            {
+                "spine" : 600,
+                "weight" : 6.96,
+                "outer_diameter" : 0.224
+            },
+            {
+                "spine" : 700,
+                "weight" : 6.49,
+                "outer_diameter" : 0.22
+            },
+            {
+                "spine" : 800,
+                "weight" : 6.02,
+                "outer_diameter" : 0.216
+            },
+            {
+                "spine" : 900,
+                "weight" : 5.77,
+                "outer_diameter" : 0.214
+            },
+            {
+                "spine" : 1000,
+                "weight" : 5.15,
+                "outer_diameter" : 0.209
+            },
+            {
+                "spine" : 1100,
+                "weight" : 4.97
+            },
+            {
+                "spine" : 1300,
+                "weight" : 4.2
+            },
+            {
+                "spine" : 1500,
+                "weight" : 4
+            },
+            {
+                "spine" : 1800,
+                "weight" : 3.9
+            },
+            {
+                "spine" : 2000,
+                "weight" : 3.6
+            }
+        ],
+        "length" : 32,
+        "inner_diameter" : 0.165,
+        "straightness" : [0.007],
+        "color" : "black carbon"
+    }
+]

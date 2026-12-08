@@ -733,5 +733,94 @@
         "inner_diameter" : 0.225,
         "straightness" : [0.002,0.005],
         "color" : "black carbon weave"
+    },
+    {
+        "model" : "VLR",
+        "maker" : "Victory",
+        "link" : "https://victoryarchery.com/arrows-hunting/vlr/",
+        "category" : "hunting",
+        "specs" : [
+            {
+                "spine" : 250,
+                "weight" : 10.5,
+                "outer_diameter" : 0.248
+            },
+            {
+                "spine" : 300,
+                "weight" : 9,
+                "outer_diameter" : 0.238
+            },
+            {
+                "spine" : 350,
+                "weight" : 8.2,
+                "outer_diameter" : 0.233
+            },
+            {
+                "spine" : 400,
+                "weight" : 7.7,
+                "outer_diameter" : 0.229
+            }
+        ],
+        "length" : 31,
+        "inner_diameter" : 0.166,
+        "straightness" : [0.001, 0.003, 0.006],
+        "color" : "black carbon"
+    },
+    {
+        "model" : "RIP SS Elite",
+        "maker" : "Victory",
+        "link" : "https://lancasterarchery.com/products/victory-rip-ss-elite-fletched-arrows-6-pack",
+        "category" : "hunting",
+        "specs" : [
+            {
+                "spine" : 200,
+                "weight" : 12.8
+            },
+            {
+                "spine" : 250,
+                "weight" : 11.7,
+                "outer_diameter" : 0.277
+            },
+            {
+                "spine" : 300,
+                "weight" : 10.7,
+                "outer_diameter" : 0.272
+            },
+            {
+                "spine" : 350,
+                "weight" : 9.9,
+                "outer_diameter" : 0.267
+            },
+            {
+                "spine" : 400,
+                "weight" : 9.6,
+                "outer_diameter" : 0.263
+            }
+        ],
+        "inner_diameter" : 0.204,
+        "straightness" : [0.001],
+        "weight_tolerance" : 0.5,
+        "insert" : 50,
+        "nock" : 9,
+        "color" : "black carbon"
+    },
+    {
+        "model" : "VX-27",
+        "maker" : "Victory",
+        "link" : "https://lancasterarchery.com/products/victory-vx-27-arrow-shafts",
+        "category" : "target",
+        "specs" : [
+            {
+                "spine" : 200,
+                "weight" : 8.8,
+                "outer_diameter" : 0.419
+            }
+        ],
+        "length" : 31,
+        "inner_diameter" : 0.383,
+        "straightness" : [0.001, 0.003, 0.006],
+        "insert" : 0,
+        "nock" : 34.6,
+        "color" : "black carbon"
     }
 ]

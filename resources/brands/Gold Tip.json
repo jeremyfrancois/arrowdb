@@ -1286,5 +1286,73 @@
         "straightness" : [0.001],
         "weight_tolerance" : 0.5,
         "color" : "black"
+    },
+    {
+        "model" : "Force F.O.C.",
+        "maker" : "Gold Tip",
+        "link" : "https://goldtip.com/products/force-f-o-c-hunting-arrows",
+        "category" : "hunting",
+        "specs" : [
+            {
+                "spine" : 250,
+                "weight" : 9.8,
+                "outer_diameter" : 0.304
+            },
+            {
+                "spine" : 300,
+                "weight" : 8.8,
+                "outer_diameter" : 0.299
+            },
+            {
+                "spine" : 340,
+                "weight" : 8.2,
+                "outer_diameter" : 0.296
+            },
+            {
+                "spine" : 400,
+                "weight" : 7.4,
+                "outer_diameter" : 0.291
+            }
+        ],
+        "inner_diameter" : 0.246,
+        "straightness" : [0.001],
+        "insert" : 100,
+        "color" : "black carbon"
+    },
+    {
+        "model" : "Warrior",
+        "maker" : "Gold Tip",
+        "link" : "https://goldtip.com/products/warrior-hunting-arrows",
+        "category" : "traditional",
+        "specs" : [
+            {
+                "spine" : 340,
+                "weight" : 8.9,
+                "outer_diameter" : 0.3
+            },
+            {
+                "spine" : 400,
+                "weight" : 8.2,
+                "outer_diameter" : 0.296
+            },
+            {
+                "spine" : 500,
+                "weight" : 7.4,
+                "outer_diameter" : 0.29
+            },
+            {
+                "spine" : 600,
+                "weight" : 5.9,
+                "outer_diameter" : 0.282
+            },
+            {
+                "spine" : 700,
+                "weight" : 5.4,
+                "outer_diameter" : 0.28
+            }
+        ],
+        "inner_diameter" : 0.246,
+        "straightness" : [0.006],
+        "color" : "black carbon"
     }
 ]

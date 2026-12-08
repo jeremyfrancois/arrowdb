@@ -1,0 +1,1510 @@
+[
+    {
+        "model" : "Songan",
+        "maker" : "Nijora",
+        "link" : "https://nijora.com/songan/",
+        "category" : "target / traditional",
+        "specs" : [
+            {
+                "spine" : 500,
+                "weight" : 7.2,
+                "outer_diameter" : 0.289,
+                "length" : 32
+            },
+            {
+                "spine" : 600,
+                "weight" : 7,
+                "outer_diameter" : 0.28,
+                "length" : 32
+            },
+            {
+                "spine" : 700,
+                "weight" : 6.3,
+                "outer_diameter" : 0.277,
+                "length" : 32
+            },
+            {
+                "spine" : 800,
+                "weight" : 6.1,
+                "outer_diameter" : 0.275,
+                "length" : 32
+            },
+            {
+                "spine" : 1000,
+                "weight" : 5,
+                "outer_diameter" : 0.274,
+                "length" : 32
+            }
+        ],
+        "inner_diameter" : 0.245,
+        "straightness" : [0.006],
+        "color" : "black carbon"
+    },
+    {
+        "model" : "3D Fly",
+        "maker" : "Nijora",
+        "link" : "https://nijora.com/3d-fly/",
+        "category" : "target / traditional",
+        "specs" : [
+            {
+                "spine" : 500,
+                "weight" : 6.6,
+                "outer_diameter" : 0.284,
+                "length" : 32
+            },
+            {
+                "spine" : 600,
+                "weight" : 6.4,
+                "outer_diameter" : 0.279,
+                "length" : 32
+            },
+            {
+                "spine" : 700,
+                "weight" : 5.6,
+                "outer_diameter" : 0.276,
+                "length" : 32
+            },
+            {
+                "spine" : 800,
+                "weight" : 5.2,
+                "outer_diameter" : 0.274,
+                "length" : 32
+            }
+        ],
+        "inner_diameter" : 0.245,
+        "straightness" : [0.003],
+        "color" : "black carbon"
+    },
+    {
+        "model" : "Nigan Pro",
+        "maker" : "Nijora",
+        "link" : "https://nijora.com/nigan-pro/",
+        "category" : "target / traditional",
+        "specs" : [
+            {
+                "spine" : 350,
+                "weight" : 8.7,
+                "outer_diameter" : 0.298,
+                "length" : 32
+            },
+            {
+                "spine" : 400,
+                "weight" : 8.1,
+                "outer_diameter" : 0.295,
+                "length" : 32
+            },
+            {
+                "spine" : 500,
+                "weight" : 6.4,
+                "outer_diameter" : 0.286,
+                "length" : 32
+            },
+            {
+                "spine" : 600,
+                "weight" : 6,
+                "outer_diameter" : 0.281,
+                "length" : 32
+            },
+            {
+                "spine" : 700,
+                "weight" : 5.5,
+                "outer_diameter" : 0.28,
+                "length" : 32
+            },
+            {
+                "spine" : 900,
+                "weight" : 4.9,
+                "outer_diameter" : 0.276,
+                "length" : 32
+            }
+        ],
+        "inner_diameter" : 0.245,
+        "straightness" : [0.003],
+        "color" : "black carbon"
+    },
+    {
+        "model" : "Ilyan Pro",
+        "maker" : "Nijora",
+        "link" : "https://nijora.com/ilyan-pro-1000-350/",
+        "category" : "target / traditional",
+        "specs" : [
+            {
+                "spine" : 350,
+                "weight" : 8.85,
+                "outer_diameter" : 0.298,
+                "length" : 33
+            },
+            {
+                "spine" : 400,
+                "weight" : 7.95,
+                "outer_diameter" : 0.293,
+                "length" : 33
+            },
+            {
+                "spine" : 450,
+                "weight" : 7.5,
+                "outer_diameter" : 0.289,
+                "length" : 33
+            },
+            {
+                "spine" : 500,
+                "weight" : 7,
+                "outer_diameter" : 0.287,
+                "length" : 33
+            },
+            {
+                "spine" : 550,
+                "weight" : 6.55,
+                "outer_diameter" : 0.285,
+                "length" : 33
+            },
+            {
+                "spine" : 600,
+                "weight" : 6.1,
+                "outer_diameter" : 0.283,
+                "length" : 33
+            },
+            {
+                "spine" : 650,
+                "weight" : 6,
+                "outer_diameter" : 0.282,
+                "length" : 33
+            },
+            {
+                "spine" : 700,
+                "weight" : 5.8,
+                "outer_diameter" : 0.281,
+                "length" : 33
+            },
+            {
+                "spine" : 800,
+                "weight" : 5.2,
+                "outer_diameter" : 0.278,
+                "length" : 33
+            },
+            {
+                "spine" : 1000,
+                "weight" : 4.8,
+                "outer_diameter" : 0.275,
+                "length" : 33
+            }
+        ],
+        "inner_diameter" : 0.245,
+        "straightness" : [0.003],
+        "color" : "black carbon"
+    },
+    {
+        "model" : "Payat Premium",
+        "maker" : "Nijora",
+        "link" : "https://nijora.com/payat/",
+        "category" : "target / traditional",
+        "specs" : [
+            {
+                "spine" : 400,
+                "weight" : 7.4,
+                "outer_diameter" : 0.291,
+                "length" : 32
+            },
+            {
+                "spine" : 500,
+                "weight" : 6.5,
+                "outer_diameter" : 0.283,
+                "length" : 32
+            },
+            {
+                "spine" : 600,
+                "weight" : 5.8,
+                "outer_diameter" : 0.28,
+                "length" : 32
+            }
+        ],
+        "inner_diameter" : 0.245,
+        "straightness" : [0.001],
+        "color" : "black carbon"
+    },
+    {
+        "model" : "3K Pro",
+        "maker" : "Nijora",
+        "link" : "https://nijora.com/3k-pro/",
+        "category" : "target / traditional",
+        "specs" : [
+            {
+                "spine" : 500,
+                "weight" : 7.4,
+                "outer_diameter" : 0.291,
+                "length" : 32
+            },
+            {
+                "spine" : 600,
+                "weight" : 7.2,
+                "outer_diameter" : 0.287,
+                "length" : 32
+            },
+            {
+                "spine" : 700,
+                "weight" : 6.2,
+                "outer_diameter" : 0.283,
+                "length" : 32
+            },
+            {
+                "spine" : 800,
+                "weight" : 6.2,
+                "outer_diameter" : 0.283,
+                "length" : 32
+            }
+        ],
+        "inner_diameter" : 0.245,
+        "straightness" : [0.003],
+        "color" : "black carbon"
+    },
+    {
+        "model" : "Akai 5.2 3K",
+        "maker" : "Nijora",
+        "link" : "https://nijora.com/akai-5-2-3k-carbonschaft/",
+        "category" : "target",
+        "specs" : [
+            {
+                "spine" : 300,
+                "weight" : 10.4,
+                "outer_diameter" : 0.271,
+                "length" : 32
+            },
+            {
+                "spine" : 400,
+                "weight" : 8.6,
+                "outer_diameter" : 0.265,
+                "length" : 32
+            },
+            {
+                "spine" : 500,
+                "weight" : 6.9,
+                "outer_diameter" : 0.256,
+                "length" : 32
+            },
+            {
+                "spine" : 600,
+                "weight" : 7,
+                "outer_diameter" : 0.255,
+                "length" : 32
+            },
+            {
+                "spine" : 700,
+                "weight" : 6.1,
+                "outer_diameter" : 0.25,
+                "length" : 32
+            },
+            {
+                "spine" : 800,
+                "weight" : 5.6,
+                "outer_diameter" : 0.246,
+                "length" : 32
+            },
+            {
+                "spine" : 900,
+                "weight" : 5.4,
+                "outer_diameter" : 0.242,
+                "length" : 32
+            },
+            {
+                "spine" : 1000,
+                "weight" : 4.9,
+                "outer_diameter" : 0.241,
+                "length" : 32
+            }
+        ],
+        "inner_diameter" : 0.204,
+        "straightness" : [0.003],
+        "color" : "black carbon"
+    },
+    {
+        "model" : "Onawa Fly Colorline",
+        "maker" : "Nijora",
+        "link" : "https://nijora.com/onawa-fly-colorline/",
+        "category" : "target",
+        "specs" : [
+            {
+                "spine" : 800,
+                "weight" : 6,
+                "outer_diameter" : 0.22,
+                "length" : 32
+            },
+            {
+                "spine" : 1000,
+                "weight" : 5.5,
+                "outer_diameter" : 0.215,
+                "length" : 32
+            },
+            {
+                "spine" : 1200,
+                "weight" : 5,
+                "outer_diameter" : 0.209,
+                "length" : 32
+            },
+            {
+                "spine" : 1500,
+                "weight" : 4.4,
+                "outer_diameter" : 0.205,
+                "length" : 32
+            },
+            {
+                "spine" : 1800,
+                "weight" : 4.1,
+                "outer_diameter" : 0.201,
+                "length" : 32
+            }
+        ],
+        "inner_diameter" : 0.166,
+        "straightness" : [0.006],
+        "color" : "black carbon"
+    },
+    {
+        "model" : "Tokala Colorline",
+        "maker" : "Nijora",
+        "link" : "https://nijora.com/tokala-colorline/",
+        "category" : "target / traditional",
+        "specs" : [
+            {
+                "spine" : 600,
+                "weight" : 6.95,
+                "outer_diameter" : 0.289,
+                "length" : 32
+            },
+            {
+                "spine" : 700,
+                "weight" : 6.6,
+                "outer_diameter" : 0.285,
+                "length" : 32
+            },
+            {
+                "spine" : 800,
+                "weight" : 6.1,
+                "outer_diameter" : 0.281,
+                "length" : 32
+            }
+        ],
+        "inner_diameter" : 0.245,
+        "straightness" : [0.003],
+        "color" : "black carbon"
+    },
+    {
+        "model" : "Tokala Premium",
+        "maker" : "Nijora",
+        "link" : "https://nijora.com/tokala/",
+        "category" : "target / traditional",
+        "specs" : [
+            {
+                "spine" : 200,
+                "weight" : 11.7,
+                "outer_diameter" : 0.311,
+                "length" : 34
+            },
+            {
+                "spine" : 300,
+                "weight" : 9.7,
+                "outer_diameter" : 0.306,
+                "length" : 32
+            },
+            {
+                "spine" : 350,
+                "weight" : 9,
+                "outer_diameter" : 0.301,
+                "length" : 32
+            },
+            {
+                "spine" : 400,
+                "weight" : 8.4,
+                "outer_diameter" : 0.297,
+                "length" : 33
+            },
+            {
+                "spine" : 500,
+                "weight" : 7,
+                "outer_diameter" : 0.287,
+                "length" : 32
+            },
+            {
+                "spine" : 570,
+                "weight" : 6.4,
+                "outer_diameter" : 0.287,
+                "length" : 32
+            },
+            {
+                "spine" : 600,
+                "weight" : 6.2,
+                "outer_diameter" : 0.285,
+                "length" : 32
+            },
+            {
+                "spine" : 700,
+                "weight" : 5.8,
+                "outer_diameter" : 0.282,
+                "length" : 32
+            },
+            {
+                "spine" : 800,
+                "weight" : 5.1,
+                "outer_diameter" : 0.278,
+                "length" : 32
+            }
+        ],
+        "inner_diameter" : 0.245,
+        "straightness" : [0.003],
+        "color" : "black carbon"
+    },
+    {
+        "model" : "Tokala Premium Heavy",
+        "maker" : "Nijora",
+        "link" : "https://nijora.com/tokala/",
+        "category" : "target / traditional",
+        "specs" : [
+            {
+                "spine" : 250,
+                "weight" : 14.5,
+                "outer_diameter" : 0.327,
+                "length" : 34
+            },
+            {
+                "spine" : 300,
+                "weight" : 12.8,
+                "outer_diameter" : 0.321,
+                "length" : 34
+            },
+            {
+                "spine" : 400,
+                "weight" : 11.8,
+                "outer_diameter" : 0.322,
+                "length" : 36
+            }
+        ],
+        "inner_diameter" : 0.245,
+        "straightness" : [0.003],
+        "color" : "black carbon"
+    },
+    {
+        "model" : "Tokala Premium Light",
+        "maker" : "Nijora",
+        "link" : "https://nijora.com/tokala/",
+        "category" : "target / traditional",
+        "specs" : [
+            {
+                "spine" : 500,
+                "weight" : 6.5,
+                "outer_diameter" : 0.283,
+                "length" : 32
+            }
+        ],
+        "inner_diameter" : 0.245,
+        "straightness" : [0.003],
+        "color" : "black carbon"
+    },
+    {
+        "model" : "Tokala M",
+        "maker" : "Nijora",
+        "link" : "https://nijora.com/tokala-m/",
+        "category" : "target / traditional",
+        "specs" : [
+            {
+                "spine" : 500,
+                "weight" : 7.2,
+                "outer_diameter" : 0.289,
+                "length" : 32
+            },
+            {
+                "spine" : 600,
+                "weight" : 6.1,
+                "outer_diameter" : 0.284,
+                "length" : 32
+            },
+            {
+                "spine" : 700,
+                "weight" : 5.8,
+                "outer_diameter" : 0.28,
+                "length" : 32
+            },
+            {
+                "spine" : 800,
+                "weight" : 5.6,
+                "outer_diameter" : 0.279,
+                "length" : 32
+            }
+        ],
+        "inner_diameter" : 0.245,
+        "straightness" : [0.003],
+        "color" : "black carbon"
+    },
+    {
+        "model" : "Tokala Long",
+        "maker" : "Nijora",
+        "link" : "https://nijora.com/tokala-long-36-inch/",
+        "category" : "target / traditional",
+        "specs" : [
+            {
+                "spine" : 400,
+                "weight" : 9.7,
+                "outer_diameter" : 0.299,
+                "length" : 36
+            },
+            {
+                "spine" : 500,
+                "weight" : 8,
+                "outer_diameter" : 0.293,
+                "length" : 36
+            },
+            {
+                "spine" : 600,
+                "weight" : 6.1,
+                "outer_diameter" : 0.287,
+                "length" : 36
+            }
+        ],
+        "inner_diameter" : 0.245,
+        "straightness" : [0.003],
+        "color" : "black carbon"
+    },
+    {
+        "model" : "Tokala Long Bark",
+        "maker" : "Nijora",
+        "link" : "https://nijora.com/tokala-long-36-inch/",
+        "category" : "traditional",
+        "specs" : [
+            {
+                "spine" : 400,
+                "weight" : 10.5,
+                "outer_diameter" : 0.315,
+                "length" : 36
+            }
+        ],
+        "inner_diameter" : 0.245,
+        "straightness" : [0.003],
+        "color" : "wood"
+    },
+    {
+        "model" : "Yona Premium",
+        "maker" : "Nijora",
+        "link" : "https://nijora.com/nijora-yona/",
+        "category" : "target / traditional",
+        "specs" : [
+            {
+                "spine" : 400,
+                "weight" : 7.9,
+                "outer_diameter" : 0.296,
+                "length" : 32
+            },
+            {
+                "spine" : 500,
+                "weight" : 7.3,
+                "outer_diameter" : 0.288,
+                "length" : 32
+            },
+            {
+                "spine" : 600,
+                "weight" : 6.8,
+                "outer_diameter" : 0.286,
+                "length" : 32
+            },
+            {
+                "spine" : 700,
+                "weight" : 6.2,
+                "outer_diameter" : 0.283,
+                "length" : 32
+            },
+            {
+                "spine" : 800,
+                "weight" : 6.1,
+                "outer_diameter" : 0.281,
+                "length" : 32
+            }
+        ],
+        "inner_diameter" : 0.245,
+        "straightness" : [0.003],
+        "color" : "black carbon"
+    },
+    {
+        "model" : "Oxx Pro",
+        "maker" : "Nijora",
+        "link" : "https://nijora.com/oxx-pro/",
+        "category" : "target / traditional",
+        "specs" : [
+            {
+                "spine" : 400,
+                "weight" : 9.8,
+                "outer_diameter" : 0.305,
+                "length" : 33
+            },
+            {
+                "spine" : 500,
+                "weight" : 8.8,
+                "outer_diameter" : 0.3,
+                "length" : 33
+            },
+            {
+                "spine" : 600,
+                "weight" : 7.6,
+                "outer_diameter" : 0.293,
+                "length" : 33
+            },
+            {
+                "spine" : 700,
+                "weight" : 7,
+                "outer_diameter" : 0.289,
+                "length" : 33
+            }
+        ],
+        "inner_diameter" : 0.245,
+        "straightness" : [0.003],
+        "color" : "black carbon"
+    },
+    {
+        "model" : "Taperon",
+        "maker" : "Nijora",
+        "link" : "https://nijora.com/taperon/",
+        "category" : "target / traditional",
+        "specs" : [
+            {
+                "spine" : 330,
+                "weight" : 14.2,
+                "outer_diameter" : 0.339,
+                "length" : 32
+            },
+            {
+                "spine" : 400,
+                "weight" : 9,
+                "outer_diameter" : 0.321,
+                "length" : 32
+            },
+            {
+                "spine" : 500,
+                "weight" : 7.5,
+                "outer_diameter" : 0.311,
+                "length" : 32
+            },
+            {
+                "spine" : 600,
+                "weight" : 6.7,
+                "outer_diameter" : 0.303,
+                "length" : 32
+            }
+        ],
+        "inner_diameter" : 0.245,
+        "straightness" : [0.003],
+        "color" : "black carbon"
+    },
+    {
+        "model" : "Taperon Crust",
+        "maker" : "Nijora",
+        "link" : "https://nijora.com/taperon-crust/",
+        "category" : "traditional",
+        "specs" : [
+            {
+                "spine" : 500,
+                "weight" : 7.7,
+                "outer_diameter" : 0.311,
+                "length" : 33
+            },
+            {
+                "spine" : 600,
+                "weight" : 6.8,
+                "outer_diameter" : 0.299,
+                "length" : 33
+            }
+        ],
+        "inner_diameter" : 0.245,
+        "straightness" : [0.003],
+        "color" : "black carbon"
+    },
+    {
+        "model" : "Bark",
+        "maker" : "Nijora",
+        "link" : "https://nijora.com/bark/",
+        "category" : "traditional",
+        "specs" : [
+            {
+                "spine" : 400,
+                "weight" : 8.8,
+                "outer_diameter" : 0.299,
+                "length" : 32
+            },
+            {
+                "spine" : 500,
+                "weight" : 7,
+                "outer_diameter" : 0.287,
+                "length" : 32
+            },
+            {
+                "spine" : 600,
+                "weight" : 5.8,
+                "outer_diameter" : 0.285,
+                "length" : 32
+            },
+            {
+                "spine" : 700,
+                "weight" : 5.4,
+                "outer_diameter" : 0.283,
+                "length" : 32
+            },
+            {
+                "spine" : 800,
+                "weight" : 5.2,
+                "outer_diameter" : 0.281,
+                "length" : 32
+            },
+            {
+                "spine" : 1000,
+                "weight" : 4.8,
+                "outer_diameter" : 0.28,
+                "length" : 32
+            }
+        ],
+        "inner_diameter" : 0.245,
+        "straightness" : [0.003],
+        "color" : "wood"
+    },
+    {
+        "model" : "Bark M",
+        "maker" : "Nijora",
+        "link" : "https://nijora.com/bark-m/",
+        "category" : "traditional",
+        "specs" : [
+            {
+                "spine" : 500,
+                "weight" : 6.6,
+                "outer_diameter" : 0.287,
+                "length" : 32
+            },
+            {
+                "spine" : 600,
+                "weight" : 5.7,
+                "outer_diameter" : 0.281,
+                "length" : 32
+            },
+            {
+                "spine" : 700,
+                "weight" : 5.2,
+                "outer_diameter" : 0.278,
+                "length" : 32
+            }
+        ],
+        "inner_diameter" : 0.245,
+        "straightness" : [0.003],
+        "color" : "wood"
+    },
+    {
+        "model" : "Bark Pro",
+        "maker" : "Nijora",
+        "link" : "https://nijora.com/bark-pro/",
+        "category" : "traditional",
+        "specs" : [
+            {
+                "spine" : 400,
+                "weight" : 10,
+                "outer_diameter" : 0.303,
+                "length" : 32
+            },
+            {
+                "spine" : 500,
+                "weight" : 8.8,
+                "outer_diameter" : 0.295,
+                "length" : 32
+            },
+            {
+                "spine" : 600,
+                "weight" : 7.7,
+                "outer_diameter" : 0.291,
+                "length" : 32
+            }
+        ],
+        "inner_diameter" : 0.245,
+        "straightness" : [0.003],
+        "color" : "wood"
+    },
+    {
+        "model" : "Bark Heavy",
+        "maker" : "Nijora",
+        "link" : "https://nijora.com/bark-heavy/",
+        "category" : "traditional",
+        "specs" : [
+            {
+                "spine" : 500,
+                "weight" : 11.7,
+                "outer_diameter" : 0.303,
+                "length" : 32
+            },
+            {
+                "spine" : 600,
+                "weight" : 11,
+                "outer_diameter" : 0.301,
+                "length" : 32
+            }
+        ],
+        "inner_diameter" : 0.245,
+        "straightness" : [0.003],
+        "color" : "wood"
+    },
+    {
+        "model" : "Bark Small",
+        "maker" : "Nijora",
+        "link" : "https://nijora.com/bark-small/",
+        "category" : "traditional",
+        "specs" : [
+            {
+                "spine" : 700,
+                "weight" : 7.6,
+                "outer_diameter" : 0.228,
+                "length" : 32
+            },
+            {
+                "spine" : 900,
+                "weight" : 5.8,
+                "outer_diameter" : 0.215,
+                "length" : 32
+            },
+            {
+                "spine" : 1000,
+                "weight" : 5.4,
+                "outer_diameter" : 0.213,
+                "length" : 32
+            },
+            {
+                "spine" : 1100,
+                "weight" : 5,
+                "outer_diameter" : 0.211,
+                "length" : 32
+            },
+            {
+                "spine" : 1300,
+                "weight" : 4.6,
+                "outer_diameter" : 0.207,
+                "length" : 32
+            }
+        ],
+        "inner_diameter" : 0.166,
+        "straightness" : [0.003],
+        "color" : "wood"
+    },
+    {
+        "model" : "Elsu Golden Edition",
+        "maker" : "Nijora",
+        "link" : "https://nijora.com/elsu-golden-edition/",
+        "category" : "target",
+        "specs" : [
+            {
+                "spine" : 500,
+                "weight" : 7.5,
+                "outer_diameter" : 0.257,
+                "length" : 32
+            },
+            {
+                "spine" : 600,
+                "weight" : 7,
+                "outer_diameter" : 0.254,
+                "length" : 32
+            },
+            {
+                "spine" : 700,
+                "weight" : 6.5,
+                "outer_diameter" : 0.25,
+                "length" : 32
+            }
+        ],
+        "inner_diameter" : 0.204,
+        "straightness" : [0.003],
+        "color" : "black carbon"
+    },
+    {
+        "model" : "Elsu Pro",
+        "maker" : "Nijora",
+        "link" : "https://nijora.com/elsu-pro/",
+        "category" : "target",
+        "specs" : [
+            {
+                "spine" : 250,
+                "weight" : 8.8,
+                "outer_diameter" : 0.264,
+                "length" : 33
+            },
+            {
+                "spine" : 300,
+                "weight" : 7.8,
+                "outer_diameter" : 0.262,
+                "length" : 33
+            },
+            {
+                "spine" : 350,
+                "weight" : 7.9,
+                "outer_diameter" : 0.26,
+                "length" : 33
+            },
+            {
+                "spine" : 400,
+                "weight" : 7.8,
+                "outer_diameter" : 0.256,
+                "length" : 33
+            },
+            {
+                "spine" : 500,
+                "weight" : 6.5,
+                "outer_diameter" : 0.248,
+                "length" : 33
+            },
+            {
+                "spine" : 600,
+                "weight" : 5.7,
+                "outer_diameter" : 0.244,
+                "length" : 33
+            },
+            {
+                "spine" : 700,
+                "weight" : 5.6,
+                "outer_diameter" : 0.244,
+                "length" : 33
+            },
+            {
+                "spine" : 800,
+                "weight" : 5,
+                "outer_diameter" : 0.242,
+                "length" : 33
+            },
+            {
+                "spine" : 900,
+                "weight" : 4.4,
+                "outer_diameter" : 0.236,
+                "length" : 33
+            }
+        ],
+        "inner_diameter" : 0.204,
+        "straightness" : [0.003],
+        "color" : "black carbon"
+    },
+    {
+        "model" : "Zitkala",
+        "maker" : "Nijora",
+        "link" : "https://nijora.com/zitkala/",
+        "category" : "target",
+        "specs" : [
+            {
+                "spine" : 400,
+                "weight" : 6.9,
+                "outer_diameter" : 0.252,
+                "length" : 33
+            },
+            {
+                "spine" : 500,
+                "weight" : 6,
+                "outer_diameter" : 0.248,
+                "length" : 33
+            },
+            {
+                "spine" : 600,
+                "weight" : 5.3,
+                "outer_diameter" : 0.244,
+                "length" : 33
+            },
+            {
+                "spine" : 700,
+                "weight" : 5.2,
+                "outer_diameter" : 0.243,
+                "length" : 33
+            },
+            {
+                "spine" : 800,
+                "weight" : 5,
+                "outer_diameter" : 0.24,
+                "length" : 33
+            },
+            {
+                "spine" : 1000,
+                "weight" : 4.3,
+                "outer_diameter" : 0.234,
+                "length" : 33
+            }
+        ],
+        "inner_diameter" : 0.204,
+        "straightness" : [0.003],
+        "color" : "black carbon"
+    },
+    {
+        "model" : "Linawa",
+        "maker" : "Nijora",
+        "link" : "https://nijora.com/nijora-linawa/",
+        "category" : "target / traditional",
+        "specs" : [
+            {
+                "spine" : 400,
+                "weight" : 7.7,
+                "outer_diameter" : 0.343,
+                "length" : 32
+            },
+            {
+                "spine" : 500,
+                "weight" : 7.1,
+                "outer_diameter" : 0.337,
+                "length" : 32
+            },
+            {
+                "spine" : 600,
+                "weight" : 6.7,
+                "outer_diameter" : 0.335,
+                "length" : 32
+            },
+            {
+                "spine" : 700,
+                "weight" : 6.5,
+                "outer_diameter" : 0.334,
+                "length" : 32
+            }
+        ],
+        "inner_diameter" : 0.3,
+        "straightness" : [0.003],
+        "color" : "black carbon"
+    },
+    {
+        "model" : "Big 9",
+        "maker" : "Nijora",
+        "link" : "https://nijora.com/big-9-9-2/",
+        "category" : "target / traditional",
+        "specs" : [
+            {
+                "spine" : 250,
+                "weight" : 9.4,
+                "outer_diameter" : 0.362,
+                "length" : 32
+            },
+            {
+                "spine" : 350,
+                "weight" : 8.5,
+                "outer_diameter" : 0.362,
+                "length" : 32
+            },
+            {
+                "spine" : 400,
+                "weight" : 7.9,
+                "outer_diameter" : 0.354,
+                "length" : 32
+            },
+            {
+                "spine" : 500,
+                "weight" : 6.9,
+                "outer_diameter" : 0.354,
+                "length" : 32
+            },
+            {
+                "spine" : 600,
+                "weight" : 6.7,
+                "outer_diameter" : 0.354,
+                "length" : 32
+            }
+        ],
+        "inner_diameter" : 0.316,
+        "straightness" : [0.003],
+        "color" : "black carbon"
+    },
+    {
+        "model" : "Mammut",
+        "maker" : "Nijora",
+        "link" : "https://nijora.com/mammut-schaft-39-inch/",
+        "category" : "target / traditional",
+        "specs" : [
+            {
+                "spine" : 400,
+                "weight" : 9.2,
+                "outer_diameter" : 0.361,
+                "length" : 39
+            }
+        ],
+        "inner_diameter" : 0.316,
+        "straightness" : [0.003],
+        "color" : "black carbon"
+    },
+    {
+        "model" : "Onawa Fly",
+        "maker" : "Nijora",
+        "link" : "https://nijora.com/onawa-fly/",
+        "category" : "target",
+        "specs" : [
+            {
+                "spine" : 600,
+                "weight" : 6.9,
+                "outer_diameter" : 0.225,
+                "length" : 32
+            },
+            {
+                "spine" : 700,
+                "weight" : 6.6,
+                "outer_diameter" : 0.22,
+                "length" : 32
+            },
+            {
+                "spine" : 800,
+                "weight" : 6.1,
+                "outer_diameter" : 0.217,
+                "length" : 32
+            },
+            {
+                "spine" : 900,
+                "weight" : 5.4,
+                "outer_diameter" : 0.212,
+                "length" : 32
+            },
+            {
+                "spine" : 1000,
+                "weight" : 5.1,
+                "outer_diameter" : 0.212,
+                "length" : 32
+            },
+            {
+                "spine" : 1100,
+                "weight" : 4.8,
+                "outer_diameter" : 0.21,
+                "length" : 32
+            },
+            {
+                "spine" : 1200,
+                "weight" : 4.7,
+                "outer_diameter" : 0.206,
+                "length" : 32
+            },
+            {
+                "spine" : 1500,
+                "weight" : 4.1,
+                "outer_diameter" : 0.2,
+                "length" : 32
+            },
+            {
+                "spine" : 1800,
+                "weight" : 3.5,
+                "outer_diameter" : 0.196,
+                "length" : 32
+            }
+        ],
+        "inner_diameter" : 0.165,
+        "straightness" : [0.003],
+        "color" : "black carbon"
+    },
+    {
+        "model" : "Onawa Pro",
+        "maker" : "Nijora",
+        "link" : "https://nijora.com/onawa-pro/",
+        "category" : "target",
+        "specs" : [
+            {
+                "spine" : 400,
+                "weight" : 9,
+                "outer_diameter" : 0.241,
+                "length" : 32
+            },
+            {
+                "spine" : 500,
+                "weight" : 8,
+                "outer_diameter" : 0.231,
+                "length" : 32
+            },
+            {
+                "spine" : 600,
+                "weight" : 7.1,
+                "outer_diameter" : 0.225,
+                "length" : 32
+            },
+            {
+                "spine" : 700,
+                "weight" : 6.2,
+                "outer_diameter" : 0.22,
+                "length" : 32
+            },
+            {
+                "spine" : 800,
+                "weight" : 5.9,
+                "outer_diameter" : 0.217,
+                "length" : 32
+            },
+            {
+                "spine" : 900,
+                "weight" : 5.8,
+                "outer_diameter" : 0.212,
+                "length" : 32
+            },
+            {
+                "spine" : 1000,
+                "weight" : 4.9,
+                "outer_diameter" : 0.212,
+                "length" : 32
+            },
+            {
+                "spine" : 1100,
+                "weight" : 4.8,
+                "outer_diameter" : 0.21,
+                "length" : 32
+            },
+            {
+                "spine" : 1200,
+                "weight" : 4.6,
+                "outer_diameter" : 0.206,
+                "length" : 32
+            }
+        ],
+        "inner_diameter" : 0.166,
+        "straightness" : [0.003],
+        "color" : "black carbon"
+    },
+    {
+        "model" : "Onawa Pro X",
+        "maker" : "Nijora",
+        "link" : "https://nijora.com/onawa-pro-x/",
+        "category" : "target",
+        "specs" : [
+            {
+                "spine" : 350,
+                "weight" : 8.6,
+                "outer_diameter" : 0.235,
+                "length" : 32
+            },
+            {
+                "spine" : 400,
+                "weight" : 8,
+                "outer_diameter" : 0.23,
+                "length" : 32
+            },
+            {
+                "spine" : 500,
+                "weight" : 6.7,
+                "outer_diameter" : 0.22,
+                "length" : 32
+            },
+            {
+                "spine" : 600,
+                "weight" : 5.8,
+                "outer_diameter" : 0.214,
+                "length" : 32
+            },
+            {
+                "spine" : 700,
+                "weight" : 5.5,
+                "outer_diameter" : 0.213,
+                "length" : 32
+            },
+            {
+                "spine" : 800,
+                "weight" : 5.1,
+                "outer_diameter" : 0.21,
+                "length" : 32
+            }
+        ],
+        "inner_diameter" : 0.165,
+        "straightness" : [0.003],
+        "color" : "black carbon"
+    },
+    {
+        "model" : "Onawa Pro XT 3.2",
+        "maker" : "Nijora",
+        "link" : "https://nijora.com/onawa-pro-xt-3-2/",
+        "category" : "target",
+        "specs" : [
+            {
+                "spine" : 500,
+                "weight" : 6.8,
+                "outer_diameter" : 0.194,
+                "length" : 32
+            },
+            {
+                "spine" : 600,
+                "weight" : 5.9,
+                "outer_diameter" : 0.187,
+                "length" : 32
+            },
+            {
+                "spine" : 700,
+                "weight" : 5.4,
+                "outer_diameter" : 0.183,
+                "length" : 32
+            },
+            {
+                "spine" : 800,
+                "weight" : 5,
+                "outer_diameter" : 0.18,
+                "length" : 32
+            }
+        ],
+        "inner_diameter" : 0.125,
+        "straightness" : [0.003],
+        "color" : "black carbon"
+    },
+    {
+        "model" : "Onawa Pro XT40",
+        "maker" : "Nijora",
+        "link" : "https://nijora.com/onawa-pro-xt-40/",
+        "category" : "target",
+        "specs" : [
+            {
+                "spine" : 400,
+                "weight" : 6.6,
+                "outer_diameter" : 0.221,
+                "length" : 32
+            },
+            {
+                "spine" : 500,
+                "weight" : 5.7,
+                "outer_diameter" : 0.213,
+                "length" : 32
+            },
+            {
+                "spine" : 600,
+                "weight" : 4.7,
+                "outer_diameter" : 0.208,
+                "length" : 32
+            },
+            {
+                "spine" : 800,
+                "weight" : 4.2,
+                "outer_diameter" : 0.203,
+                "length" : 32
+            }
+        ],
+        "inner_diameter" : 0.166,
+        "straightness" : [0.003],
+        "color" : "black carbon"
+    },
+    {
+        "model" : "Taperon SX",
+        "maker" : "Nijora",
+        "link" : "https://nijora.com/taperon-sx/",
+        "category" : "target",
+        "specs" : [
+            {
+                "spine" : 350,
+                "weight" : 8.4,
+                "outer_diameter" : 0.244,
+                "length" : 32
+            },
+            {
+                "spine" : 400,
+                "weight" : 7.5,
+                "outer_diameter" : 0.234,
+                "length" : 32
+            },
+            {
+                "spine" : 500,
+                "weight" : 6.9,
+                "outer_diameter" : 0.232,
+                "length" : 32
+            },
+            {
+                "spine" : 600,
+                "weight" : 6.5,
+                "outer_diameter" : 0.228,
+                "length" : 32
+            }
+        ],
+        "inner_diameter" : 0.166,
+        "straightness" : [0.003],
+        "color" : "black carbon"
+    },
+    {
+        "model" : "Taperon 3K Orange Hunter",
+        "maker" : "Nijora",
+        "link" : "https://nijora.com/nijora-taperon-3k-400-orange-hunter/",
+        "category" : "target / traditional",
+        "specs" : [
+            {
+                "spine" : 350,
+                "weight" : 10.4,
+                "outer_diameter" : 0.325,
+                "length" : 33
+            },
+            {
+                "spine" : 400,
+                "weight" : 10.1,
+                "outer_diameter" : 0.323,
+                "length" : 33
+            }
+        ],
+        "inner_diameter" : 0.245,
+        "straightness" : [0.003],
+        "color" : "black carbon"
+    },
+    {
+        "model" : "Taperon Orange",
+        "maker" : "Nijora",
+        "link" : "https://nijora.com/taperon-orange/",
+        "category" : "target / traditional",
+        "specs" : [
+            {
+                "spine" : 400,
+                "weight" : 11,
+                "outer_diameter" : 0.319,
+                "length" : 32
+            }
+        ],
+        "inner_diameter" : 0.245,
+        "straightness" : [0.006],
+        "color" : "black carbon"
+    },
+    {
+        "model" : "Ilyan Pro Colorline",
+        "maker" : "Nijora",
+        "link" : "https://nijora.com/nijora-ilyan-pro-colorline/",
+        "category" : "target / traditional",
+        "specs" : [
+            {
+                "spine" : 400,
+                "weight" : 9,
+                "outer_diameter" : 0.298
+            },
+            {
+                "spine" : 500,
+                "weight" : 7.1,
+                "outer_diameter" : 0.289
+            },
+            {
+                "spine" : 600,
+                "weight" : 6.6,
+                "outer_diameter" : 0.285
+            },
+            {
+                "spine" : 700,
+                "weight" : 6.3,
+                "outer_diameter" : 0.284
+            },
+            {
+                "spine" : 800,
+                "weight" : 5.9,
+                "outer_diameter" : 0.281
+            },
+            {
+                "spine" : 1000,
+                "weight" : 5.4,
+                "outer_diameter" : 0.278
+            }
+        ],
+        "inner_diameter" : 0.245,
+        "straightness" : [0.006],
+        "color" : "black carbon"
+    },
+    {
+        "model" : "Tokala Long White Rose",
+        "maker" : "Nijora",
+        "link" : "https://nijora.com/tokala-long-white-rose/",
+        "category" : "target / traditional",
+        "specs" : [
+            {
+                "spine" : 400,
+                "weight" : 11.8,
+                "outer_diameter" : 0.315,
+                "length" : 36
+            },
+            {
+                "spine" : 500,
+                "weight" : 9.2,
+                "outer_diameter" : 0.301,
+                "length" : 36
+            },
+            {
+                "spine" : 600,
+                "weight" : 7.2,
+                "outer_diameter" : 0.291,
+                "length" : 36
+            }
+        ],
+        "inner_diameter" : 0.245,
+        "straightness" : [0.003],
+        "color" : "black carbon"
+    }
+]

@@ -284,7 +284,7 @@ import {
   }
 
   // ---------- Rendering ----------
-  const spineText = r => esc(r._spine !== undefined ? r._spine : r.spine ?? '–');
+  const spineText = r => esc(r._spine !== undefined ? r._spine : r.spine ?? '–') + (r.size ? ` <small>(${esc(r.size)})</small>` : '');
   const gpiText = r => (isNum(r.weight) ? r.weight.toFixed(1) : '–');
   const dia = v => fmtDiameter(v) || '–';
   const tolText = r => (isNum(r.weight_tolerance) ? `±${r.weight_tolerance} gr` : '–');

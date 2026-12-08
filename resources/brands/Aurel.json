@@ -1,0 +1,390 @@
+[
+    {
+        "model" : "Agnis",
+        "maker" : "Aurel",
+        "link" : "https://aurel-archery.de/en/arrow-shafts/shaft-specifications/",
+        "category" : "target",
+        "specs" : [
+            {
+                "size" : "1416",
+                "spine" : 1657,
+                "weight" : 7.3,
+                "outer_diameter" : 0.219,
+                "length" : 33,
+                "inner_diameter" : 0.187,
+                "nock" : 8.3
+            },
+            {
+                "size" : "1516",
+                "spine" : 1313,
+                "weight" : 7.9,
+                "outer_diameter" : 0.234,
+                "length" : 33,
+                "inner_diameter" : 0.202,
+                "nock" : 10
+            },
+            {
+                "size" : "1616",
+                "spine" : 1040,
+                "weight" : 8.5,
+                "outer_diameter" : 0.25,
+                "length" : 33,
+                "inner_diameter" : 0.218,
+                "nock" : 11.3
+            },
+            {
+                "size" : "1716",
+                "spine" : 868,
+                "weight" : 8.8,
+                "outer_diameter" : 0.266,
+                "length" : 33,
+                "inner_diameter" : 0.234,
+                "nock" : 13
+            },
+            {
+                "size" : "1816",
+                "spine" : 728,
+                "weight" : 9.2,
+                "outer_diameter" : 0.281,
+                "length" : 33,
+                "inner_diameter" : 0.249,
+                "nock" : 13
+            },
+            {
+                "size" : "1916",
+                "spine" : 652,
+                "weight" : 9.8,
+                "outer_diameter" : 0.297,
+                "length" : 33,
+                "inner_diameter" : 0.265,
+                "nock" : 15.5
+            },
+            {
+                "size" : "2016",
+                "spine" : 520,
+                "weight" : 10.3,
+                "outer_diameter" : 0.313,
+                "length" : 33,
+                "inner_diameter" : 0.281,
+                "nock" : 19.6
+            },
+            {
+                "size" : "2116",
+                "spine" : 456,
+                "weight" : 10.8,
+                "outer_diameter" : 0.328,
+                "length" : 33,
+                "inner_diameter" : 0.296,
+                "nock" : 22
+            },
+            {
+                "size" : "2216",
+                "spine" : 406,
+                "weight" : 11.6,
+                "outer_diameter" : 0.344,
+                "length" : 33,
+                "inner_diameter" : 0.312,
+                "nock" : 24.5
+            }
+        ],
+        "straightness" : [0.003],
+        "material" : "aluminium",
+        "insert" : 0,
+        "color" : "gray"
+    },
+    {
+        "model" : "Trios X",
+        "maker" : "Aurel",
+        "link" : "https://aurel-archery.de/en/arrow-shafts/shaft-specifications/",
+        "category" : "target",
+        "specs" : [
+            {
+                "spine" : 500,
+                "weight" : 7.7,
+                "outer_diameter" : 0.287,
+                "length" : 33,
+                "inner_diameter" : 0.246
+            }
+        ],
+        "straightness" : [0.006],
+        "color" : "black carbon"
+    },
+    {
+        "model" : "Agil",
+        "maker" : "Aurel",
+        "link" : "https://aurel-archery.de/en/arrow-shafts/shaft-specifications/",
+        "category" : "target",
+        "specs" : [
+            {
+                "spine" : 300,
+                "weight" : 8.4,
+                "outer_diameter" : 0.297,
+                "length" : 33,
+                "inner_diameter" : 0.246
+            },
+            {
+                "spine" : 400,
+                "weight" : 7.3,
+                "outer_diameter" : 0.292,
+                "length" : 33,
+                "inner_diameter" : 0.246
+            },
+            {
+                "spine" : 500,
+                "weight" : 6.1,
+                "outer_diameter" : 0.284,
+                "length" : 33,
+                "inner_diameter" : 0.246
+            },
+            {
+                "spine" : 600,
+                "weight" : 5.6,
+                "outer_diameter" : 0.281,
+                "length" : 33,
+                "inner_diameter" : 0.246
+            },
+            {
+                "spine" : 700,
+                "weight" : 5.1,
+                "outer_diameter" : 0.279,
+                "length" : 33,
+                "inner_diameter" : 0.246
+            }
+        ],
+        "straightness" : [0.001, 0.003, 0.006],
+        "color" : "black carbon"
+    },
+    {
+        "model" : "Mako",
+        "maker" : "Aurel",
+        "link" : "https://aurel-archery.de/en/arrow-shafts/shaft-specifications/",
+        "category" : "target",
+        "specs" : [
+            {
+                "spine" : 350,
+                "weight" : 10.2,
+                "outer_diameter" : 0.248,
+                "length" : 33,
+                "inner_diameter" : 0.165
+            },
+            {
+                "spine" : 400,
+                "weight" : 9.1,
+                "outer_diameter" : 0.239,
+                "length" : 33,
+                "inner_diameter" : 0.165
+            },
+            {
+                "spine" : 500,
+                "weight" : 8.2,
+                "outer_diameter" : 0.233,
+                "length" : 33,
+                "inner_diameter" : 0.165
+            },
+            {
+                "spine" : 600,
+                "weight" : 7.2,
+                "outer_diameter" : 0.226,
+                "length" : 33,
+                "inner_diameter" : 0.165
+            },
+            {
+                "spine" : 700,
+                "weight" : 6.5,
+                "outer_diameter" : 0.22,
+                "length" : 33,
+                "inner_diameter" : 0.165
+            },
+            {
+                "spine" : 800,
+                "weight" : 5.9,
+                "outer_diameter" : 0.217,
+                "length" : 33,
+                "inner_diameter" : 0.165
+            },
+            {
+                "spine" : 900,
+                "weight" : 5.4,
+                "outer_diameter" : 0.212,
+                "length" : 33,
+                "inner_diameter" : 0.165
+            },
+            {
+                "spine" : 1000,
+                "weight" : 5.2,
+                "outer_diameter" : 0.211,
+                "length" : 33,
+                "inner_diameter" : 0.165
+            },
+            {
+                "spine" : 1100,
+                "weight" : 4.8,
+                "outer_diameter" : 0.208,
+                "length" : 33,
+                "inner_diameter" : 0.165
+            },
+            {
+                "spine" : 1300,
+                "weight" : 4.3,
+                "outer_diameter" : 0.205,
+                "length" : 33,
+                "inner_diameter" : 0.165
+            }
+        ],
+        "straightness" : [0.006],
+        "color" : "black carbon"
+    },
+    {
+        "model" : "Oryx",
+        "maker" : "Aurel",
+        "link" : "https://aurel-archery.de/en/arrow-shafts/shaft-specifications/",
+        "category" : "target",
+        "specs" : [
+            {
+                "spine" : 350,
+                "weight" : 10.2,
+                "outer_diameter" : 0.248,
+                "length" : 33,
+                "inner_diameter" : 0.165
+            },
+            {
+                "spine" : 400,
+                "weight" : 9.1,
+                "outer_diameter" : 0.239,
+                "length" : 33,
+                "inner_diameter" : 0.165
+            },
+            {
+                "spine" : 500,
+                "weight" : 8.2,
+                "outer_diameter" : 0.233,
+                "length" : 33,
+                "inner_diameter" : 0.165
+            },
+            {
+                "spine" : 600,
+                "weight" : 7.2,
+                "outer_diameter" : 0.226,
+                "length" : 33,
+                "inner_diameter" : 0.165
+            },
+            {
+                "spine" : 700,
+                "weight" : 6.5,
+                "outer_diameter" : 0.22,
+                "length" : 33,
+                "inner_diameter" : 0.165
+            },
+            {
+                "spine" : 800,
+                "weight" : 5.9,
+                "outer_diameter" : 0.217,
+                "length" : 33,
+                "inner_diameter" : 0.165
+            },
+            {
+                "spine" : 900,
+                "weight" : 5.4,
+                "outer_diameter" : 0.212,
+                "length" : 33,
+                "inner_diameter" : 0.165
+            },
+            {
+                "spine" : 1000,
+                "weight" : 5.2,
+                "outer_diameter" : 0.211,
+                "length" : 33,
+                "inner_diameter" : 0.165
+            },
+            {
+                "spine" : 1100,
+                "weight" : 4.8,
+                "outer_diameter" : 0.208,
+                "length" : 33,
+                "inner_diameter" : 0.165
+            },
+            {
+                "spine" : 1300,
+                "weight" : 4.3,
+                "outer_diameter" : 0.205,
+                "length" : 33,
+                "inner_diameter" : 0.165
+            }
+        ],
+        "straightness" : [0.001, 0.003, 0.006],
+        "color" : "black carbon"
+    },
+    {
+        "model" : "Uhyre",
+        "maker" : "Aurel",
+        "link" : "https://aurel-archery.de/en/arrow-shafts/shaft-specifications/",
+        "category" : "target",
+        "specs" : [
+            {
+                "spine" : 400,
+                "weight" : 6.9,
+                "outer_diameter" : 0.222,
+                "length" : 33,
+                "inner_diameter" : 0.165
+            },
+            {
+                "spine" : 450,
+                "weight" : 6.4,
+                "outer_diameter" : 0.219,
+                "length" : 33,
+                "inner_diameter" : 0.165
+            },
+            {
+                "spine" : 500,
+                "weight" : 6,
+                "outer_diameter" : 0.215,
+                "length" : 33,
+                "inner_diameter" : 0.165
+            },
+            {
+                "spine" : 550,
+                "weight" : 5.6,
+                "outer_diameter" : 0.213,
+                "length" : 33,
+                "inner_diameter" : 0.165
+            },
+            {
+                "spine" : 600,
+                "weight" : 5.3,
+                "outer_diameter" : 0.21,
+                "length" : 33,
+                "inner_diameter" : 0.165
+            },
+            {
+                "spine" : 650,
+                "weight" : 5,
+                "outer_diameter" : 0.208,
+                "length" : 33,
+                "inner_diameter" : 0.165
+            },
+            {
+                "spine" : 700,
+                "weight" : 4.8,
+                "outer_diameter" : 0.207,
+                "length" : 33,
+                "inner_diameter" : 0.165
+            },
+            {
+                "spine" : 750,
+                "weight" : 4.5,
+                "outer_diameter" : 0.204,
+                "length" : 33,
+                "inner_diameter" : 0.165
+            },
+            {
+                "spine" : 800,
+                "weight" : 4.5,
+                "outer_diameter" : 0.204,
+                "length" : 33,
+                "inner_diameter" : 0.165
+            }
+        ],
+        "straightness" : [0.001, 0.003, 0.006],
+        "color" : "black carbon"
+    }
+]

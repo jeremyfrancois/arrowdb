@@ -1,0 +1,746 @@
+[
+    {
+        "model" : "10.7 MX",
+        "maker" : "Axira",
+        "link" : "https://axiraarchery.com/arrows/10-7-mx/",
+        "category" : "target",
+        "specs" : [
+            {
+                "spine" : 300,
+                "weight" : 9.3,
+                "outer_diameter" : 0.421,
+                "length" : 33
+            },
+            {
+                "spine" : 400,
+                "weight" : 8.9,
+                "outer_diameter" : 0.421,
+                "length" : 33
+            }
+        ],
+        "inner_diameter" : 0.38,
+        "straightness" : [0.001],
+        "color" : "black carbon"
+    },
+    {
+        "model" : "3.2 ABX",
+        "maker" : "Axira",
+        "link" : "https://axiraarchery.com/arrows/3-2-abx/",
+        "category" : "target",
+        "specs" : [
+            {
+                "spine" : 325,
+                "weight" : 9,
+                "outer_diameter" : 0.22,
+                "length" : 33
+            },
+            {
+                "spine" : 380,
+                "weight" : 8.9,
+                "outer_diameter" : 0.21,
+                "length" : 33
+            },
+            {
+                "spine" : 410,
+                "weight" : 8.3,
+                "outer_diameter" : 0.207,
+                "length" : 33
+            },
+            {
+                "spine" : 450,
+                "weight" : 8,
+                "outer_diameter" : 0.202,
+                "length" : 33
+            },
+            {
+                "spine" : 500,
+                "weight" : 8,
+                "outer_diameter" : 0.201,
+                "length" : 32
+            },
+            {
+                "spine" : 550,
+                "weight" : 7.7,
+                "outer_diameter" : 0.196,
+                "length" : 31
+            },
+            {
+                "spine" : 600,
+                "weight" : 7.4,
+                "outer_diameter" : 0.192,
+                "length" : 30
+            },
+            {
+                "spine" : 650,
+                "weight" : 7.1,
+                "outer_diameter" : 0.191,
+                "length" : 29
+            },
+            {
+                "spine" : 700,
+                "weight" : 7,
+                "outer_diameter" : 0.188,
+                "length" : 29
+            },
+            {
+                "spine" : 750,
+                "weight" : 6.8,
+                "outer_diameter" : 0.186,
+                "length" : 29
+            },
+            {
+                "spine" : 800,
+                "weight" : 6.7,
+                "outer_diameter" : 0.189,
+                "length" : 28.5
+            },
+            {
+                "spine" : 900,
+                "weight" : 6.2,
+                "outer_diameter" : 0.185,
+                "length" : 28
+            },
+            {
+                "spine" : 1000,
+                "weight" : 5.8,
+                "outer_diameter" : 0.181,
+                "length" : 28
+            }
+        ],
+        "inner_diameter" : 0.126,
+        "straightness" : [0.001],
+        "color" : "black carbon"
+    },
+    {
+        "model" : "3.2 APX",
+        "maker" : "Axira",
+        "link" : "https://axiraarchery.com/arrows/3-2-apx/",
+        "category" : "target",
+        "specs" : [
+            {
+                "spine" : 350,
+                "weight" : 9.9,
+                "outer_diameter" : 0.209,
+                "length" : 33
+            },
+            {
+                "spine" : 380,
+                "weight" : 9.5,
+                "outer_diameter" : 0.207,
+                "length" : 32
+            },
+            {
+                "spine" : 410,
+                "weight" : 9,
+                "outer_diameter" : 0.203,
+                "length" : 32
+            },
+            {
+                "spine" : 450,
+                "weight" : 8.6,
+                "outer_diameter" : 0.2,
+                "length" : 32
+            },
+            {
+                "spine" : 500,
+                "weight" : 8.1,
+                "outer_diameter" : 0.196,
+                "length" : 32
+            },
+            {
+                "spine" : 550,
+                "weight" : 7.7,
+                "outer_diameter" : 0.193,
+                "length" : 32
+            },
+            {
+                "spine" : 600,
+                "weight" : 7.4,
+                "outer_diameter" : 0.19,
+                "length" : 32
+            },
+            {
+                "spine" : 650,
+                "weight" : 6.9,
+                "outer_diameter" : 0.186,
+                "length" : 32
+            },
+            {
+                "spine" : 700,
+                "weight" : 6.7,
+                "outer_diameter" : 0.184,
+                "length" : 32
+            },
+            {
+                "spine" : 750,
+                "weight" : 6.5,
+                "outer_diameter" : 0.181,
+                "length" : 32
+            },
+            {
+                "spine" : 800,
+                "weight" : 6.3,
+                "outer_diameter" : 0.18,
+                "length" : 32
+            },
+            {
+                "spine" : 900,
+                "weight" : 5.9,
+                "outer_diameter" : 0.177,
+                "length" : 32
+            },
+            {
+                "spine" : 1000,
+                "weight" : 4.7,
+                "outer_diameter" : 0.169,
+                "length" : 32
+            }
+        ],
+        "inner_diameter" : 0.126,
+        "straightness" : [0.001],
+        "color" : "black carbon"
+    },
+    {
+        "model" : "3.2 CPX",
+        "maker" : "Axira",
+        "link" : "https://axiraarchery.com/arrows/3-2-cpx/",
+        "category" : "target",
+        "specs" : [
+            {
+                "spine" : 300,
+                "weight" : 10.2,
+                "outer_diameter" : 0.221,
+                "length" : 32
+            },
+            {
+                "spine" : 350,
+                "weight" : 9,
+                "outer_diameter" : 0.212,
+                "length" : 32
+            },
+            {
+                "spine" : 400,
+                "weight" : 8.1,
+                "outer_diameter" : 0.206,
+                "length" : 32
+            },
+            {
+                "spine" : 450,
+                "weight" : 7.5,
+                "outer_diameter" : 0.202,
+                "length" : 32
+            },
+            {
+                "spine" : 500,
+                "weight" : 7,
+                "outer_diameter" : 0.197,
+                "length" : 32
+            },
+            {
+                "spine" : 550,
+                "weight" : 6.5,
+                "outer_diameter" : 0.192,
+                "length" : 32
+            },
+            {
+                "spine" : 600,
+                "weight" : 6.3,
+                "outer_diameter" : 0.191,
+                "length" : 32
+            },
+            {
+                "spine" : 650,
+                "weight" : 6,
+                "outer_diameter" : 0.189,
+                "length" : 32
+            },
+            {
+                "spine" : 700,
+                "weight" : 5.8,
+                "outer_diameter" : 0.187,
+                "length" : 32
+            },
+            {
+                "spine" : 750,
+                "weight" : 5.6,
+                "outer_diameter" : 0.184,
+                "length" : 32
+            },
+            {
+                "spine" : 800,
+                "weight" : 5.4,
+                "outer_diameter" : 0.183,
+                "length" : 32
+            },
+            {
+                "spine" : 900,
+                "weight" : 5,
+                "outer_diameter" : 0.181,
+                "length" : 32
+            },
+            {
+                "spine" : 1000,
+                "weight" : 4.4,
+                "outer_diameter" : 0.174,
+                "length" : 32
+            }
+        ],
+        "inner_diameter" : 0.126,
+        "straightness" : [0.001],
+        "color" : "black carbon"
+    },
+    {
+        "model" : "4.0 APX",
+        "maker" : "Axira",
+        "link" : "https://axiraarchery.com/arrows/4-0-apx/",
+        "category" : "target",
+        "specs" : [
+            {
+                "spine" : 350,
+                "weight" : 8.8,
+                "outer_diameter" : 0.226,
+                "length" : 33
+            },
+            {
+                "spine" : 400,
+                "weight" : 8.3,
+                "outer_diameter" : 0.22,
+                "length" : 32
+            },
+            {
+                "spine" : 450,
+                "weight" : 7.8,
+                "outer_diameter" : 0.216,
+                "length" : 32
+            },
+            {
+                "spine" : 500,
+                "weight" : 7.4,
+                "outer_diameter" : 0.213,
+                "length" : 32
+            },
+            {
+                "spine" : 550,
+                "weight" : 6.94,
+                "outer_diameter" : 0.211,
+                "length" : 32
+            },
+            {
+                "spine" : 600,
+                "weight" : 6.6,
+                "outer_diameter" : 0.207,
+                "length" : 32
+            },
+            {
+                "spine" : 650,
+                "weight" : 6.4,
+                "outer_diameter" : 0.206,
+                "length" : 32
+            },
+            {
+                "spine" : 700,
+                "weight" : 6.1,
+                "outer_diameter" : 0.204,
+                "length" : 32
+            },
+            {
+                "spine" : 800,
+                "weight" : 5.9,
+                "outer_diameter" : 0.2,
+                "length" : 32
+            },
+            {
+                "spine" : 900,
+                "weight" : 5.7,
+                "outer_diameter" : 0.197,
+                "length" : 32
+            },
+            {
+                "spine" : 1000,
+                "weight" : 5.7,
+                "outer_diameter" : 0.176,
+                "length" : 32
+            }
+        ],
+        "inner_diameter" : 0.157,
+        "straightness" : [0.001],
+        "color" : "black carbon"
+    },
+    {
+        "model" : "4.2 CPX",
+        "maker" : "Axira",
+        "link" : "https://axiraarchery.com/arrows/4-2-cpx/",
+        "category" : "target",
+        "specs" : [
+            {
+                "spine" : 250,
+                "weight" : 9.5,
+                "outer_diameter" : 0.24,
+                "length" : 32
+            },
+            {
+                "spine" : 300,
+                "weight" : 8.1,
+                "outer_diameter" : 0.231,
+                "length" : 32
+            },
+            {
+                "spine" : 350,
+                "weight" : 7.4,
+                "outer_diameter" : 0.227,
+                "length" : 32
+            },
+            {
+                "spine" : 400,
+                "weight" : 6.8,
+                "outer_diameter" : 0.221,
+                "length" : 32
+            },
+            {
+                "spine" : 500,
+                "weight" : 5.8,
+                "outer_diameter" : 0.216,
+                "length" : 32
+            },
+            {
+                "spine" : 600,
+                "weight" : 6,
+                "outer_diameter" : 0.218,
+                "length" : 32
+            },
+            {
+                "spine" : 700,
+                "weight" : 5.8,
+                "outer_diameter" : 0.213,
+                "length" : 32
+            },
+            {
+                "spine" : 800,
+                "weight" : 5.3,
+                "outer_diameter" : 0.212,
+                "length" : 32
+            },
+            {
+                "spine" : 900,
+                "weight" : 5,
+                "outer_diameter" : 0.209,
+                "length" : 32
+            },
+            {
+                "spine" : 1000,
+                "weight" : 5.2,
+                "outer_diameter" : 0.211,
+                "length" : 32
+            },
+            {
+                "spine" : 1100,
+                "weight" : 5.5,
+                "outer_diameter" : 0.215,
+                "length" : 32
+            }
+        ],
+        "inner_diameter" : 0.165,
+        "straightness" : [0.001],
+        "color" : "black carbon"
+    },
+    {
+        "model" : "4.2 Ultimate",
+        "maker" : "Axira",
+        "link" : "https://axiraarchery.com/arrows/4-2-ultimate/",
+        "category" : "target",
+        "specs" : [
+            {
+                "spine" : 500,
+                "weight" : 8.1,
+                "outer_diameter" : 0.232,
+                "length" : 32
+            },
+            {
+                "spine" : 600,
+                "weight" : 7.1,
+                "outer_diameter" : 0.224,
+                "length" : 32
+            },
+            {
+                "spine" : 700,
+                "weight" : 6.5,
+                "outer_diameter" : 0.22,
+                "length" : 32
+            },
+            {
+                "spine" : 800,
+                "weight" : 5.9,
+                "outer_diameter" : 0.217,
+                "length" : 32
+            },
+            {
+                "spine" : 900,
+                "weight" : 5.3,
+                "outer_diameter" : 0.211,
+                "length" : 32
+            },
+            {
+                "spine" : 1000,
+                "weight" : 5.1,
+                "outer_diameter" : 0.21,
+                "length" : 32
+            },
+            {
+                "spine" : 1100,
+                "weight" : 4.8,
+                "outer_diameter" : 0.209,
+                "length" : 32
+            },
+            {
+                "spine" : 1300,
+                "weight" : 4.3,
+                "outer_diameter" : 0.204,
+                "length" : 32
+            },
+            {
+                "spine" : 1500,
+                "weight" : 4.1,
+                "outer_diameter" : 0.202,
+                "length" : 30
+            },
+            {
+                "spine" : 1800,
+                "weight" : 3.5,
+                "outer_diameter" : 0.198,
+                "length" : 28
+            },
+            {
+                "spine" : 2000,
+                "weight" : 3.2,
+                "outer_diameter" : 0.195,
+                "length" : 28
+            }
+        ],
+        "inner_diameter" : 0.165,
+        "straightness" : [0.001],
+        "color" : "black carbon"
+    },
+    {
+        "model" : "6.2 Essential",
+        "maker" : "Axira",
+        "link" : "https://axiraarchery.com/arrows/6-2-essential/",
+        "category" : "target / traditional",
+        "specs" : [
+            {
+                "spine" : 350,
+                "weight" : 8.5,
+                "outer_diameter" : 0.297,
+                "length" : 32.5
+            },
+            {
+                "spine" : 400,
+                "weight" : 8.1,
+                "outer_diameter" : 0.294,
+                "length" : 32.5
+            },
+            {
+                "spine" : 500,
+                "weight" : 7.4,
+                "outer_diameter" : 0.291,
+                "length" : 32.5
+            },
+            {
+                "spine" : 600,
+                "weight" : 6.7,
+                "outer_diameter" : 0.287,
+                "length" : 32.5
+            },
+            {
+                "spine" : 700,
+                "weight" : 6,
+                "outer_diameter" : 0.283,
+                "length" : 32.5
+            },
+            {
+                "spine" : 800,
+                "weight" : 5.7,
+                "outer_diameter" : 0.281,
+                "length" : 32.5
+            }
+        ],
+        "inner_diameter" : 0.244,
+        "straightness" : [0.006],
+        "color" : "black carbon"
+    },
+    {
+        "model" : "6.2 Origin",
+        "maker" : "Axira",
+        "link" : "https://axiraarchery.com/arrows/6-2-origin/",
+        "category" : "traditional",
+        "specs" : [
+            {
+                "spine" : 350,
+                "weight" : 10.1,
+                "outer_diameter" : 0.306,
+                "length" : 32.5
+            },
+            {
+                "spine" : 400,
+                "weight" : 9.6,
+                "outer_diameter" : 0.304,
+                "length" : 32.5
+            },
+            {
+                "spine" : 500,
+                "weight" : 9.1,
+                "outer_diameter" : 0.301,
+                "length" : 32.5
+            },
+            {
+                "spine" : 600,
+                "weight" : 8.5,
+                "outer_diameter" : 0.298,
+                "length" : 32.5
+            },
+            {
+                "spine" : 700,
+                "weight" : 7.8,
+                "outer_diameter" : 0.293,
+                "length" : 32.5
+            },
+            {
+                "spine" : 800,
+                "weight" : 7.5,
+                "outer_diameter" : 0.28,
+                "length" : 32.5
+            }
+        ],
+        "inner_diameter" : 0.244,
+        "straightness" : [0.006],
+        "color" : "wood"
+    },
+    {
+        "model" : "6.2 SF Ultimate",
+        "maker" : "Axira",
+        "link" : "https://axiraarchery.com/arrows/6-2-sf-ultimate/",
+        "category" : "target",
+        "specs" : [
+            {
+                "spine" : 400,
+                "weight" : 6.5,
+                "outer_diameter" : 0.284,
+                "length" : 33
+            },
+            {
+                "spine" : 500,
+                "weight" : 5.7,
+                "outer_diameter" : 0.28,
+                "length" : 33
+            },
+            {
+                "spine" : 600,
+                "weight" : 5.1,
+                "outer_diameter" : 0.278,
+                "length" : 33
+            },
+            {
+                "spine" : 700,
+                "weight" : 4.8,
+                "outer_diameter" : 0.276,
+                "length" : 33
+            },
+            {
+                "spine" : 800,
+                "weight" : 4.4,
+                "outer_diameter" : 0.273,
+                "length" : 33
+            }
+        ],
+        "inner_diameter" : 0.244,
+        "straightness" : [0.001],
+        "color" : "black carbon"
+    },
+    {
+        "model" : "6.2 Ultimate",
+        "maker" : "Axira",
+        "link" : "https://axiraarchery.com/arrows/6-2-ultimate/",
+        "category" : "target",
+        "specs" : [
+            {
+                "spine" : 350,
+                "weight" : 8.5,
+                "outer_diameter" : 0.297,
+                "length" : 32.5
+            },
+            {
+                "spine" : 400,
+                "weight" : 8.1,
+                "outer_diameter" : 0.294,
+                "length" : 32.5
+            },
+            {
+                "spine" : 500,
+                "weight" : 7.4,
+                "outer_diameter" : 0.291,
+                "length" : 32.5
+            },
+            {
+                "spine" : 600,
+                "weight" : 6.7,
+                "outer_diameter" : 0.287,
+                "length" : 32.5
+            },
+            {
+                "spine" : 700,
+                "weight" : 6,
+                "outer_diameter" : 0.283,
+                "length" : 32.5
+            },
+            {
+                "spine" : 800,
+                "weight" : 5.7,
+                "outer_diameter" : 0.281,
+                "length" : 32.5
+            }
+        ],
+        "inner_diameter" : 0.244,
+        "straightness" : [0.001],
+        "color" : "black carbon"
+    },
+    {
+        "model" : "9.3 MX",
+        "maker" : "Axira",
+        "link" : "https://axiraarchery.com/arrows/9-3-mx/",
+        "category" : "target",
+        "specs" : [
+            {
+                "spine" : 300,
+                "weight" : 6.5,
+                "outer_diameter" : 0.365,
+                "length" : 32
+            },
+            {
+                "spine" : 350,
+                "weight" : 6.4,
+                "outer_diameter" : 0.364,
+                "length" : 32
+            },
+            {
+                "spine" : 400,
+                "weight" : 6.05,
+                "outer_diameter" : 0.362,
+                "length" : 32
+            },
+            {
+                "spine" : 500,
+                "weight" : 5.4,
+                "outer_diameter" : 0.359,
+                "length" : 32
+            },
+            {
+                "spine" : 600,
+                "weight" : 4.9,
+                "outer_diameter" : 0.357,
+                "length" : 32
+            }
+        ],
+        "inner_diameter" : 0.335,
+        "straightness" : [0.001],
+        "color" : "black carbon"
+    }
+]
