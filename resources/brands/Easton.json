@@ -232,6 +232,12 @@
         "category" : "hunting",
         "specs" : [
             {
+                "spine" : 200,
+                "weight" : 12,
+                "outer_diameter" : 0.286,
+                "length" : 33
+            },
+            {
                 "spine" : 260,
                 "weight" : 11.5,
                 "straightness" : [0.001,0.003,0.006],
@@ -1152,6 +1158,24 @@
                 "weight" : 4.2,
                 "length" : 28,
                 "outer_diameter" : 0.206
+            },
+            {
+                "spine" : 1600,
+                "weight" : 3.8,
+                "outer_diameter" : 0.202,
+                "length" : 27.5
+            },
+            {
+                "spine" : 1800,
+                "weight" : 3.6,
+                "outer_diameter" : 0.2,
+                "length" : 27
+            },
+            {
+                "spine" : 2000,
+                "weight" : 3.4,
+                "outer_diameter" : 0.198,
+                "length" : 26.5
             }
         ],
         "inner_diameter" : 0.157,
@@ -1398,13 +1422,13 @@
     {
         "model" : "Superdrive 27",
         "maker" : "Easton",
-        "link" : "https://eastonarchery.com/arrows_/superdrive-25/",
+        "link" : "https://eastonarchery.com/arrows_/superdrive-27/",
         "category" : "target",
         "specs" : [
             {
-                "spine" : 270,
+                "spine" : 280,
                 "weight" : 9.0,
-                "length" : 32.125,
+                "length" : 34,
                 "outer_diameter" : 0.420
             }
         ],
@@ -1606,6 +1630,747 @@
         "insert" : 16,
         "straightness" : [0.001],
         "weight_tolerance" : 1,
+        "color" : "black carbon"
+    },
+    {
+        "model" : "X7 Eclipse",
+        "maker" : "Easton",
+        "link" : "https://eastonarchery.com/arrows_/x7-eclipse/",
+        "category" : "target",
+        "specs" : [
+            {
+                "size" : "2413",
+                "spine" : 372,
+                "weight" : 10.5,
+                "outer_diameter" : 0.372,
+                "length" : 32.5,
+                "nock" : 20
+            },
+            {
+                "size" : "2214",
+                "spine" : 431,
+                "weight" : 10.4,
+                "outer_diameter" : 0.348,
+                "length" : 32,
+                "nock" : 17
+            },
+            {
+                "size" : "2213",
+                "spine" : 464,
+                "weight" : 9.9,
+                "outer_diameter" : 0.344,
+                "length" : 32,
+                "nock" : 17
+            },
+            {
+                "size" : "2114",
+                "spine" : 511,
+                "weight" : 9.9,
+                "outer_diameter" : 0.328,
+                "length" : 31,
+                "nock" : 15
+            },
+            {
+                "size" : "2014",
+                "spine" : 584,
+                "weight" : 9.6,
+                "outer_diameter" : 0.314,
+                "length" : 30,
+                "nock" : 13
+            },
+            {
+                "size" : "1914",
+                "spine" : 663,
+                "weight" : 9.3,
+                "outer_diameter" : 0.3,
+                "length" : 29.4,
+                "nock" : 16
+            },
+            {
+                "size" : "1814",
+                "spine" : 804,
+                "weight" : 8.6,
+                "outer_diameter" : 0.284,
+                "length" : 28.4,
+                "nock" : 15
+            },
+            {
+                "size" : "1714",
+                "spine" : 967,
+                "weight" : 8.1,
+                "outer_diameter" : 0.268,
+                "length" : 27.9,
+                "nock" : 14
+            },
+            {
+                "size" : "1614",
+                "spine" : 1157,
+                "weight" : 7.7,
+                "outer_diameter" : 0.251,
+                "length" : 26.75,
+                "nock" : 12
+            },
+            {
+                "size" : "1514",
+                "spine" : 1384,
+                "weight" : 6.8,
+                "outer_diameter" : 0.244,
+                "length" : 25,
+                "nock" : 12
+            }
+        ],
+        "material" : "aluminium",
+        "insert" : 0,
+        "straightness" : [0.001],
+        "color" : "black"
+    },
+    {
+        "model" : "XX75 Platinum Plus",
+        "maker" : "Easton",
+        "link" : "https://eastonarchery.com/arrows_/xx75-platinum-plus/",
+        "category" : "target",
+        "specs" : [
+            {
+                "size" : "2213",
+                "spine" : 464,
+                "weight" : 9.8,
+                "outer_diameter" : 0.344,
+                "length" : 30.4,
+                "nock" : 23
+            },
+            {
+                "size" : "2114",
+                "spine" : 513,
+                "weight" : 9.9,
+                "outer_diameter" : 0.328,
+                "length" : 30.2,
+                "nock" : 23
+            },
+            {
+                "size" : "2016",
+                "spine" : 537,
+                "weight" : 10.6,
+                "outer_diameter" : 0.312,
+                "length" : 32,
+                "nock" : 20
+            },
+            {
+                "size" : "2013",
+                "spine" : 616,
+                "weight" : 9,
+                "outer_diameter" : 0.313,
+                "length" : 31.4,
+                "nock" : 17
+            },
+            {
+                "size" : "1916",
+                "spine" : 627,
+                "weight" : 10,
+                "outer_diameter" : 0.297,
+                "length" : 30,
+                "nock" : 17
+            },
+            {
+                "size" : "1913",
+                "spine" : 738,
+                "weight" : 8.3,
+                "outer_diameter" : 0.298,
+                "length" : 30.3,
+                "nock" : 17
+            },
+            {
+                "size" : "1816",
+                "spine" : 759,
+                "weight" : 9.3,
+                "outer_diameter" : 0.281,
+                "length" : 29,
+                "nock" : 18
+            },
+            {
+                "size" : "1716",
+                "spine" : 882,
+                "weight" : 9,
+                "outer_diameter" : 0.266,
+                "length" : 28,
+                "nock" : 16
+            },
+            {
+                "size" : "1616",
+                "spine" : 1082,
+                "weight" : 8.4,
+                "outer_diameter" : 0.25,
+                "length" : 27.5,
+                "nock" : 14
+            },
+            {
+                "size" : "1516",
+                "spine" : 1405,
+                "weight" : 7.3,
+                "outer_diameter" : 0.234,
+                "length" : 26.75,
+                "nock" : 12
+            },
+            {
+                "size" : "1416",
+                "spine" : 1685,
+                "weight" : 7.2,
+                "outer_diameter" : 0.219,
+                "length" : 26.25,
+                "nock" : 12
+            }
+        ],
+        "material" : "aluminium",
+        "insert" : 0,
+        "straightness" : [0.002],
+        "color" : "silver"
+    },
+    {
+        "model" : "XX75 Jazz",
+        "maker" : "Easton",
+        "link" : "https://eastonarchery.com/arrows_/xx75-jazz/",
+        "category" : "target",
+        "specs" : [
+            {
+                "size" : "2016",
+                "spine" : 567,
+                "weight" : 10.6,
+                "outer_diameter" : 0.312,
+                "length" : 31
+            },
+            {
+                "size" : "1916",
+                "spine" : 627,
+                "weight" : 10,
+                "outer_diameter" : 0.297,
+                "length" : 30
+            },
+            {
+                "size" : "1816",
+                "spine" : 759,
+                "weight" : 9.3,
+                "outer_diameter" : 0.281,
+                "length" : 29
+            },
+            {
+                "size" : "1716",
+                "spine" : 882,
+                "weight" : 9,
+                "outer_diameter" : 0.266,
+                "length" : 28
+            },
+            {
+                "size" : "1616",
+                "spine" : 1082,
+                "weight" : 8.4,
+                "outer_diameter" : 0.25,
+                "length" : 27.5
+            },
+            {
+                "size" : "1516",
+                "spine" : 1405,
+                "weight" : 7.3,
+                "outer_diameter" : 0.234,
+                "length" : 26.8
+            },
+            {
+                "size" : "1416",
+                "spine" : 1685,
+                "weight" : 7.2,
+                "outer_diameter" : 0.219,
+                "length" : 26.3
+            },
+            {
+                "size" : "1214",
+                "spine" : 2501,
+                "weight" : 5.9,
+                "outer_diameter" : 0.197,
+                "length" : 25.5
+            }
+        ],
+        "material" : "aluminium",
+        "insert" : 0,
+        "straightness" : [0.005],
+        "color" : "black"
+    },
+    {
+        "model" : "X23",
+        "maker" : "Easton",
+        "link" : "https://eastonarchery.com/arrows_/legendary-x23/",
+        "category" : "target",
+        "specs" : [
+            {
+                "size" : "2312",
+                "spine" : 429,
+                "weight" : 9.5,
+                "outer_diameter" : 0.363,
+                "length" : 31.75,
+                "nock" : 19
+            },
+            {
+                "size" : "2314",
+                "spine" : 397,
+                "weight" : 10.8,
+                "outer_diameter" : 0.357,
+                "length" : 32.25,
+                "nock" : 18
+            },
+            {
+                "size" : "2315",
+                "spine" : 348,
+                "weight" : 11.8,
+                "outer_diameter" : 0.365,
+                "length" : 32.6,
+                "nock" : 19
+            },
+            {
+                "size" : "2318",
+                "spine" : 304,
+                "weight" : 13.7,
+                "outer_diameter" : 0.365,
+                "length" : 32.75,
+                "nock" : 19
+            }
+        ],
+        "material" : "aluminium",
+        "insert" : 0,
+        "straightness" : [0.001],
+        "color" : "silver"
+    },
+    {
+        "model" : "X27",
+        "maker" : "Easton",
+        "link" : "https://eastonarchery.com/arrows_/x27/",
+        "category" : "target",
+        "specs" : [
+            {
+                "size" : "2712",
+                "spine" : 267,
+                "weight" : 11.3,
+                "outer_diameter" : 0.42,
+                "length" : 33,
+                "nock" : 27
+            }
+        ],
+        "material" : "aluminium",
+        "insert" : 0,
+        "straightness" : [0.001],
+        "color" : "silver"
+    },
+    {
+        "model" : "RX7",
+        "maker" : "Easton",
+        "link" : "https://eastonarchery.com/arrows_/rx7-the-ultimate-indoor-recurve-arrow-shaft/",
+        "category" : "target",
+        "specs" : [
+            {
+                "size" : "23-420",
+                "spine" : 420,
+                "weight" : 10.4,
+                "outer_diameter" : 0.365,
+                "length" : 32.6,
+                "nock" : 27
+            },
+            {
+                "size" : "22-475",
+                "spine" : 475,
+                "weight" : 9.7,
+                "outer_diameter" : 0.348,
+                "length" : 32,
+                "nock" : 27
+            },
+            {
+                "size" : "21-525",
+                "spine" : 525,
+                "weight" : 9.3,
+                "outer_diameter" : 0.328,
+                "length" : 31,
+                "nock" : 27
+            }
+        ],
+        "material" : "aluminium",
+        "insert" : 0,
+        "straightness" : [0.001],
+        "color" : "blue"
+    },
+    {
+        "model" : "Genesis",
+        "maker" : "Easton",
+        "link" : "https://eastonarchery.com/arrows_/xx75-genesis/",
+        "category" : "target",
+        "specs" : [
+            {
+                "size" : "1820",
+                "spine" : 595,
+                "weight" : 12.2,
+                "outer_diameter" : 0.282,
+                "length" : 29.6,
+                "nock" : 25
+            }
+        ],
+        "material" : "aluminium",
+        "insert" : 0,
+        "straightness" : [0.005],
+        "color" : "black, silver, green"
+    },
+    {
+        "model" : "XX75 Camo Hunter",
+        "maker" : "Easton",
+        "link" : "https://eastonarchery.com/arrows_/camo-hunter/",
+        "category" : "hunting",
+        "specs" : [
+            {
+                "size" : "1916",
+                "spine" : 627,
+                "weight" : 10,
+                "outer_diameter" : 0.297,
+                "length" : 31
+            },
+            {
+                "size" : "2016",
+                "spine" : 537,
+                "weight" : 10.6,
+                "outer_diameter" : 0.312,
+                "length" : 31
+            },
+            {
+                "size" : "2018",
+                "spine" : 468,
+                "weight" : 12.3,
+                "length" : 31
+            },
+            {
+                "size" : "2114",
+                "spine" : 513,
+                "weight" : 10.4,
+                "outer_diameter" : 0.328,
+                "length" : 32
+            },
+            {
+                "size" : "2117",
+                "spine" : 413,
+                "weight" : 12,
+                "length" : 31.5
+            },
+            {
+                "size" : "2213",
+                "spine" : 464,
+                "weight" : 9.8,
+                "outer_diameter" : 0.344,
+                "length" : 32
+            },
+            {
+                "size" : "2215",
+                "spine" : 425,
+                "weight" : 10.7,
+                "length" : 31.5
+            },
+            {
+                "size" : "2216",
+                "spine" : 382,
+                "weight" : 12,
+                "length" : 31.5
+            },
+            {
+                "size" : "2219",
+                "spine" : 342,
+                "weight" : 13.8,
+                "outer_diameter" : 0.344,
+                "length" : 32
+            },
+            {
+                "size" : "2317",
+                "spine" : 303,
+                "weight" : 13.3,
+                "length" : 32
+            },
+            {
+                "size" : "2315",
+                "spine" : 349,
+                "weight" : 11.7,
+                "outer_diameter" : 0.365,
+                "length" : 31
+            },
+            {
+                "size" : "2413",
+                "spine" : 372,
+                "weight" : 10.5,
+                "outer_diameter" : 0.372,
+                "length" : 32.5
+            }
+        ],
+        "material" : "aluminium",
+        "nock" : 13,
+        "straightness" : [0.002],
+        "color" : "camo"
+    },
+    {
+        "model" : "X10 3.2mm Parallel Pro",
+        "maker" : "Easton",
+        "link" : "https://eastonarchery.com/arrows_/x10_3-2_mm_parallel_pro/",
+        "category" : "target",
+        "specs" : [
+            {
+                "spine" : 340,
+                "weight" : 10,
+                "outer_diameter" : 0.215,
+                "length" : 34
+            },
+            {
+                "spine" : 380,
+                "weight" : 9.3,
+                "outer_diameter" : 0.209,
+                "length" : 33.75
+            },
+            {
+                "spine" : 420,
+                "weight" : 8.9,
+                "outer_diameter" : 0.207,
+                "length" : 33.5
+            },
+            {
+                "spine" : 460,
+                "weight" : 8.5,
+                "outer_diameter" : 0.203,
+                "length" : 33.25
+            },
+            {
+                "spine" : 500,
+                "weight" : 8,
+                "outer_diameter" : 0.2,
+                "length" : 33
+            },
+            {
+                "spine" : 550,
+                "weight" : 7.6,
+                "outer_diameter" : 0.197,
+                "length" : 32.5
+            },
+            {
+                "spine" : 600,
+                "weight" : 7.3,
+                "outer_diameter" : 0.194,
+                "length" : 32
+            },
+            {
+                "spine" : 650,
+                "weight" : 7,
+                "outer_diameter" : 0.191,
+                "length" : 31.5
+            },
+            {
+                "spine" : 700,
+                "weight" : 6.8,
+                "outer_diameter" : 0.187,
+                "length" : 31
+            },
+            {
+                "spine" : 750,
+                "weight" : 6.5,
+                "outer_diameter" : 0.186,
+                "length" : 30.5
+            },
+            {
+                "spine" : 800,
+                "weight" : 6,
+                "outer_diameter" : 0.181,
+                "length" : 29.5
+            },
+            {
+                "spine" : 900,
+                "weight" : 5.8,
+                "outer_diameter" : 0.18,
+                "length" : 29.5
+            },
+            {
+                "spine" : 1000,
+                "weight" : 5.5,
+                "outer_diameter" : 0.177,
+                "length" : 29
+            }
+        ],
+        "straightness" : [0.001],
+        "inner_diameter" : 0.128,
+        "weight_tolerance" : 0.5,
+        "color" : "black carbon"
+    },
+    {
+        "model" : "X10 Parallel Pro Hunter",
+        "maker" : "Easton",
+        "link" : "https://eastonarchery.com/arrows_/4mm-x10-parallel-pro-hunter/",
+        "category" : "hunting",
+        "specs" : [
+            {
+                "spine" : 250,
+                "weight" : 10.8,
+                "outer_diameter" : 0.245,
+                "length" : 34
+            },
+            {
+                "spine" : 300,
+                "weight" : 9.5,
+                "outer_diameter" : 0.236,
+                "length" : 33.63
+            },
+            {
+                "spine" : 340,
+                "weight" : 8.9,
+                "outer_diameter" : 0.231,
+                "length" : 33.63
+            },
+            {
+                "spine" : 380,
+                "weight" : 8.3,
+                "outer_diameter" : 0.227,
+                "length" : 32.63
+            }
+        ],
+        "inner_diameter" : 0.167,
+        "weight_tolerance" : 0.5,
+        "color" : "black carbon"
+    },
+    {
+        "model" : "X4",
+        "maker" : "Easton",
+        "link" : "https://eastonarchery.com/arrows_/x4/",
+        "category" : "target",
+        "specs" : [
+            {
+                "spine" : 340,
+                "weight" : 8.3,
+                "outer_diameter" : 0.234,
+                "length" : 33.25
+            },
+            {
+                "spine" : 400,
+                "weight" : 7.6,
+                "outer_diameter" : 0.229,
+                "length" : 33
+            },
+            {
+                "spine" : 450,
+                "weight" : 7.2,
+                "outer_diameter" : 0.23,
+                "length" : 32.75
+            },
+            {
+                "spine" : 500,
+                "weight" : 6.7,
+                "outer_diameter" : 0.223,
+                "length" : 32.5
+            },
+            {
+                "spine" : 550,
+                "weight" : 6.3,
+                "outer_diameter" : 0.222,
+                "length" : 32.25
+            },
+            {
+                "spine" : 600,
+                "weight" : 6.3,
+                "outer_diameter" : 0.22,
+                "length" : 32
+            },
+            {
+                "spine" : 650,
+                "weight" : 6,
+                "outer_diameter" : 0.218,
+                "length" : 31.75
+            },
+            {
+                "spine" : 700,
+                "weight" : 5.5,
+                "outer_diameter" : 0.213,
+                "length" : 31.5
+            },
+            {
+                "spine" : 750,
+                "weight" : 5.4,
+                "outer_diameter" : 0.214,
+                "length" : 31.25
+            },
+            {
+                "spine" : 800,
+                "weight" : 5.1,
+                "outer_diameter" : 0.211,
+                "length" : 31
+            },
+            {
+                "spine" : 850,
+                "weight" : 5.1,
+                "outer_diameter" : 0.21,
+                "length" : 30.75
+            },
+            {
+                "spine" : 900,
+                "weight" : 5,
+                "outer_diameter" : 0.211,
+                "length" : 30.5
+            }
+        ],
+        "straightness" : [0.001, 0.003],
+        "inner_diameter" : 0.167,
+        "color" : "black carbon"
+    },
+    {
+        "model" : "FMJ Max 5MM",
+        "maker" : "Easton",
+        "link" : "https://eastonarchery.com/arrows_/5mm-fmj-max/",
+        "category" : "hunting",
+        "specs" : [
+            {
+                "spine" : 200,
+                "weight" : 13.3,
+                "outer_diameter" : 0.28,
+                "length" : 33
+            },
+            {
+                "spine" : 250,
+                "weight" : 11.3,
+                "outer_diameter" : 0.269,
+                "length" : 32.75
+            },
+            {
+                "spine" : 300,
+                "weight" : 10.3,
+                "outer_diameter" : 0.264,
+                "length" : 32.5
+            },
+            {
+                "spine" : 340,
+                "weight" : 9.8,
+                "outer_diameter" : 0.261,
+                "length" : 32
+            },
+            {
+                "spine" : 400,
+                "weight" : 9,
+                "outer_diameter" : 0.257,
+                "length" : 31.5
+            }
+        ],
+        "straightness" : [0.001],
+        "inner_diameter" : 0.204,
+        "insert" : 16,
+        "nock" : 8,
+        "color" : "gray"
+    },
+    {
+        "model" : "Venture",
+        "maker" : "Easton",
+        "link" : "https://eastonarchery.com/arrows_/venture/",
+        "category" : "hunting / target",
+        "specs" : [
+            {
+                "spine" : 600,
+                "weight" : 5.8,
+                "outer_diameter" : 0.268,
+                "length" : 30.5
+            }
+        ],
+        "straightness" : [0.005],
+        "inner_diameter" : 0.231,
+        "insert" : 23,
+        "nock" : 9,
         "color" : "black carbon"
     }
 ]

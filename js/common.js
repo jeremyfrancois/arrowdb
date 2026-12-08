@@ -244,6 +244,6 @@ function normalize(r, group) {
   const s = r.straightness;
   r._straightness = (Array.isArray(s) ? s : s != null ? [s] : []).map(Number).filter(Number.isFinite).sort((a, b) => a - b);
   r._group = group;
-  r._search = `${r.model} ${r.maker}`.toLowerCase();
+  r._search = `${r.model} ${r.maker} ${r.size || ''}`.toLowerCase();
   return r;
 }

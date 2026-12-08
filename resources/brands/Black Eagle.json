@@ -705,5 +705,117 @@
         "nock" : 9,
         "weight_tolerance" : 1,
         "color" : "black carbon"
+    },
+    {
+        "model" : "Tier One 5mm",
+        "maker" : "Black Eagle",
+        "link" : "https://blackeaglearrows.com/products/tier-one-5mm-dsa-arrows-and-shafts",
+        "category" : "hunting",
+        "specs" : [
+            {
+                "spine" : 200,
+                "weight" : 9.8,
+                "outer_diameter" : 0.27
+            },
+            {
+                "spine" : 250,
+                "weight" : 8.7,
+                "outer_diameter" : 0.265
+            },
+            {
+                "spine" : 300,
+                "weight" : 8.1,
+                "outer_diameter" : 0.26
+            },
+            {
+                "spine" : 350,
+                "weight" : 7.2,
+                "outer_diameter" : 0.255
+            },
+            {
+                "spine" : 400,
+                "weight" : 6.5,
+                "outer_diameter" : 0.251
+            }
+        ],
+        "inner_diameter" : 0.204,
+        "straightness" : [0.001],
+        "insert" : 50,
+        "nock" : 10,
+        "color" : "black carbon"
+    },
+    {
+        "model" : "Tier One 5.7mm",
+        "maker" : "Black Eagle",
+        "link" : "https://blackeaglearrows.com/products/tier-one-5-7-mm-dsa-arrows-and-shafts",
+        "category" : "hunting",
+        "specs" : [
+            {
+                "spine" : 200,
+                "weight" : 10.5,
+                "outer_diameter" : 0.291
+            },
+            {
+                "spine" : 250,
+                "weight" : 8.7,
+                "outer_diameter" : 0.282
+            },
+            {
+                "spine" : 300,
+                "weight" : 7.8,
+                "outer_diameter" : 0.275
+            },
+            {
+                "spine" : 350,
+                "weight" : 7.3,
+                "outer_diameter" : 0.272
+            },
+            {
+                "spine" : 400,
+                "weight" : 6.7,
+                "outer_diameter" : 0.269
+            }
+        ],
+        "length" : 32,
+        "inner_diameter" : 0.224,
+        "straightness" : [0.001],
+        "insert" : 28,
+        "nock" : 8,
+        "color" : "black carbon"
+    },
+    {
+        "model" : "PS25",
+        "maker" : "Black Eagle",
+        "link" : "https://blackeaglearrows.com/products/ps25-premium-signature-series",
+        "category" : "target",
+        "specs" : [
+            {
+                "spine" : 250,
+                "weight" : 8.8,
+                "outer_diameter" : 0.386
+            },
+            {
+                "spine" : 300,
+                "weight" : 8.2,
+                "outer_diameter" : 0.383
+            },
+            {
+                "spine" : 350,
+                "weight" : 7.7,
+                "outer_diameter" : 0.381
+            },
+            {
+                "spine" : 400,
+                "weight" : 7.2,
+                "outer_diameter" : 0.379
+            },
+            {
+                "spine" : 500,
+                "weight" : 6.5,
+                "outer_diameter" : 0.376
+            }
+        ],
+        "inner_diameter" : 0.345,
+        "color" : "black carbon"
     }
 ]

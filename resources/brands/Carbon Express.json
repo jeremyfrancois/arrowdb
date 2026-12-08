@@ -1346,5 +1346,386 @@
         "straightness" : [0.001],
         "weight_tolerance" : 1,
         "color" : "black carbon"
+    },
+    {
+        "model" : "Photon 4MM",
+        "maker" : "Carbon Express",
+        "link" : "https://feradyne.com/pages/carbon-express-resources",
+        "category" : "hunting",
+        "specs" : [
+            {
+                "spine" : 300,
+                "weight" : 8.9,
+                "outer_diameter" : 0.237
+            },
+            {
+                "spine" : 350,
+                "weight" : 8.2,
+                "outer_diameter" : 0.232
+            },
+            {
+                "spine" : 400,
+                "weight" : 7.7,
+                "outer_diameter" : 0.228
+            }
+        ],
+        "inner_diameter" : 0.166,
+        "straightness" : [0.001],
+        "color" : "black carbon",
+        "insert" : 50
+    },
+    {
+        "model" : "Maxima Red 4MM (2026)",
+        "maker" : "Carbon Express",
+        "link" : "https://feradyne.com/pages/carbon-express-resources",
+        "category" : "hunting",
+        "specs" : [
+            {
+                "spine" : 300,
+                "weight" : 11.3,
+                "outer_diameter" : 0.254
+            },
+            {
+                "spine" : 350,
+                "weight" : 10.2,
+                "outer_diameter" : 0.246
+            },
+            {
+                "spine" : 400,
+                "weight" : 9.3,
+                "outer_diameter" : 0.24
+            }
+        ],
+        "inner_diameter" : 0.166,
+        "straightness" : [0.001],
+        "color" : "black carbon",
+        "insert" : 50
+    },
+    {
+        "model" : "Predator Air 4MM",
+        "maker" : "Carbon Express",
+        "link" : "https://feradyne.com/pages/carbon-express-resources",
+        "category" : "hunting",
+        "specs" : [
+            {
+                "spine" : 300,
+                "weight" : 10.7,
+                "outer_diameter" : 0.249
+            },
+            {
+                "spine" : 350,
+                "weight" : 9.8,
+                "outer_diameter" : 0.243
+            },
+            {
+                "spine" : 400,
+                "weight" : 8.8,
+                "outer_diameter" : 0.237
+            }
+        ],
+        "inner_diameter" : 0.166,
+        "straightness" : [0.0025],
+        "color" : "black carbon",
+        "insert" : 50
+    },
+    {
+        "model" : "Photon 5MM",
+        "maker" : "Carbon Express",
+        "link" : "https://feradyne.com/pages/carbon-express-resources",
+        "category" : "hunting",
+        "specs" : [
+            {
+                "spine" : 300,
+                "weight" : 9.6,
+                "outer_diameter" : 0.27
+            },
+            {
+                "spine" : 350,
+                "weight" : 8.7,
+                "outer_diameter" : 0.265
+            },
+            {
+                "spine" : 400,
+                "weight" : 8,
+                "outer_diameter" : 0.26
+            }
+        ],
+        "inner_diameter" : 0.204,
+        "straightness" : [0.001],
+        "color" : "black carbon",
+        "insert" : 40
+    },
+    {
+        "model" : "Maxima Red 5MM (2026)",
+        "maker" : "Carbon Express",
+        "link" : "https://feradyne.com/pages/carbon-express-resources",
+        "category" : "hunting",
+        "specs" : [
+            {
+                "spine" : 300,
+                "weight" : 11.9,
+                "outer_diameter" : 0.284
+            },
+            {
+                "spine" : 350,
+                "weight" : 10.3,
+                "outer_diameter" : 0.275
+            },
+            {
+                "spine" : 400,
+                "weight" : 9.4,
+                "outer_diameter" : 0.269
+            }
+        ],
+        "inner_diameter" : 0.204,
+        "straightness" : [0.001],
+        "color" : "black carbon",
+        "insert" : 40
+    },
+    {
+        "model" : "Predator Air 5MM",
+        "maker" : "Carbon Express",
+        "link" : "https://feradyne.com/pages/carbon-express-resources",
+        "category" : "hunting",
+        "specs" : [
+            {
+                "spine" : 300,
+                "weight" : 9.1,
+                "outer_diameter" : 0.266
+            },
+            {
+                "spine" : 350,
+                "weight" : 8.1,
+                "outer_diameter" : 0.26
+            },
+            {
+                "spine" : 400,
+                "weight" : 7.4,
+                "outer_diameter" : 0.256
+            }
+        ],
+        "inner_diameter" : 0.204,
+        "straightness" : [0.0025],
+        "color" : "black carbon",
+        "insert" : 40
+    },
+    {
+        "model" : "Mach 5 5MM",
+        "maker" : "Carbon Express",
+        "link" : "https://feradyne.com/pages/carbon-express-resources",
+        "category" : "hunting",
+        "specs" : [
+            {
+                "spine" : 200,
+                "weight" : 9.3,
+                "outer_diameter" : 0.265
+            },
+            {
+                "spine" : 250,
+                "weight" : 8.1,
+                "outer_diameter" : 0.258
+            },
+            {
+                "spine" : 300,
+                "weight" : 7.2,
+                "outer_diameter" : 0.252
+            },
+            {
+                "spine" : 350,
+                "weight" : 6.4,
+                "outer_diameter" : 0.248
+            },
+            {
+                "spine" : 400,
+                "weight" : 5.8,
+                "outer_diameter" : 0.244
+            }
+        ],
+        "inner_diameter" : 0.204,
+        "straightness" : [0.002],
+        "color" : "black carbon",
+        "insert" : 40
+    },
+    {
+        "model" : "Photon 6MM",
+        "maker" : "Carbon Express",
+        "link" : "https://feradyne.com/pages/carbon-express-resources",
+        "category" : "hunting",
+        "specs" : [
+            {
+                "spine" : 300,
+                "weight" : 8.9,
+                "outer_diameter" : 0.297
+            },
+            {
+                "spine" : 350,
+                "weight" : 8.1,
+                "outer_diameter" : 0.293
+            },
+            {
+                "spine" : 400,
+                "weight" : 7.6,
+                "outer_diameter" : 0.291
+            }
+        ],
+        "inner_diameter" : 0.244,
+        "straightness" : [0.001],
+        "color" : "black carbon",
+        "insert" : 40
+    },
+    {
+        "model" : "Maxima Red 6MM (2026)",
+        "maker" : "Carbon Express",
+        "link" : "https://feradyne.com/pages/carbon-express-resources",
+        "category" : "hunting",
+        "specs" : [
+            {
+                "spine" : 300,
+                "weight" : 9.7,
+                "outer_diameter" : 0.305
+            },
+            {
+                "spine" : 350,
+                "weight" : 9.1,
+                "outer_diameter" : 0.3
+            },
+            {
+                "spine" : 400,
+                "weight" : 8.1,
+                "outer_diameter" : 0.295
+            }
+        ],
+        "inner_diameter" : 0.244,
+        "straightness" : [0.001],
+        "color" : "black carbon",
+        "insert" : 40
+    },
+    {
+        "model" : "Predator Air 6MM",
+        "maker" : "Carbon Express",
+        "link" : "https://feradyne.com/pages/carbon-express-resources",
+        "category" : "hunting",
+        "specs" : [
+            {
+                "spine" : 300,
+                "weight" : 8.6,
+                "outer_diameter" : 0.296
+            },
+            {
+                "spine" : 350,
+                "weight" : 8.1,
+                "outer_diameter" : 0.293
+            },
+            {
+                "spine" : 400,
+                "weight" : 7.2,
+                "outer_diameter" : 0.288
+            },
+            {
+                "spine" : 500,
+                "weight" : 6.2,
+                "outer_diameter" : 0.283
+            }
+        ],
+        "inner_diameter" : 0.244,
+        "straightness" : [0.0025],
+        "color" : "black carbon",
+        "insert" : 40
+    },
+    {
+        "model" : "Maxima Sable RZ",
+        "maker" : "Carbon Express",
+        "link" : "https://feradyne.com/pages/carbon-express-resources",
+        "category" : "hunting",
+        "specs" : [
+            {
+                "spine" : 350,
+                "weight" : 8.4,
+                "outer_diameter" : 0.296
+            },
+            {
+                "spine" : 400,
+                "weight" : 7.5,
+                "outer_diameter" : 0.29
+            },
+            {
+                "spine" : 500,
+                "weight" : 6.5,
+                "outer_diameter" : 0.285
+            }
+        ],
+        "inner_diameter" : 0.244,
+        "length" : 32,
+        "straightness" : [0.002],
+        "color" : "black carbon"
+    },
+    {
+        "model" : "Maxima XL 23",
+        "maker" : "Carbon Express",
+        "link" : "https://feradyne.com/pages/carbon-express-resources",
+        "category" : "target",
+        "specs" : [
+            {
+                "spine" : 320,
+                "weight" : 9,
+                "outer_diameter" : 0.362
+            },
+            {
+                "spine" : 400,
+                "weight" : 8.1,
+                "outer_diameter" : 0.359
+            },
+            {
+                "spine" : 500,
+                "weight" : 7.3,
+                "outer_diameter" : 0.355
+            }
+        ],
+        "length" : 32.5,
+        "inner_diameter" : 0.318,
+        "straightness" : [0.0025],
+        "weight_tolerance" : 1,
+        "color" : "black carbon"
+    },
+    {
+        "model" : "Maxima XL 25",
+        "maker" : "Carbon Express",
+        "link" : "https://lancasterarchery.com/products/carbon-express-maxima-xl-25-shafts",
+        "category" : "target",
+        "specs" : [
+            {
+                "spine" : 300,
+                "weight" : 8.9,
+                "outer_diameter" : 0.386
+            },
+            {
+                "spine" : 400,
+                "weight" : 8.1,
+                "outer_diameter" : 0.386
+            }
+        ],
+        "inner_diameter" : 0.348,
+        "straightness" : [0.0025],
+        "weight_tolerance" : 1,
+        "color" : "black carbon"
+    },
+    {
+        "model" : "Maxima XL 27",
+        "maker" : "Carbon Express",
+        "link" : "https://feradyne.com/products/maxima-xl-27-240-spine-12pk-shafts",
+        "category" : "target",
+        "specs" : [
+            {
+                "spine" : 240,
+                "weight" : 9.8
+            },
+            {
+                "spine" : 300,
+                "weight" : 8.8
+            }
+        ],
+        "inner_diameter" : 0.378,
+        "straightness" : [0.001],
+        "color" : "black carbon"
     }
 ]
