@@ -4,6 +4,7 @@ import {
   categoriesHtml, colorsHtml, linkHtml, straightnessHtml, lang,
 } from './common.js';
 import { BOW_TYPES, rate, arrowMetrics, idealSpine, woodSpine, WOOD_DIAMETERS, speedCorrection, SPEED_LIMITS } from './spine.js';
+import { STU_BOWS, STU_STRINGS, STU_STRIKES, STU_TOLERANCE, stuRequired, stuRate, stuStaticFor, stuSpeed } from './stumiller.js';
 
 addStrings({
   en: {
@@ -75,6 +76,34 @@ addStrings({
     'f.woodSuggest': 'Consider {dias}.',
     'f.woodNote': 'Wooden shafts vary from one to the next: have them spined and weighed, then confirm with bare-shaft tuning. Spine in lb follows the AMO standard (2 lb on a 26" span).',
     'f.or': ' or ',
+    'f.model': 'Calculation model',
+    'f.model.arrowdb': 'ArrowDB',
+    'f.model.stu': 'Stu Miller (Dynamic Spine Calculator)',
+    'f.model.arrowdb.hint': 'ArrowDB\'s own model, based on shaft mechanics',
+    'f.model.stu.hint': 'Formulas of Stu Miller\'s spreadsheet (rev. 12/25/10-V2): the arrow\'s dynamic spine should be within 2 lb of the bow\'s',
+    'f.stuBow': 'Bow class',
+    'f.stuBow.selfLongbow': 'Self bow / straight-limbed longbow',
+    'f.stuBow.drLongbow': 'Deflex-reflex longbow',
+    'f.stuBow.recurve': 'Recurve',
+    'f.stuBow.perfRecurve': 'Performance recurve / horsebow',
+    'f.stuBow.hint': 'Performance: carbon or foam-core limbs, highly recurved bows',
+    'f.stuString': 'String',
+    'f.stuString.b50': 'Dacron (B-50)',
+    'f.stuString.ff': 'Fast Flight, {n} strands',
+    'f.strike': 'Strike plate position',
+    'f.strike.centre': 'centre',
+    'f.strike.hint': 'From the string centreline to the strike plate surface. Negative: cut past centre; positive: not cut to centre',
+    'f.formFactor': 'Personal form factor',
+    'f.formFactor.hint': 'Usually 0. Each point adds 1.5% to the required spine',
+    'f.stuRequired': 'Required dynamic spine',
+    'f.stuRequired.detail': '{w} lb × {k} + {s} lb for the strike plate',
+    'factor.stuBow': 'Bow class',
+    'factor.stuString': 'String',
+    'factor.form': 'Personal form factor',
+    'factor.strike': 'Strike plate position',
+    'r.dynamic': 'Dyn. spine',
+    'r.speed': 'Speed',
+    'fit.labelLb': '{lb} lb {dir} than required',
     'f.prefs': 'Preferences',
     'f.allCats': 'All',
     'f.innerDia': 'Inner diameter',
@@ -124,7 +153,7 @@ addStrings({
     'r.cut': 'Shaft {len}" long: too short for your arrow length',
     'f.about': 'How does it work?',
     'f.about.body': `
-      <p>ArrowDB estimates the <strong>dynamic spine</strong> your set-up needs, then ranks each shaft in the database by how close its static spine is to that ideal, for your own arrow length and components. This is an original model. It is not Stu Miller's spreadsheet or OnTarget's algorithm.</p>
+      <p>ArrowDB estimates the <strong>dynamic spine</strong> your set-up needs, then ranks each shaft in the database by how close its static spine is to that ideal, for your own arrow length and components. By default it uses an original model, described below. You can also choose the formulas of Stu Miller's Dynamic Spine Calculator (see the end of this section).</p>
       <ol>
         <li><strong>Physics.</strong> During the shot the string pushes the nock while the arrow's mass resists. The shaft behaves like a slender column under load: how much it flexes depends on that load compared with its bending stiffness. This is the mechanism described by Klopsteg (1943), modelled by Pekalski (1990), Kooi &amp; Sparenberg (1997) and Park (2013).</li>
         <li><strong>Static spine.</strong> The spine number (ASTM F2031: deflection in thousandths of an inch under 1.94 lb on a 28" span) is inversely proportional to the shaft's bending stiffness.</li>
@@ -135,6 +164,7 @@ addStrings({
         <li><strong>Calibration.</strong> The model is set so that its results agree with manufacturers' selection charts for reference set-ups (for example, a recurve with competition limbs at 40 lb with a 28" arrow needs a spine of about 600).</li>
       </ol>
       <p><strong>Wooden shafts.</strong> Wooden shafts are sold by spine in pounds and by outer diameter (5/16", 11/32", 23/64"). ArrowDB runs the same model with the wooden shaft's weight (gpi) and no insert, then converts the ideal static spine to AMO pounds: 26 divided by the deflection in inches under 2 lb on a 26" span. This spine is often higher than the draw weight of the bow.</p>
+      <p><strong>Stu Miller model.</strong> For longbows and recurves, ArrowDB can apply the formulas of Stu Miller's <em>Dynamic Spine Calculator</em> spreadsheet (rev. 12/25/10-V2), checked against the spreadsheet itself on 200 random set-ups. It compares two numbers in pounds. The bow requires: draw weight × bow class (0.97 to 1.07) × string (1 for Dacron, 1.025 to 1.15 for Fast Flight depending on the strand count) × form factor, plus 18 lb (strike plate 3/16" past centre) to −27 lb (7/8" outside). The arrow provides: its AMO static spine (ASTM spine × 0.825), corrected for shaft length (relative to 29"), point and insert weight (relative to 125 gr, minus what sits at the back: nock and fletching), total weight and outer diameter (relative to 11/32"). The two numbers should be within about 2 lb; brace height and strike plate do the rest. The speed shown is Stu Miller's estimate, calibrated on a shooting machine: read it as a maximum.</p>
       <p><strong>Limits.</strong> Tapered or barrelled shafts (X10, A/C/E…) are treated as parallel shafts of the same spine. Release quality, plunger setting and bow tuning are not modelled. Treat the result as a starting point and confirm it with bare-shaft or paper tuning. On a compound, recent tests show that a slightly stiffer shaft is easier to tune than a weaker one, so the stiff side tolerance is wider.</p>
       <p class="refs"><strong>References.</strong> Klopsteg P.E., <em>Physics of bows and arrows</em>, Am. J. Phys. 11 (1943). Pekalski R., <em>Experimental and theoretical research in archery</em>, J. Sports Sci. 8 (1990). Kooi B.W. &amp; Sparenberg J.A., <em>On the mechanics of the arrow: Archer's Paradox</em>, J. Eng. Math. (1997). Park J.L., <em>Arrow behaviour in the lateral plane during and immediately following the power stroke of a recurve archery bow</em>, Proc. IMechE P 227 (2013). Williams A., <em>Modelling arrow dynamics for optimised recurve archery arrow selection</em>, University of Bristol (2025). ASTM F2031, <em>Standard test method for measurement of arrow shaft static spine</em>.</p>`,
   },
@@ -207,6 +237,34 @@ addStrings({
     'f.woodSuggest': 'Envisagez plutôt {dias}.',
     'f.woodNote': 'Les fûts bois varient d\'un fût à l\'autre : faites-les trier par spine et par poids, puis confirmez par un réglage tube nu. Le spine en livres suit la norme AMO (2 lb, entraxe de 26").',
     'f.or': ' ou ',
+    'f.model': 'Modèle de calcul',
+    'f.model.arrowdb': 'ArrowDB',
+    'f.model.stu': 'Stu Miller (Dynamic Spine Calculator)',
+    'f.model.arrowdb.hint': 'Modèle propre à ArrowDB, fondé sur la mécanique des tubes',
+    'f.model.stu.hint': 'Formules du tableur de Stu Miller (rév. 12/25/10-V2) : le spine dynamique de la flèche doit être à moins de 2 lb de celui de l\'arc',
+    'f.stuBow': 'Catégorie d\'arc',
+    'f.stuBow.selfLongbow': 'Arc tout bois / longbow à branches droites',
+    'f.stuBow.drLongbow': 'Longbow deflex-reflex',
+    'f.stuBow.recurve': 'Recurve',
+    'f.stuBow.perfRecurve': 'Recurve performant / arc de cheval',
+    'f.stuBow.hint': 'Performant : branches carbone ou à noyau mousse, arcs très recurvés',
+    'f.stuString': 'Corde',
+    'f.stuString.b50': 'Dacron (B-50)',
+    'f.stuString.ff': 'Fast Flight, {n} brins',
+    'f.strike': 'Position de la plaque d\'appui',
+    'f.strike.centre': 'centre',
+    'f.strike.hint': 'De l\'axe de la corde à la surface de la plaque. Négatif : fenêtre au-delà du centre ; positif : en deçà',
+    'f.formFactor': 'Facteur de forme personnel',
+    'f.formFactor.hint': 'En général 0. Chaque point ajoute 1,5 % au spine requis',
+    'f.stuRequired': 'Spine dynamique requis',
+    'f.stuRequired.detail': '{w} lb × {k} + {s} lb pour la plaque d\'appui',
+    'factor.stuBow': 'Catégorie d\'arc',
+    'factor.stuString': 'Corde',
+    'factor.form': 'Facteur de forme personnel',
+    'factor.strike': 'Position de la plaque d\'appui',
+    'r.dynamic': 'Spine dyn.',
+    'r.speed': 'Vitesse',
+    'fit.labelLb': '{lb} lb {dir} que requis',
     'f.prefs': 'Préférences',
     'f.allCats': 'Toutes',
     'f.innerDia': 'Diamètre intérieur',
@@ -256,7 +314,7 @@ addStrings({
     'r.cut': 'Tube de {len}" : trop court pour votre longueur de flèche',
     'f.about': 'Comment ça marche ?',
     'f.about.body': `
-      <p>ArrowDB estime le <strong>spine dynamique</strong> dont votre réglage a besoin, puis classe chaque tube de la base selon l'écart entre son spine statique et cet idéal, pour votre longueur de flèche et vos composants. C'est un modèle original : ce n'est ni le tableur de Stu Miller ni l'algorithme d'OnTarget.</p>
+      <p>ArrowDB estime le <strong>spine dynamique</strong> dont votre réglage a besoin, puis classe chaque tube de la base selon l'écart entre son spine statique et cet idéal, pour votre longueur de flèche et vos composants. Par défaut, il utilise un modèle original, décrit ci-dessous. Vous pouvez aussi choisir les formules du Dynamic Spine Calculator de Stu Miller (voir la fin de cette section).</p>
       <ol>
         <li><strong>Physique.</strong> Pendant le tir, la corde pousse l'encoche tandis que la masse de la flèche résiste. Le tube se comporte comme une colonne élancée sous charge : sa flexion dépend du rapport entre cette charge et sa rigidité en flexion. C'est le mécanisme décrit par Klopsteg (1943) et modélisé par Pekalski (1990), Kooi &amp; Sparenberg (1997) et Park (2013).</li>
         <li><strong>Spine statique.</strong> Le spine (ASTM F2031 : flèche en millièmes de pouce sous 1,94 lb sur un entraxe de 28") est inversement proportionnel à la rigidité en flexion du tube.</li>
@@ -267,6 +325,7 @@ addStrings({
         <li><strong>Calibrage.</strong> Le modèle est réglé pour concorder avec les tables des fabricants sur des réglages de référence (par exemple un recurve à branches de compétition de 40 lb avec une flèche de 28" demande un spine d'environ 600).</li>
       </ol>
       <p><strong>Fûts bois.</strong> Les fûts bois sont vendus par spine en livres et par diamètre extérieur (5/16", 11/32", 23/64"). ArrowDB applique le même modèle avec le poids du fût (gpi), sans insert, puis convertit le spine statique idéal en livres AMO : 26 divisé par la déflexion en pouces sous 2 lb avec un entraxe de 26". Ce spine est souvent supérieur à la puissance de l'arc.</p>
+      <p><strong>Modèle Stu Miller.</strong> Pour les longbows et les recurves, ArrowDB peut appliquer les formules du tableur <em>Dynamic Spine Calculator</em> de Stu Miller (rév. 12/25/10-V2), vérifiées contre le tableur lui-même sur 200 réglages tirés au hasard. Il compare deux valeurs en livres. L'arc demande : puissance × catégorie d'arc (0,97 à 1,07) × corde (1 en Dacron, 1,025 à 1,15 en Fast Flight selon le nombre de brins) × facteur de forme, plus 18 lb (plaque 3/16" au-delà du centre) à −27 lb (7/8" à l'extérieur). La flèche fournit : son spine statique AMO (spine ASTM × 0,825), corrigé par la longueur du tube (par rapport à 29"), le poids de pointe et d'insert (par rapport à 125 gr, moins ce qui se trouve à l'arrière : encoche et empennage), le poids total et le diamètre extérieur (par rapport à 11/32"). Les deux valeurs doivent être à moins de 2 lb environ ; le band et la plaque d'appui font le reste. La vitesse affichée est l'estimation de Stu Miller, calibrée sur une machine de tir : c'est un maximum.</p>
       <p><strong>Limites.</strong> Les tubes coniques ou en tonneau (X10, A/C/E…) sont traités comme des tubes droits de même spine. La qualité du lâcher, le réglage du berger button et le réglage de l'arc ne sont pas modélisés. Prenez le résultat comme point de départ et confirmez-le par un réglage tube nu ou au papier. Sur un arc à poulies, des essais récents montrent qu'un tube un peu plus raide se règle plus facilement qu'un tube trop souple : la tolérance côté raide est donc plus large.</p>
       <p class="refs"><strong>Références.</strong> Klopsteg P.E., <em>Physics of bows and arrows</em>, Am. J. Phys. 11 (1943). Pekalski R., <em>Experimental and theoretical research in archery</em>, J. Sports Sci. 8 (1990). Kooi B.W. &amp; Sparenberg J.A., <em>On the mechanics of the arrow: Archer's Paradox</em>, J. Eng. Math. (1997). Park J.L., <em>Arrow behaviour in the lateral plane during and immediately following the power stroke of a recurve archery bow</em>, Proc. IMechE P 227 (2013). Williams A., <em>Modelling arrow dynamics for optimised recurve archery arrow selection</em>, University of Bristol (2025). ASTM F2031, <em>Standard test method for measurement of arrow shaft static spine</em>.</p>`,
   },
@@ -274,11 +333,11 @@ addStrings({
 
 // Defaults by bow profile: draw weight, brace height, point, fletching, arrow length offset from draw length.
 const DEFAULTS = {
-  recurve_competition: { drawWeight: 38, drawLength: 28, braceHeight: 8.75, point: 110, fletching: 6,  lengthOffset: 0.5, cats: ['target'] },
-  recurve_super:       { drawWeight: 40, drawLength: 28, braceHeight: 8.75, point: 110, fletching: 6,  lengthOffset: 0.5, cats: ['target'] },
-  recurve_standard:    { drawWeight: 45, drawLength: 28, braceHeight: 7.75, point: 125, fletching: 15, lengthOffset: 1, cats: [], string: 'modern', centershot: 'past' },
-  longbow_standard:    { drawWeight: 45, drawLength: 28, braceHeight: 7,    point: 125, fletching: 15, lengthOffset: 1, cats: [], string: 'modern', centershot: 'before' },
-  longbow_carbon:      { drawWeight: 45, drawLength: 28, braceHeight: 7,    point: 125, fletching: 15, lengthOffset: 1, cats: [], string: 'modern', centershot: 'before' },
+  recurve_competition: { drawWeight: 38, drawLength: 28, braceHeight: 8.75, point: 110, fletching: 6,  lengthOffset: 0.5, cats: ['target'], stuBow: 'perfRecurve', strike: -0.1875 },
+  recurve_super:       { drawWeight: 40, drawLength: 28, braceHeight: 8.75, point: 110, fletching: 6,  lengthOffset: 0.5, cats: ['target'], stuBow: 'perfRecurve', strike: -0.1875 },
+  recurve_standard:    { drawWeight: 45, drawLength: 28, braceHeight: 7.75, point: 125, fletching: 15, lengthOffset: 1, cats: [], string: 'modern', centershot: 'past', stuBow: 'recurve', strike: -0.1875 },
+  longbow_standard:    { drawWeight: 45, drawLength: 28, braceHeight: 7,    point: 125, fletching: 15, lengthOffset: 1, cats: [], string: 'modern', centershot: 'before', stuBow: 'drLongbow', strike: 0.0625 },
+  longbow_carbon:      { drawWeight: 45, drawLength: 28, braceHeight: 7,    point: 125, fletching: 15, lengthOffset: 1, cats: [], string: 'modern', centershot: 'before', stuBow: 'drLongbow', strike: 0.0625 },
   compound:            { drawWeight: 60, drawLength: 29, braceHeight: 6.5,  point: 100, fletching: 18, lengthOffset: -1, cats: ['target', 'hunting'], cam: 'medium' },
 };
 const BOW_KINDS = ['recurve', 'longbow', 'compound'];
@@ -288,7 +347,7 @@ const DEFAULT_LIMBS = { recurve: 'competition', longbow: 'standard', compound: '
 const LEGACY_TYPES = { olympic: 'competition', barebow: 'competition', hyper: 'super', trad_recurve: 'standard' };
 // Profile of the spine model for a bow type and, for recurves and longbows, its limbs.
 const profileOf = (type, limbs) => (LIMBS[type] ? `${type}_${limbs}` : type);
-const FIELDS = ['limbs', 'speed', 'speedMass', 'material', 'woodDia', 'woodGpi', 'drawWeight', 'drawLength', 'braceHeight', 'cam', 'string', 'centershot', 'arrowLength', 'point', 'insert', 'nock', 'fletching', 'innerDia', 'sort'];
+const FIELDS = ['model', 'stuBow', 'stuString', 'strike', 'formFactor', 'limbs', 'speed', 'speedMass', 'material', 'woodDia', 'woodGpi', 'drawWeight', 'drawLength', 'braceHeight', 'cam', 'string', 'centershot', 'arrowLength', 'point', 'insert', 'nock', 'fletching', 'innerDia', 'sort'];
 const DEFAULT_INSERT = 12;
 const DEFAULT_NOCK = 8;
 const PAGE = 15;
@@ -325,6 +384,11 @@ function defaultsFor(type, limbs) {
     woodGpi: '',
     speed: '',
     speedMass: '',
+    model: 'arrowdb',
+    stuBow: d.stuBow || 'recurve',
+    stuString: 'ff16',
+    strike: String(d.strike ?? -0.1875),
+    formFactor: '',
     cats: [...d.cats],
     brands: [],
   };
@@ -351,7 +415,14 @@ function loadState() {
   state.brands = Array.isArray(state.brands) ? state.brands : [];
   if (state.material !== 'wood') state.material = 'carbon';
   if (!WOOD_DIAMETERS[state.woodDia]) state.woodDia = '22';
+  if (state.model !== 'stu') state.model = 'arrowdb';
+  if (!STU_BOWS[state.stuBow]) state.stuBow = defaultsFor(type, limbs).stuBow;
+  if (!STU_STRINGS[state.stuString]) state.stuString = 'ff16';
+  if (!STU_STRIKES.some(v => Math.abs(v - Number(state.strike)) < 1e-6)) state.strike = defaultsFor(type, limbs).strike;
 }
+
+// Stu Miller's model only covers bows shot with fingers.
+const stuMode = () => state.type !== 'compound' && state.model === 'stu';
 
 const pick = (obj, keys) => Object.fromEntries(keys.filter(k => obj[k] !== undefined && obj[k] !== null).map(k => [k, obj[k]]));
 
@@ -376,7 +447,7 @@ function changeLimbs(limbs) {
   const length = Number(state.drawLength);
   before.arrowLength = length + DEFAULTS[profileOf(state.type, state.limbs)].lengthOffset;
   after.arrowLength = length + DEFAULTS[profileOf(state.type, limbs)].lengthOffset;
-  ['drawWeight', 'braceHeight', 'point', 'fletching', 'arrowLength', 'cats'].forEach(k => {
+  ['drawWeight', 'braceHeight', 'point', 'fletching', 'arrowLength', 'cats', 'stuBow', 'strike'].forEach(k => {
     if (String(state[k]) === String(before[k])) state[k] = after[k];
   });
   state.limbs = limbs;
@@ -394,7 +465,7 @@ function buildForm() {
     b.addEventListener('click', () => {
       if (state.type === type) return;
       // Keep what the archer typed for their body (draw length); reset bow-specific values.
-      const keep = { drawLength: state.drawLength, innerDia: state.innerDia, sort: state.sort, brands: state.brands, material: state.material, woodDia: state.woodDia, woodGpi: state.woodGpi };
+      const keep = { model: state.model, drawLength: state.drawLength, innerDia: state.innerDia, sort: state.sort, brands: state.brands, material: state.material, woodDia: state.woodDia, woodGpi: state.woodGpi };
       const limbs = DEFAULT_LIMBS[type];
       const { lengthOffset } = DEFAULTS[profileOf(type, limbs)];
       state = { ...defaultsFor(type, limbs), ...keep, arrowLength: Number(keep.drawLength) + lengthOffset };
@@ -436,6 +507,10 @@ function buildForm() {
   Object.entries(WOOD_DIAMETERS).forEach(([key, d]) => {
     form.woodDia.append(new Option(`${d.label} · ${num(d.inch * 25.4, 1)} mm`, key));
   });
+  Object.keys(STU_BOWS).forEach(k => form.stuBow.append(new Option(t('f.stuBow.' + k), k)));
+  Object.keys(STU_STRINGS).forEach(k => form.stuString.append(new Option(
+    k === 'b50' ? t('f.stuString.b50') : t('f.stuString.ff', { n: Number(k.slice(2)) }), k)));
+  STU_STRIKES.forEach(v => form.strike.append(new Option(strikeLabel(v), String(v))));
 
   form.addEventListener('input', e => {
     const name = e.target.name;
@@ -498,17 +573,16 @@ function fillForm() {
     b.setAttribute('aria-pressed', on);
   });
   const compound = state.type === 'compound';
-  $$('[data-only="compound"]').forEach(n => { n.hidden = !compound; });
-  $$('[data-only="trad"]').forEach(n => { n.hidden = compound; });
-  $$('[data-only="limbs"]').forEach(n => { n.hidden = !limbTypes.length; });
+  const wood = state.material === 'wood';
+  // data-only lists conditions that must all hold for the element to show.
+  const when = { compound, trad: !compound, limbs: limbTypes.length > 0, wood, carbon: !wood, stu: stuMode(), arrowdb: !stuMode() };
+  $$('[data-only]').forEach(n => { n.hidden = !n.dataset.only.split(' ').every(k => when[k]); });
+  $('#modelHint').textContent = t(`f.model.${state.model}.hint`);
   $('#limbsHint').textContent = limbTypes.length ? t(`f.limbs.${profileOf(state.type, state.limbs)}.hint`) : '';
   $('#drawWeightLabel').textContent = t(compound ? 'f.drawWeight.peak' : 'f.drawWeight');
   $('#drawWeightHint').textContent = t(compound ? 'f.drawWeight.peakHint' : 'f.drawWeight.hint');
   if (state.speed !== '' || state.speedMass !== '') $('#bowDetails').open = true;
-  const wood = state.material === 'wood';
   $$('#material [data-material]').forEach(b => b.setAttribute('aria-pressed', b.dataset.material === state.material));
-  $$('[data-only="wood"]').forEach(n => { n.hidden = !wood; });
-  $$('[data-only="carbon"]').forEach(n => { n.hidden = wood; });
   updateMetricHints();
 }
 
@@ -562,7 +636,22 @@ function bowFromState() {
     centershot: state.centershot,
     speed: Number(state.speed),
     speedMass: Number(state.speedMass),
+    stu: stuMode(),
+    stuBow: state.stuBow,
+    stuString: state.stuString,
+    strike: Number(state.strike),
+    formFactor: Number(state.formFactor) || 0,
   };
+}
+
+// Strike plate position as the workbook shows it: a fraction of an inch.
+function strikeLabel(v) {
+  if (v === 0) return `0 (${t('f.strike.centre')})`;
+  const sixteenths = Math.round(Math.abs(v) * 16);
+  let n = sixteenths, d = 16;
+  while (n % 2 === 0 && d > 1) { n /= 2; d /= 2; }
+  const sign = v < 0 ? '−' : '+';
+  return `${sign}${d === 1 ? n : `${n}/${d}`}" · ${sign}${num(Math.abs(v) * 25.4, 1)} mm`;
 }
 
 function valid(bow) {
@@ -572,7 +661,8 @@ function valid(bow) {
     && bow.braceHeight >= 4 && bow.braceHeight <= 11
     && len >= 20 && len <= 34
     && Number(state.point) >= 0 && state.point !== ''
-    && Number(state.fletching) >= 0 && state.fletching !== '';
+    && Number(state.fletching) >= 0 && state.fletching !== ''
+    && (!bow.stu || Math.abs(bow.formFactor) <= 15);
 }
 
 function groupModels(list) {
@@ -606,7 +696,30 @@ function woodBuild() {
 
 function computeWood(bow) {
   const build = woodBuild();
-  return { bow, wood: true, build, fit: woodSpine(bow, build, state.woodDia), metrics: arrowMetrics(bow, build), results: [] };
+  const fit = bow.stu ? stuWood(bow, build, state.woodDia) : woodSpine(bow, build, state.woodDia);
+  return { bow, wood: true, build, fit, metrics: arrowMetrics(bow, build), results: [] };
+}
+
+// Stu Miller's model gives the AMO spine (lb) a wooden shaft needs directly.
+function stuWood(bow, build, dia) {
+  const d = WOOD_DIAMETERS[dia];
+  const req = stuRequired(bow);
+  const { lb } = stuStaticFor(req.required, { wood: true, gpi: build.gpi, diameter: d.inch }, build);
+  const low = Math.floor(lb / 5) * 5;
+  const suits = Object.keys(WOOD_DIAMETERS).filter(k => {
+    const other = stuStaticFor(req.required, { wood: true, gpi: build.gpi, diameter: WOOD_DIAMETERS[k].inch }, build).lb;
+    return other >= WOOD_DIAMETERS[k].range[0] && other <= WOOD_DIAMETERS[k].range[1];
+  });
+  return { ...req, lb, group: [low, low + 5], inRange: lb >= d.range[0] && lb <= d.range[1], suits };
+}
+
+// Shaft as Stu Miller's model sees it: ASTM spine, gpi and outer diameter.
+const stuShaft = s => ({ spine: s._spine, gpi: s.weight, diameter: isNum(s.outer_diameter) ? s.outer_diameter : undefined });
+
+function rateShaft(bow, s, build) {
+  if (!bow.stu) return { fit: rate(bow, build, s._spine) };
+  const fit = stuRate(bow, stuShaft(s), build);
+  return { fit, speed: stuSpeed(bow, fit.total) };
 }
 
 function compute() {
@@ -624,7 +737,7 @@ function compute() {
       .filter(s => !isNum(s.length) || s.length + 1e-6 >= len)
       .map(s => {
         const build = buildFor(s);
-        return { spec: s, build, fit: rate(bow, build, s._spine), metrics: arrowMetrics(bow, build) };
+        return { spec: s, build, ...rateShaft(bow, s, build), metrics: arrowMetrics(bow, build) };
       })
       .filter(c => c.fit.grade !== 'out')
       .sort((a, b) => a.fit.score - b.fit.score);
@@ -709,27 +822,54 @@ function renderSummary(data) {
   const { bow, results: res } = data;
   // Ideal spine shown for the best result's shaft, or a typical 8 gpi shaft.
   const ref = res[0]?.best.build || buildFor({ weight: 8 });
-  const ideal = idealSpine(bow, ref);
-  const factors = ideal.factors
-    .filter(([, f]) => Math.abs(f - 1) >= 0.005)
-    .map(([k, f]) => `<li><span>${esc(t('factor.' + k))}</span><b>${signedPct(f)}</b></li>`)
-    .join('');
+  const idealFor = esc(t('f.idealFor', { gpi: num(ref.gpi, 1), len: num(ref.length, 2).replace(/[.,]?0+$/, '') }));
+  let kpis;
+  if (bow.stu) {
+    const req = stuRequired(bow);
+    const spec = res[0]?.best.spec;
+    const ideal = stuStaticFor(req.required, spec ? stuShaft(spec) : { gpi: ref.gpi }, ref);
+    kpis = `<div class="kpi"><span>${esc(t('f.idealSpine'))}</span><strong>${num(ideal.spine)}</strong><small>${idealFor}</small></div>
+      ${stuRequiredKpi(bow, req)}`;
+  } else {
+    const ideal = idealSpine(bow, ref);
+    kpis = `<div class="kpi"><span>${esc(t('f.idealSpine'))}</span><strong>${num(ideal.spine)}</strong><small>${idealFor}</small></div>
+      <div class="kpi"><span>${esc(t('f.equivWeight'))}</span><strong>${num(ideal.weight, 1)} lb</strong><small>${num(bow.drawWeight, 1)} lb × ${num(ideal.weight / bow.drawWeight, 2)}</small></div>`;
+  }
+  const factors = factorsHtml(bow, bow.stu ? null : idealSpine(bow, ref).factors);
   box.innerHTML = `
-    <div class="kpis">
-      <div class="kpi"><span>${esc(t('f.idealSpine'))}</span><strong>${num(ideal.spine)}</strong><small>${esc(t('f.idealFor', { gpi: num(ref.gpi, 1), len: num(ref.length, 2).replace(/[.,]?0+$/, '') }))}</small></div>
-      <div class="kpi"><span>${esc(t('f.equivWeight'))}</span><strong>${num(ideal.weight, 1)} lb</strong><small>${num(bow.drawWeight, 1)} lb × ${num(ideal.weight / bow.drawWeight, 2)}</small></div>
-    </div>
-    ${factors ? `<details class="factors"><summary>${esc(t('f.factors'))}</summary><ul>${factors}</ul></details>` : ''}
+    <div class="kpis">${kpis}</div>
+    ${factors}
     <p class="count">${t('f.count', { n: res.length })}</p>`;
   $('#jump').textContent = t('f.jump', { n: res.length });
 }
 
+// Adjustments applied to the draw weight, as a collapsible list.
+function factorsHtml(bow, factors) {
+  let items;
+  if (bow.stu) {
+    const r = stuRequired(bow);
+    items = [['stuBow', r.eff], ['stuString', r.string], ['form', r.form]]
+      .filter(([, f]) => Math.abs(f - 1) >= 0.0005)
+      .map(([k, f]) => `<li><span>${esc(t('factor.' + k))}</span><b>× ${num(f, 3)}</b></li>`)
+      .join('') + `<li><span>${esc(t('factor.strike'))}</span><b>${signedLb(r.strike)}</b></li>`;
+  } else {
+    items = factors
+      .filter(([, f]) => Math.abs(f - 1) >= 0.005)
+      .map(([k, f]) => `<li><span>${esc(t('factor.' + k))}</span><b>${signedPct(f)}</b></li>`)
+      .join('');
+  }
+  return items ? `<details class="factors"><summary>${esc(t('f.factors'))}</summary><ul>${items}</ul></details>` : '';
+}
+
+const signedLb = v => `${v >= 0 ? '+' : '−'}${num(Math.abs(v), 1)} lb`;
+
+function stuRequiredKpi(bow, req) {
+  return `<div class="kpi"><span>${esc(t('f.stuRequired'))}</span><strong>${num(req.required, 1)} lb</strong><small>${esc(t('f.stuRequired.detail', { w: num(bow.drawWeight, 1), k: num(req.eff * req.string * req.form, 3), s: num(req.strike, 1) }))}</small></div>`;
+}
+
 function renderWood({ bow, build, fit, metrics: m }) {
   const d = WOOD_DIAMETERS[state.woodDia];
-  const factors = fit.factors
-    .filter(([, f]) => Math.abs(f - 1) >= 0.005)
-    .map(([k, f]) => `<li><span>${esc(t('factor.' + k))}</span><b>${signedPct(f)}</b></li>`)
-    .join('');
+  const factors = factorsHtml(bow, fit.factors);
   const range = { dia: d.label, lo: d.range[0], hi: d.range[1] };
   const others = fit.suits.filter(k => k !== state.woodDia).map(k => WOOD_DIAMETERS[k].label);
   const rangeNote = fit.inRange
@@ -739,15 +879,16 @@ function renderWood({ bow, build, fit, metrics: m }) {
   $('#summary').innerHTML = `
     <div class="kpis">
       <div class="kpi"><span>${esc(t('f.woodSpine'))}</span><strong>${num(fit.lb)} lb</strong><small>${esc(t('f.woodGroup', { lo: fit.group[0], hi: fit.group[1] }))}<br>${esc(t('f.woodFor', { dia: d.label, gpi: num(build.gpi, 1), len: num(build.length, 2).replace(/[.,]?0+$/, '') }))}</small></div>
-      <div class="kpi"><span>${esc(t('f.equivWeight'))}</span><strong>${num(fit.weight, 1)} lb</strong><small>${num(bow.drawWeight, 1)} lb × ${num(fit.weight / bow.drawWeight, 2)}</small></div>
+      ${bow.stu ? stuRequiredKpi(bow, fit) : `<div class="kpi"><span>${esc(t('f.equivWeight'))}</span><strong>${num(fit.weight, 1)} lb</strong><small>${num(bow.drawWeight, 1)} lb × ${num(fit.weight / bow.drawWeight, 2)}</small></div>`}
     </div>
-    ${factors ? `<details class="factors"><summary>${esc(t('f.factors'))}</summary><ul>${factors}</ul></details>` : ''}
+    ${factors}
     <dl class="stats wood-stats">
       <div><dt>${esc(t('r.total'))}</dt><dd>${num(m.total)} gr</dd></div>
       <div><dt>${esc(t('r.foc'))}</dt><dd>${num(m.foc, 1)} %</dd></div>
       <div><dt>${esc(t('r.gpp'))}</dt><dd class="${lowGpp ? 'warn' : ''}">${num(m.gpp, 1)}</dd></div>
       <div><dt>GPI</dt><dd>${num(build.gpi, 1)}</dd></div>
       <div><dt>${esc(t('r.od'))}</dt><dd>${num(d.inch * 25.4, 1)} mm</dd></div>
+      ${bow.stu ? `<div><dt>${esc(t('r.speed'))}</dt><dd>${num(stuSpeed(bow, m.total).fps)} fps</dd></div>` : ''}
     </dl>
     ${rangeNote}
     ${lowGpp ? `<p class="warning">${esc(t('r.gppWarn'))}</p>` : ''}
@@ -755,7 +896,22 @@ function renderWood({ bow, build, fit, metrics: m }) {
   $('#jump').textContent = t('f.woodSpine') + ' ↓';
 }
 
+// Stu Miller: the gap between the arrow's and the bow's dynamic spines, in lb.
+function stuGauge(fit) {
+  const range = 2 * STU_TOLERANCE;
+  const pos = v => ((Math.min(range, Math.max(-range, v)) + range) / (2 * range)) * 100;
+  const weak = -fit.diff;
+  const exact = Math.abs(fit.diff) < 0.05;
+  const dir = exact ? t('fit.exact') : t(fit.diff > 0 ? 'fit.stiffer' : 'fit.weaker');
+  const label = exact ? dir : t('fit.labelLb', { lb: num(Math.abs(fit.diff), 1), dir });
+  return `<div class="gauge" role="img" aria-label="${esc(label)}">
+      <div class="gauge-track" style="--ga:${pos(-STU_TOLERANCE)}%;--gb:${pos(STU_TOLERANCE)}%;--gc:50%"><span class="gauge-mark" style="left:${pos(weak)}%"></span></div>
+      <div class="gauge-legend"><span>${esc(t('gauge.stiff'))}</span><span>${esc(label)}</span><span>${esc(t('gauge.weak'))}</span></div>
+    </div>`;
+}
+
 function gauge(bow, fit) {
+  if (bow.stu) return stuGauge(fit);
   const [stiffTol, weakTol] = BOW_TYPES[bow.type].tolerance;
   const lo = 1 - 2 * stiffTol;
   const hi = 1 + 2 * weakTol;
@@ -776,7 +932,8 @@ function resultCard(bow, item, rank) {
   const m = best.metrics;
   const od = isNum(s.outer_diameter) ? `${num(s.outer_diameter * 25.4, 2)} mm` : '–';
   const lowGpp = bow.type === 'compound' && m.gpp < 5;
-  const alt = others.map(o => `<span class="alt grade-${o.fit.grade}" title="${esc(t('grade.' + o.fit.grade))}">${esc(o.spec._spine)}${o.spec.size ? ` (${esc(o.spec.size)})` : ''} <small>${esc(signedPct(o.fit.ratio))}</small></span>`).join('');
+  const gap = o => (bow.stu ? `${num(o.fit.dynamic, 1)} lb` : signedPct(o.fit.ratio));
+  const alt = others.map(o => `<span class="alt grade-${o.fit.grade}" title="${esc(t('grade.' + o.fit.grade))}">${esc(o.spec._spine)}${o.spec.size ? ` (${esc(o.spec.size)})` : ''} <small>${esc(gap(o))}</small></span>`).join('');
   return `<article class="card result">
     <div class="card-head">
       <span class="rank">${rank}</span>
@@ -794,6 +951,8 @@ function resultCard(bow, item, rank) {
         <div><dt>${esc(t('r.gpp'))}</dt><dd class="${lowGpp ? 'warn' : ''}">${num(m.gpp, 1)}</dd></div>
         <div><dt>GPI</dt><dd>${num(s.weight, 1)}</dd></div>
         <div><dt>${esc(t('r.od'))}</dt><dd>${od}</dd></div>
+        ${bow.stu ? `<div><dt>${esc(t('r.dynamic'))}</dt><dd>${num(best.fit.dynamic, 1)} lb</dd></div>
+        <div><dt>${esc(t('r.speed'))}</dt><dd>${num(best.speed.fps)} fps</dd></div>` : ''}
       </dl>
       ${lowGpp ? `<p class="warning">${esc(t('r.gppWarn'))}</p>` : ''}
       <div class="card-meta">
