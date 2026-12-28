@@ -54,6 +54,16 @@
               <option value="hard" data-i18n="f.cam.hard">Hard / speed cam</option>
             </select>
           </label>
+          <label class="field wide" data-only="trad">
+            <span data-i18n="f.string">String</span>
+            <select name="string"></select>
+            <small class="hint" data-i18n="f.string.hint">Modern materials: count the strands as Fast Flight</small>
+          </label>
+          <label class="field wide" data-only="trad">
+            <span data-i18n="f.strike">Strike plate position</span>
+            <select name="strike"></select>
+            <small class="hint" data-i18n="f.strike.hint">From the string centreline to the strike plate surface</small>
+          </label>
         </div>
         <details id="bowDetails" class="more-details">
           <summary data-i18n="f.details">Details &amp; adjustments</summary>
@@ -64,19 +74,9 @@
               <small class="hint" data-metric="braceHeight"></small>
             </label>
             <label class="field" data-only="trad">
-              <span data-i18n="f.string">String</span>
-              <select name="string">
-                <option value="dacron" data-i18n="f.string.dacron">Dacron (B-50)</option>
-                <option value="modern" data-i18n="f.string.modern">Modern (Fast Flight, 8125…)</option>
-              </select>
-            </label>
-            <label class="field" data-only="trad">
-              <span data-i18n="f.centershot">Arrow shelf</span>
-              <select name="centershot">
-                <option value="past" data-i18n="f.centershot.past">Cut past centre</option>
-                <option value="center" data-i18n="f.centershot.center">Cut to centre</option>
-                <option value="before" data-i18n="f.centershot.before">Not cut to centre</option>
-              </select>
+              <span data-i18n="f.formFactor">Personal form factor</span>
+              <span class="input"><input name="formFactor" type="number" inputmode="numeric" min="-15" max="15" step="1" placeholder="0"><em>pt</em></span>
+              <small class="hint" data-i18n="f.formFactor.hint">Usually 0</small>
             </label>
           </div>
           <p class="muted" data-i18n="f.details.hint">Optional: a measured speed refines the spine calculation.</p>
